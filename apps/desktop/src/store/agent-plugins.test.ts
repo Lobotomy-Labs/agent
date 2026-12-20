@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { JsonRpcGatewayError } from '@hermes/shared'
+import { JsonRpcGatewayError } from '@lobotomy/shared'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
 import { setApiRequestProfile } from '@/api/client'
@@ -92,7 +92,7 @@ describe('installAgentPlugin', () => {
       if ('inspected_sha' in params) {
         throw new JsonRpcGatewayError(
           'invalid params for plugins.manage: inspected_sha: Extra inputs are not permitted — the client and the ' +
-            'Hermes backend are out of sync (different versions); run `hermes update` and restart both',
+            'Lobotomy Labs backend are out of sync (different versions); run `lobotomy update` and restart both',
           { code: 4000 }
         )
       }

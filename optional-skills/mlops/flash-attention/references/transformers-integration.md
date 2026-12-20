@@ -37,12 +37,12 @@ As of Transformers 4.40:
 - Llama / Llama 2 / Llama 3
 - Mistral / Mixtral
 - Falcon
-- GPT-NeoX
+- model-NeoX
 - Phi / Phi-2 / Phi-3
 - Qwen / Qwen2
 - Gemma
 - Starcoder2
-- GPT-J
+- model-J
 - OPT
 - BLOOM
 

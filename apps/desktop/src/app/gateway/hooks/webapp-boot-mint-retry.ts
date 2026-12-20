@@ -1,6 +1,6 @@
-import { isGatewayReauthRequired, LOCAL_CONNECTION_ID, reconnectBackoffDelayMs } from '@hermes/shared'
+import { isGatewayReauthRequired, LOCAL_CONNECTION_ID, reconnectBackoffDelayMs } from '@lobotomy/shared'
 
-import type { HermesConnection } from '@/global'
+import type { Lobotomy LabsConnection } from '@/global'
 import {
   BrowserApiError,
   BrowserNetworkError,
@@ -20,7 +20,7 @@ const RETRYABLE_WEBAPP_MINT_STATUSES = new Set([502, 503, 504])
 export type BootStage = 'connected' | 'dialing' | 'minting' | 'resolving'
 
 export function isBrowserHostedServingBoot(
-  connection: Pick<HermesConnection, 'connectionId' | 'registryScoped'> | null
+  connection: Pick<Lobotomy LabsConnection, 'connectionId' | 'registryScoped'> | null
 ): boolean {
   if (!isBrowserHostedDesktop() && !hasBrowserHostBootstrap()) {
     return false
@@ -46,8 +46,8 @@ export function isRetryableWebappMintError(error: unknown, signal?: AbortSignal)
 }
 
 export function mintBootGatewayWsUrl(
-  desktop: Window['hermesDesktop'],
-  connection: HermesConnection,
+  desktop: Window['lobotomyDesktop'],
+  connection: Lobotomy LabsConnection,
   signal: AbortSignal
 ): Promise<string> {
   if (isBrowserHostedServingBoot(connection)) {
@@ -65,7 +65,7 @@ export function mintBootGatewayWsUrl(
 export interface BootRetryDecisionInput {
   attempt: number
   bootFailureIsRetryable: () => Promise<boolean>
-  connection: Pick<HermesConnection, 'connectionId' | 'registryScoped'> | null
+  connection: Pick<Lobotomy LabsConnection, 'connectionId' | 'registryScoped'> | null
   defaultBaseDelayMs: number
   error: unknown
   maxAttempts: number

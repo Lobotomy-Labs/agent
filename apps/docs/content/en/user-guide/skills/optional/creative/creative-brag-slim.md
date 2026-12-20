@@ -14,7 +14,7 @@ Launch video from a project or URL, upstream-maintained.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/creative/brag-slim` |
+| Source | Optional — install with `lobotomy skills install official/creative/brag-slim` |
 | Path | `optional-skills/creative/brag-slim` |
 | Version | `0.4.0` |
 | Author | Shunit Haviv Hakimi (shunithaviv) |
@@ -26,19 +26,19 @@ Launch video from a project or URL, upstream-maintained.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # Brag Slim (upstream-maintained)
 
 > **Catalog stub.** This entry is maintained upstream at
 > [latent-spaces/brag](https://github.com/latent-spaces/brag): the project
-> ships `/brag-slim` as a single `SKILL.md` under `skills/brag-slim/`. `hermes
+> ships `/brag-slim` as a single `SKILL.md` under `skills/brag-slim/`. `lobotomy
 > skills install official/creative/brag-slim` pulls the current file live from
 > that repo (quarantined and scanned like any hub install) — this directory
 > holds only the catalog metadata, so the vendored copy can never go stale.
 
-`/brag-slim` is the lean `/brag`, written for Claude Opus 5.5: no Hyperframes,
+`/brag-slim` is the lean `/brag`, written for model Opus 5.5: no Hyperframes,
 no bundled assets. The model builds the whole launch video itself (story,
 visuals, music, sound effects, mix and render) with the tools already on the
 machine. It takes the current project directory or a website URL, reuses the

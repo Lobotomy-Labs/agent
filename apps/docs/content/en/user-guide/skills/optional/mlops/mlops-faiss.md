@@ -14,7 +14,7 @@ Fast vector similarity search at billion scale.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/mlops/faiss` |
+| Source | Optional — install with `lobotomy skills install official/mlops/faiss` |
 | Path | `optional-skills/mlops/faiss` |
 | Version | `1.0.0` |
 | Author | Orchestra Research |
@@ -26,7 +26,7 @@ Fast vector similarity search at billion scale.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # FAISS - Efficient Similarity Search
@@ -182,10 +182,10 @@ index_gpu = faiss.index_cpu_to_all_gpus(index_cpu)
 
 ```python
 from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 
 # Create FAISS vector store
-vectorstore = FAISS.from_documents(docs, OpenAIEmbeddings())
+vectorstore = FAISS.from_documents(docs, model providerEmbeddings())
 
 # Save
 vectorstore.save_local("faiss_index")
@@ -193,7 +193,7 @@ vectorstore.save_local("faiss_index")
 # Load
 vectorstore = FAISS.load_local(
     "faiss_index",
-    OpenAIEmbeddings(),
+    model providerEmbeddings(),
     allow_dangerous_deserialization=True
 )
 

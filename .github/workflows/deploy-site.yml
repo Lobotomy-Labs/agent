@@ -42,7 +42,7 @@ concurrency:
 
 jobs:
   publish-search:
-    if: github.repository == 'NousResearch/hermes-agent' && github.event_name == 'push'
+    if: github.repository == 'Lobotomy-Labs/agent' && github.event_name == 'push'
     permissions:
       contents: read
     runs-on: blacksmith-2vcpu-ubuntu-2404
@@ -93,7 +93,7 @@ jobs:
         run: curl -fsS --retry 3 --retry-delay 10 -X POST "$VERCEL_DEPLOY_HOOK"
 
   deploy-docs:
-    if: github.repository == 'NousResearch/hermes-agent'
+    if: github.repository == 'Lobotomy-Labs/agent'
     runs-on: blacksmith-4vcpu-ubuntu-2404
     timeout-minutes: 30
     environment:
@@ -208,7 +208,7 @@ jobs:
 
           echo "Downloading currently live skills index"
           if curl -fsSL --retry 3 --retry-delay 5 \
-            "https://hermes-agent.nousresearch.com/docs/api/skills-index.json" \
+            "https://lobotomy-agent.github.com/Lobotomy-Labs/docs/api/skills-index.json" \
             -o "$INDEX_PATH" && validate_index; then
             exit 0
           fi
@@ -256,7 +256,7 @@ jobs:
           mkdir -p _site/docs
           cp -r apps/docs/out/* _site/docs/
           # llms.txt / llms-full.txt are also published at the site root
-          # (https://hermes-agent.nousresearch.com/llms.txt) because some
+          # (https://lobotomy-agent.github.com/Lobotomy-Labs/llms.txt) because some
           # agents and IDE plugins probe the classic root-level path rather
           # than /docs/llms.txt. Same file, two URLs, one source of truth.
           if [ -f apps/docs/out/llms.txt ]; then
@@ -380,11 +380,11 @@ jobs:
           retention-days: 7
 
   # Mirrors the catalog feeds (scripts/releases/catalog_feeds.py FEEDS) to the public assets bucket
-  # (hermes-assets: api/<name>) and purges their CDN77 copies. Pushes to main only: a release or
+  # (lobotomy-assets: api/<name>) and purges their CDN77 copies. Pushes to main only: a release or
   # dispatch redeploys Pages but must not move the mirror.
   publish-catalog-feeds:
     needs: deploy-docs
-    if: github.repository == 'NousResearch/hermes-agent' && github.event_name == 'push' && github.ref == 'refs/heads/main'
+    if: github.repository == 'Lobotomy-Labs/agent' && github.event_name == 'push' && github.ref == 'refs/heads/main'
     runs-on: blacksmith-2vcpu-ubuntu-2404
     environment: release-signing
     permissions:

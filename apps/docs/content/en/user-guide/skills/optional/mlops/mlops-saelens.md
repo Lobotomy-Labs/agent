@@ -14,7 +14,7 @@ Train sparse autoencoders to interpret model features.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/mlops/saelens` |
+| Source | Optional — install with `lobotomy skills install official/mlops/saelens` |
 | Path | `optional-skills/mlops/saelens` |
 | Version | `1.0.1` |
 | Author | Orchestra Research |
@@ -26,12 +26,12 @@ Train sparse autoencoders to interpret model features.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # SAELens: Sparse Autoencoders for Mechanistic Interpretability
 
-SAELens is the primary library for training and analyzing Sparse Autoencoders (SAEs) - a technique for decomposing polysemantic neural network activations into sparse, interpretable features. Based on Anthropic's groundbreaking research on monosemanticity.
+SAELens is the primary library for training and analyzing Sparse Autoencoders (SAEs) - a technique for decomposing polysemantic neural network activations into sparse, interpretable features. Based on model provider's groundbreaking research on monosemanticity.
 
 **GitHub**: [jbloomAus/SAELens](https://github.com/jbloomAus/SAELens) (1,100+ stars)
 
@@ -78,7 +78,7 @@ Input Activation → Encoder → Sparse Features → Decoder → Reconstructed A
 
 **Loss Function**: `MSE(original, reconstructed) + L1_coefficient × L1(features)`
 
-### Key Validation (Anthropic Research)
+### Key Validation (model provider Research)
 
 In "Towards Monosemanticity", human evaluators found **70% of SAE features genuinely interpretable**. Features discovered include:
 - DNA sequences, legal language, HTTP requests
@@ -128,7 +128,7 @@ reconstruction_error = (activations - reconstructed).norm()
 
 | Release | Model | Layers |
 |---------|-------|--------|
-| `gpt2-small-res-jb` | GPT-2 Small | Multiple residual streams |
+| `gpt2-small-res-jb` | model-2 Small | Multiple residual streams |
 | `gemma-2b-res` | Gemma 2B | Residual streams |
 | Various on HuggingFace | Search tag `saelens` | Various |
 
@@ -401,9 +401,9 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 
 | File | Contents |
 |------|----------|
-| [references/README.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/README.md) | Overview and quick start guide |
-| [references/api.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/api.md) | Complete API reference for SAE, TrainingSAE, configurations |
-| [references/tutorials.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/tutorials.md) | Step-by-step tutorials for training, analysis, steering |
+| [references/README.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/README.md) | Overview and quick start guide |
+| [references/api.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/api.md) | Complete API reference for SAE, TrainingSAE, configurations |
+| [references/tutorials.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/tutorials.md) | Step-by-step tutorials for training, analysis, steering |
 
 ## External Resources
 
@@ -413,8 +413,8 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 - [ARENA SAE Curriculum](https://www.lesswrong.com/posts/LnHowHgmrMbWtpkxx/intro-to-superposition-and-sparse-autoencoders-colab)
 
 ### Papers
-- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - Anthropic (2023)
-- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - Anthropic (2024)
+- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - model provider (2023)
+- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - model provider (2024)
 - [Sparse Autoencoders Find Highly Interpretable Features](https://arxiv.org/abs/2309.08600) - Cunningham et al. (ICLR 2024)
 
 ### Official Documentation

@@ -94,7 +94,7 @@ Configuration class for SAE architecture and training context.
 ### Accessing Config
 
 ```python
-print(sae.cfg.d_in)      # 768 for GPT-2 small
+print(sae.cfg.d_in)      # 768 for model-2 small
 print(sae.cfg.d_sae)     # e.g., 24576 (32x expansion)
 print(sae.cfg.hook_name) # e.g., "blocks.8.hook_resid_pre"
 ```

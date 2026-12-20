@@ -18,7 +18,7 @@ beforeAll(() => {
 
 const getGlobalModelOptions = vi.fn()
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/lobotomy', () => ({
   getGlobalModelOptions: (...args: unknown[]) => getGlobalModelOptions(...args),
   setApiRequestProfile: vi.fn()
 }))
@@ -206,18 +206,18 @@ describe('ModelMenuPanel search', () => {
     })
   })
 
-  it('lists Nous Portal first, then the rest alphabetically, whatever provider is current', async () => {
+  it('lists Lobotomy Portal first, then the rest alphabetically, whatever provider is current', async () => {
     $currentProvider.set('google')
     $currentModel.set('gemini-3.1-pro')
     // The backend floats the current provider first; Nous is named to sort last alphabetically.
     getGlobalModelOptions.mockResolvedValue({
-      providers: [GOOGLE_PROVIDER, DEEPSEEK_PROVIDER, { models: ['hermes-5'], name: 'Zz Nous Portal', slug: 'nous' }]
+      providers: [GOOGLE_PROVIDER, DEEPSEEK_PROVIDER, { models: ['lobotomy-5'], name: 'Zz Lobotomy Portal', slug: 'nous' }]
     })
     const { content } = renderPanel()
 
-    await content.findByText('Zz Nous Portal')
+    await content.findByText('Zz Lobotomy Portal')
     const text = content.baseElement.textContent ?? ''
-    const order = ['Zz Nous Portal', 'DeepSeek', 'Google'].map(name => text.indexOf(name))
+    const order = ['Zz Lobotomy Portal', 'DeepSeek', 'Google'].map(name => text.indexOf(name))
 
     expect(order.every(index => index >= 0)).toBe(true)
     expect([...order].sort((a, b) => a - b)).toEqual(order)
@@ -446,7 +446,7 @@ describe('ModelMenuPanel provider collapse', () => {
   })
 
   // The collapsed-providers set is a global presentation preference
-  // (`hermes.desktop.collapsed-providers`), but the catalog the picker renders
+  // (`lobotomy.desktop.collapsed-providers`), but the catalog the picker renders
   // is profile-scoped (`getGlobalModelOptions` routes through
   // `profileScoped()`). Pruning the global set against only the active catalog
   // would silently delete a user's collapse preference on every profile switch

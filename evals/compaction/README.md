@@ -37,7 +37,7 @@ uncompacted history. The scripts reconstruct those into eval transcripts:
 
 ```bash
 # 1. ALWAYS copy the DB first — never point at the live state.db
-cp ~/.hermes/state.db /tmp/state_copy.db
+cp ~/.lobotomy/state.db /tmp/state_copy.db
 
 # 2. Find big lineages (sessions with parent_session_id form chains), then:
 python evals/compaction/scripts/reconstruct_lineage.py \
@@ -79,7 +79,7 @@ OpenRouter's Decisions API (`~typesafe/jev-latest`, needs
 `OPENROUTER_API_KEY`); `"jev": {...}` overrides `JevOptions` (threshold,
 pinned tail, state/request ceilings). When the fitted state cannot get under
 the 25K-token ceiling the arm records `jev_fallback` (the plugin throws and
-Claude Code falls back to its built-in summary) instead of scoring.
+coding-agent CLI falls back to its built-in summary) instead of scoring.
 
 Every arm's result carries its compaction spend: `compaction_calls`,
 `compaction_input_tokens` / `compaction_output_tokens`, `compaction_model`
@@ -107,7 +107,7 @@ python evals/compaction/scripts/jev_cycles.py /path/lineage.json 160000 60 > cyc
 python evals/compaction/scripts/jev_cycles_report.py cycles-*.json      # markdown table
 ```
 
-Threshold 500000 ≈ Hermes' 1M-window posture; 160000 ≈ a 200K-window host.
+Threshold 500000 ≈ Lobotomy Labs' 1M-window posture; 160000 ≈ a 200K-window host.
 Each cycle costs 1–8 Jev requests (< 1¢); a 40-cycle run is ~$0.20. The
 2026-09-19 runs are committed under `results/jev-cycles-2026-09-19/` (counts
 only, no transcript content) and summarised in `SCORECARD-2026-09-19-jev.md`:
@@ -126,7 +126,7 @@ one 200K run was stuck after 0.42M tokens of work, one transcript never fit.
 - `--also-uncompacted` adds a control arm that answers from the full
   original transcript — the recall ceiling.
 - **Default arm is `current+recovery`: the production path.** Compaction in
-  Hermes is the summary *plus* the session_search pointer it carries, so the
+  Lobotomy Labs is the summary *plus* the session_search pointer it carries, so the
   answerer gets one search round-trip over the archived region (same FTS5+BM25
   engine as production). A bare policy name (`current`) is closed-book — the
   summary with its recovery pointer unused — and scores 30+ pts lower on

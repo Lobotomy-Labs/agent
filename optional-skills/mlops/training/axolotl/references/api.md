@@ -753,7 +753,7 @@ utils.optimizers.adopt.adopt(
   - AlpacaPromptTokenizingStrategy
   - AlpacaReflectionPTStrategy
   - DatasetWrappingStrategy
-  - GPTeacherPromptTokenizingStrategy
+  - modeleacherPromptTokenizingStrategy
   - InstructionPromptTokenizingStrategy
   - InvalidDataException
   - JeopardyPromptTokenizingStrategy
@@ -768,7 +768,7 @@ Tokenizing strategy for Alpaca Reflection prompts.
 
 Abstract class for wrapping datasets for Chat Messages
 
-Tokenizing strategy for GPTeacher prompts.
+Tokenizing strategy for modeleacher prompts.
 
 Tokenizing strategy for instruction-based prompts.
 
@@ -776,7 +776,7 @@ Exception raised when the data is invalid
 
 Tokenizing strategy for Jeopardy prompts.
 
-Tokenizing strategy for NomicGPT4All prompts.
+Tokenizing strategy for Nomicmodel4All prompts.
 
 Tokenizing strategy for OpenAssistant prompts.
 

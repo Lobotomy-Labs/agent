@@ -37,7 +37,7 @@ def locked_context_cache(fn):
     @functools.wraps(fn)
     def wrapper(*args, **kwargs):
         from agent.model_metadata import _get_context_cache_path  # facade seam: tests patch the path there
-        from hermes_cli.auth import _file_lock
+        from lobotomy_cli.auth import _file_lock
         path = _get_context_cache_path()
         lock_path = path.with_name(path.name + ".lock")
         with contextlib.ExitStack() as stack:
@@ -97,7 +97,7 @@ def validate_cached_context_length(model: str, base_url: str, cached: int, *, ap
             log(msg, model, base_url, shown)
             _invalidate_cached_context_length(model, base_url)
             return None
-    # Nous Portal: /v1/models is authoritative. Bypass (don't drop) the cache so step
+    # Lobotomy Portal: /v1/models is authoritative. Bypass (don't drop) the cache so step
     # 5b reconciles OR-seeded entries without touching disk when the portal is down.
     if _infer_provider_from_url(base_url) == "nous" and not model_metadata_http.is_offline():
         logger.debug("Bypassing persistent cache for %s@%s (Nous portal authoritative)", model, base_url)

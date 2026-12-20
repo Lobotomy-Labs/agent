@@ -2,14 +2,14 @@ import { translateNow } from '@/i18n'
 import { notify } from '@/store/notifications'
 
 // Where a person gets help with a crash they cannot explain. Opening it sends nothing.
-export const CRASH_HELP_URL = 'https://github.com/NousResearch/hermes-agent/issues'
+export const CRASH_HELP_URL = 'https://github.com/Lobotomy-Labs/agent/issues'
 
 type CrashRecoveryNotice = Awaited<
-  ReturnType<NonNullable<NonNullable<Window['hermesDesktop']>['takeCrashRecoveryNotices']>>
+  ReturnType<NonNullable<NonNullable<Window['lobotomyDesktop']>['takeCrashRecoveryNotices']>>
 >[number]
 
 function showNotice(notice: CrashRecoveryNotice) {
-  const desktop = window.hermesDesktop
+  const desktop = window.lobotomyDesktop
   const renderer = notice.kind === 'renderer-recovered'
 
   const message = renderer
@@ -41,9 +41,9 @@ function showNotice(notice: CrashRecoveryNotice) {
   })
 }
 
-/** Ask the main process once per renderer load what Hermes recovered from, and say so. */
+/** Ask the main process once per renderer load what Lobotomy Labs recovered from, and say so. */
 export async function showCrashRecoveryNotices(): Promise<void> {
-  const take = window.hermesDesktop?.takeCrashRecoveryNotices
+  const take = window.lobotomyDesktop?.takeCrashRecoveryNotices
 
   if (typeof take !== 'function') {
     return

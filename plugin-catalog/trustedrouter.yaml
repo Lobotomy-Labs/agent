@@ -1,10 +1,10 @@
 name: trustedrouter
 title: TrustedRouter
-repo: https://github.com/Lore-Hex/hermes-trustedrouter
+repo: https://github.com/Lore-Hex/lobotomy-trustedrouter
 sha: 9f5971ca37eeaabc0e6597b557f695ec04e70eb2
 subdir: plugins/model-providers/trustedrouter
 description: >-
-  TrustedRouter — hardware-attested, privacy-enforced OpenAI-compatible router across 500+
+  TrustedRouter — hardware-attested, privacy-enforced provider-compatible router across 500+
   models (Google Confidential Space TEEs, fail-closed ZDR/E2E floors, and trustedrouter/*
   & nyte/* presets). Disclosure — sends your prompts, tool definitions, tool results, and
   TRUSTEDROUTER_API_KEY to api.trustedrouter.com (or TRUSTEDROUTER_BASE_URL); TrustedRouter
@@ -17,8 +17,8 @@ description: >-
 maintainer: Lore-Hex
 tier: community
 category: models
-requires_hermes: ">=0.22.6"
-docs_url: https://github.com/Lore-Hex/hermes-trustedrouter#readme
+requires_lobotomy: ">=0.22.6"
+docs_url: https://github.com/Lore-Hex/lobotomy-trustedrouter#readme
 version: "1.0.0"
 capabilities:
   provides_tools: []

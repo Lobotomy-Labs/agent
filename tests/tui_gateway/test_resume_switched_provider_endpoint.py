@@ -1,7 +1,7 @@
 """A chat switched to another provider must resume on THAT provider's endpoint.
 
 The messaging gateway's /model wrote only ``model``/``provider`` over a row the Desktop had persisted
-with the Nous Portal route, so resuming a chat switched to openai-codex sent the Codex slug to the
+with the Lobotomy Portal route, so resuming a chat switched to openai-codex sent the Codex slug to the
 Portal's chat/completions ("Model 'gpt-6-luna-900k' isn't available on ChatGPT or Codex").
 """
 
@@ -9,7 +9,7 @@ import json
 
 import pytest
 
-from hermes_cli.cli_model_switch_mixin import stored_session_route
+from lobotomy_cli.cli_model_switch_mixin import stored_session_route
 from persistence.conversation.sessions import ReplaceSessionConfig, RuntimeLock, parse_model_config
 from persistence.conversation.usage import BillingRoute, TokenCounts, UsageDelta
 from persistence_assembly import open_persistence, profile_scope
@@ -17,7 +17,7 @@ from tests.fixtures.storage_read import session_row
 from tests.fixtures.storage_seed import seed_session
 from tui_gateway.server import _stored_session_runtime_overrides
 
-NOUS_ROUTE = {"base_url": "https://inference-api.nousresearch.com/v1", "api_mode": "chat_completions"}
+NOUS_ROUTE = {"base_url": "https://inference-api.github.com/Lobotomy-Labs/v1", "api_mode": "chat_completions"}
 
 
 def _first_call_served_by_fallback(db):

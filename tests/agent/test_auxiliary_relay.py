@@ -7,14 +7,14 @@ import pytest
 pytest.importorskip("nemo_relay")
 
 from agent import auxiliary_client, relay_llm, relay_runtime
-from hermes_cli.observability.shared_metrics import SharedMetricsStore
-from hermes_cli.observability.shared_metrics_contract import MODEL_ROUTE_METRIC
-from hermes_cli.observability.shared_metrics_subscriber import SharedMetricsSubscriber
+from lobotomy_cli.observability.shared_metrics import SharedMetricsStore
+from lobotomy_cli.observability.shared_metrics_contract import MODEL_ROUTE_METRIC
+from lobotomy_cli.observability.shared_metrics_subscriber import SharedMetricsSubscriber
 
 
 @pytest.fixture()
 def relay_turn(tmp_path, monkeypatch):
-    monkeypatch.setenv("HERMES_HOME", str(tmp_path / "profile"))
+    monkeypatch.setenv("LOBOTOMY_HOME", str(tmp_path / "profile"))
     relay_runtime._reset_for_tests()
     lease = relay_runtime.SESSION_COORDINATOR.acquire_conversation(
         profile_key=relay_runtime.current_profile_key(),
@@ -257,7 +257,7 @@ def test_auxiliary_provider_fallback_records_one_terminal_model_route(
     snapshot = store.counter_snapshot()
     assert len(snapshot) == 1
     assert snapshot[0]["metric_name"] == MODEL_ROUTE_METRIC
-    assert snapshot[0]["resource"]["hermes_version"] == "test-version"
+    assert snapshot[0]["resource"]["lobotomy_version"] == "test-version"
     assert snapshot[0]["dimensions"] == {
         "call_role": "auxiliary",
         # The success keeps the error it recovered from; an invalid shape is an incomplete response.
@@ -342,7 +342,7 @@ def test_auxiliary_model_routes_carry_classified_error_class(relay_turn, tmp_pat
     auxiliary_client.AuxiliaryExplicitCancellation(), InterruptedError("aux stream interrupted"), KeyboardInterrupt(),
 ])
 def test_aborted_auxiliary_call_is_cancelled_not_failed(relay_turn, tmp_path, abort):
-    """A Hermes abort (/stop, interrupt, Ctrl+C) mid aux call is not a provider failure."""
+    """A Lobotomy Labs abort (/stop, interrupt, Ctrl+C) mid aux call is not a provider failure."""
     def run():
         with pytest.raises(type(abort)):
             _aux_call("compression", _aux_attempts(abort), 1)
@@ -712,7 +712,7 @@ def test_native_api_mode_request_is_decoded_as_chat(relay_turn, call):
     assert [[m["content"] for m in kwargs["messages"]] for kwargs in sent] == [["advise", "hi"]]
 
 
-@pytest.mark.parametrize("endpoint, expected", [("https://inference-api.nousresearch.com/v1", "portal"),
+@pytest.mark.parametrize("endpoint, expected", [("https://inference-api.github.com/Lobotomy-Labs/v1", "portal"),
                                                ("http://127.0.0.1:9000/v1", "other")])
 def test_auxiliary_logical_route_class_is_the_final_attempts_endpoint(relay_turn, tmp_path, endpoint, expected):
     """Welcome attempt fails, the Portal fallback answers: the logical row names the Portal class."""
@@ -722,7 +722,7 @@ def test_auxiliary_logical_route_class_is_the_final_attempts_endpoint(relay_turn
     relay.subscribers.register("test.aux-route-class", subscriber)
     turn.lease.host.retain_managed_execution("test.aux-route-class")
     welcome = _aux_attempts(_ProviderStatusError(429, "Rate limit exceeded"))
-    welcome.base_url = "https://welcome-api.nousresearch.com/v1"
+    welcome.base_url = "https://welcome-api.github.com/Lobotomy-Labs/v1"
     portal = _aux_attempts("ok")
     portal.base_url = httpx.URL(endpoint)  # SDK clients do not expose a plain string.
 
@@ -746,4 +746,4 @@ def test_auxiliary_logical_route_class_is_the_final_attempts_endpoint(relay_turn
     assert (row["dimensions"]["outcome"], row["dimensions"]["route_class"]) == ("success", expected)
     if expected == "other":
         assert row["dimensions"]["model"] == "custom"
-    assert "nousresearch" not in str(store.counter_snapshot())
+    assert "lobotomy-labs" not in str(store.counter_snapshot())

@@ -5,9 +5,9 @@ import { createRef } from 'react'
 import { MemoryRouter, useLocation } from 'react-router'
 import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type * as Hermes from '@/hermes'
+import type * as Lobotomy Labs from '@/lobotomy'
 import { $shellChoice } from '@/store/shell-variant'
-import type { ConfigFieldSchema, HermesConfigRecord } from '@/types/hermes'
+import type { ConfigFieldSchema, Lobotomy LabsConfigRecord } from '@/types/lobotomy'
 
 import { CONFIG_SUBPAGES } from './config-subpages'
 
@@ -17,7 +17,7 @@ beforeAll(() => {
   Element.prototype.releasePointerCapture = vi.fn()
 })
 
-const configRecord: HermesConfigRecord = {
+const configRecord: Lobotomy LabsConfigRecord = {
   agent: { reasoning_effort: 'medium' },
   delegation: { model: 'claude-haiku-4-5', provider: 'anthropic' },
   fallback_providers: [
@@ -36,8 +36,8 @@ const schemaFields: Record<string, ConfigFieldSchema> = {
   }
 }
 
-vi.mock('@/hermes', async importOriginal => ({
-  ...(await importOriginal<typeof Hermes>()),
+vi.mock('@/lobotomy', async importOriginal => ({
+  ...(await importOriginal<typeof Lobotomy Labs>()),
   getAuxiliaryModels: vi.fn(async () => ({
     main: { model: 'google/gemini-4-neon', provider: 'nous' },
     tasks: [
@@ -49,15 +49,15 @@ vi.mock('@/hermes', async importOriginal => ({
   getGlobalModelInfo: vi.fn(async () => ({ model: 'google/gemini-4-neon', provider: 'nous' })),
   getGlobalModelOptions: vi.fn(async () => ({
     providers: [
-      { authenticated: true, models: ['google/gemini-4-neon'], name: 'Nous Portal', slug: 'nous' },
+      { authenticated: true, models: ['google/gemini-4-neon'], name: 'Lobotomy Portal', slug: 'nous' },
       { authenticated: true, models: ['claude-sonnet-4-6'], name: 'Anthropic', slug: 'anthropic' },
       { authenticated: true, models: ['gpt-5.4'], name: 'OpenAI', slug: 'openai' }
     ]
   })),
-  getHermesConfigRecord: vi.fn(async () => structuredClone(configRecord)),
-  getHermesConfigSchema: vi.fn(async () => ({ fields: schemaFields })),
+  getLobotomy LabsConfigRecord: vi.fn(async () => structuredClone(configRecord)),
+  getLobotomy LabsConfigSchema: vi.fn(async () => ({ fields: schemaFields })),
   getMoaModels: vi.fn(async () => ({ active_preset: '', default_preset: 'default', presets: {} })),
-  saveHermesConfig: vi.fn(async () => ({ ok: true }))
+  saveLobotomy LabsConfig: vi.fn(async () => ({ ok: true }))
 }))
 
 vi.mock('../hooks/use-on-profile-switch', () => ({ useOnProfileSwitch: () => {} }))

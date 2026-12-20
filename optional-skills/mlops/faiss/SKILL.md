@@ -7,7 +7,7 @@ license: MIT
 dependencies: [faiss-cpu, faiss-gpu, numpy]
 platforms: [linux, macos]
 metadata:
-  hermes:
+  lobotomy:
     tags: [RAG, FAISS, Similarity Search, Vector Search, Facebook AI, GPU Acceleration, Billion-Scale, K-NN, HNSW, High Performance, Large Scale]
 
 ---
@@ -165,10 +165,10 @@ index_gpu = faiss.index_cpu_to_all_gpus(index_cpu)
 
 ```python
 from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 
 # Create FAISS vector store
-vectorstore = FAISS.from_documents(docs, OpenAIEmbeddings())
+vectorstore = FAISS.from_documents(docs, model providerEmbeddings())
 
 # Save
 vectorstore.save_local("faiss_index")
@@ -176,7 +176,7 @@ vectorstore.save_local("faiss_index")
 # Load
 vectorstore = FAISS.load_local(
     "faiss_index",
-    OpenAIEmbeddings(),
+    model providerEmbeddings(),
     allow_dangerous_deserialization=True
 )
 

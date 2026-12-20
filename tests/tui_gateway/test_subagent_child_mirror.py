@@ -22,12 +22,12 @@ def server():
     with patch.dict(
         "sys.modules",
         {
-            "hermes_constants": MagicMock(
-                get_hermes_home=MagicMock(return_value="/tmp/hermes_test_child_mirror")
+            "lobotomy_constants": MagicMock(
+                get_lobotomy_home=MagicMock(return_value="/tmp/lobotomy_test_child_mirror")
             ),
-            "hermes_cli.env_loader": MagicMock(),
-            "hermes_cli.banner": MagicMock(),
-            "hermes_state": MagicMock(),
+            "lobotomy_cli.env_loader": MagicMock(),
+            "lobotomy_cli.banner": MagicMock(),
+            "lobotomy_state": MagicMock(),
         },
     ):
         import importlib

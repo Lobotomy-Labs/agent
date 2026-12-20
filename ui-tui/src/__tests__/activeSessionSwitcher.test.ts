@@ -1,5 +1,5 @@
-import type { SessionListRow } from '@hermes/shared/gateway-events'
-import type { SessionActiveItem } from '@hermes/shared/gateway-types'
+import type { SessionListRow } from '@lobotomy/shared/gateway-events'
+import type { SessionActiveItem } from '@lobotomy/shared/gateway-types'
 import { describe, expect, it } from 'vitest'
 
 import {

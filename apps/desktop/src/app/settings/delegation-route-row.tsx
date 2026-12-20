@@ -1,6 +1,6 @@
-import type { ProfileScope } from '@/hermes'
+import type { ProfileScope } from '@/lobotomy'
 import { useI18n } from '@/i18n'
-import type { HermesConfigRecord } from '@/types/hermes'
+import type { Lobotomy LabsConfigRecord } from '@/types/lobotomy'
 
 import { FIELD_DESCRIPTIONS } from './constants'
 import { DelegationModelProviderField, type DelegationModelProviderValue } from './delegation-model-provider-field'
@@ -16,9 +16,9 @@ const DIRECT_ENDPOINT_KEYS = ['delegation.base_url', 'delegation.api_key', 'dele
 
 /** The config after applying a subagent route. */
 export function applyDelegationRoute(
-  config: HermesConfigRecord,
+  config: Lobotomy LabsConfigRecord,
   { model, provider, resetDirectEndpoint }: DelegationModelProviderValue
-): HermesConfigRecord {
+): Lobotomy LabsConfigRecord {
   let next = setNested(setNested(config, 'delegation.model', model), 'delegation.provider', provider)
 
   if (resetDirectEndpoint) {
@@ -34,9 +34,9 @@ export function DelegationRouteRow({
   scope,
   onConfigChange
 }: {
-  config: HermesConfigRecord
+  config: Lobotomy LabsConfigRecord
   scope?: ProfileScope
-  onConfigChange: (next: HermesConfigRecord) => void
+  onConfigChange: (next: Lobotomy LabsConfigRecord) => void
 }) {
   const { t } = useI18n()
 

@@ -1,9 +1,9 @@
-"""Cross-session rate limit guard for Nous Portal.
+"""Cross-session rate limit guard for Lobotomy Portal.
 
 Writes rate limit state to a shared file so all sessions (CLI, gateway, cron,
-auxiliary) can check whether Nous Portal is currently rate-limited before making
+auxiliary) can check whether Lobotomy Portal is currently rate-limited before making
 requests. Without it each 429 fans out into up to 9 calls per turn (3 SDK
-retries x 3 Hermes retries), all counted against RPH.
+retries x 3 Lobotomy Labs retries), all counted against RPH.
 """
 
 from __future__ import annotations
@@ -21,7 +21,7 @@ from agent.retry_utils import parse_retry_after_seconds
 from agent.rate_limit_tracker import (
     _BUCKET_TAGS, _fmt_seconds, _safe_float, _safe_int, has_rate_limit_headers, lower_headers,
 )
-from hermes_cli.auth_constants import _decode_jwt_claims
+from lobotomy_cli.auth_constants import _decode_jwt_claims
 
 logger = logging.getLogger(__name__)
 
@@ -40,10 +40,10 @@ format_remaining = _fmt_seconds
 def _state_path(*, anonymous: bool = False) -> str:
     """Path to the Nous rate limit state file."""
     try:
-        from hermes_constants import get_hermes_home
-        base = get_hermes_home()
+        from lobotomy_constants import get_lobotomy_home
+        base = get_lobotomy_home()
     except ImportError:
-        base = os.path.join(os.path.expanduser("~"), ".hermes")
+        base = os.path.join(os.path.expanduser("~"), ".lobotomy")
     # Signing in must not inherit the anonymous allowance's cooldown (or clear it for
     # another anonymous session). Keep the existing named-account file unchanged.
     return os.path.join(base, "rate_limits", "nous-anonymous.json" if anonymous else "nous.json")
@@ -72,7 +72,7 @@ def _request_org(agent: Any) -> Optional[str]:
     org = claims.get("org_id")
     if not org:
         # Older invoke tokens omit the org. Only the *same* stored login may supply it.
-        from hermes_cli.anon_auth import current_nous_state
+        from lobotomy_cli.anon_auth import current_nous_state
         state = current_nous_state() or {}
         org = state.get("org_id") if state.get("access_token") == key else None
     return org if isinstance(org, str) and org else None
@@ -134,7 +134,7 @@ def record_nous_rate_limit(
     anonymous: bool = False,
     free_plan: Optional[dict] = None,
 ) -> None:
-    """Record that Nous Portal is rate-limited in the shared state file.
+    """Record that Lobotomy Portal is rate-limited in the shared state file.
 
     Reset time comes from ``error_context["reset_at"]`` (the 429 body's own wait), then headers, then
     ``default_cooldown``. The body wins: a welcome-tier refusal says when to retry (410 s), while the
@@ -215,7 +215,7 @@ def _is_exhausted(remaining: Optional[int], reset: Optional[float]) -> bool:
 def is_genuine_nous_rate_limit(
     *, headers: Optional[Mapping[str, str]] = None, last_known_state: Optional[Any] = None,
 ) -> bool:
-    """Decide whether a 429 from Nous Portal is a real account rate limit.
+    """Decide whether a 429 from Lobotomy Portal is a real account rate limit.
 
     Nous multiplexes upstream providers behind one key, so a 429 may be one
     upstream model out of capacity (clears in seconds) rather than our quota;
@@ -231,7 +231,7 @@ def is_genuine_nous_rate_limit(
 def is_long_welcome_rate_limit(error_context: Any) -> bool:
     """True for a Nous welcome-tier ``rate_limited`` refusal whose reset is long enough to be an
     exhausted allowance (``WELCOME_LONG_WAIT_SECONDS``), as parsed into ``error_context``
-    (``welcome_refusal`` from ``hermes_cli.anon_auth.parse_welcome_refusal``). Capacity refusals
+    (``welcome_refusal`` from ``lobotomy_cli.anon_auth.parse_welcome_refusal``). Capacity refusals
     (``at_capacity`` / ``admission_closed``) are never this: they are retried in place."""
     if not isinstance(error_context, dict):
         return False

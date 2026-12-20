@@ -14,7 +14,7 @@ Pretrain LLMs at scale with PyTorch 4D parallelism.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/mlops/torchtitan` |
+| Source | Optional — install with `lobotomy skills install official/mlops/torchtitan` |
 | Path | `optional-skills/mlops/torchtitan` |
 | Version | `1.0.1` |
 | Author | Orchestra Research |
@@ -26,7 +26,7 @@ Pretrain LLMs at scale with PyTorch 4D parallelism.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # TorchTitan - PyTorch Native Distributed LLM Pretraining
@@ -311,7 +311,7 @@ srun torchrun --nnodes=64 --nproc_per_node=8 \
 - **Megatron-LM**: Maximum performance for NVIDIA-only deployments
 - **DeepSpeed**: Broader ZeRO optimization ecosystem, inference support
 - **Axolotl/TRL**: Fine-tuning rather than pretraining
-- **LitGPT**: Educational, smaller-scale training
+- **Litmodel**: Educational, smaller-scale training
 
 ## Common issues
 
@@ -373,7 +373,7 @@ Create seed checkpoint first (see Workflow 4, Step 1).
 | Llama 3.1 | 8B, 70B, 405B | Production |
 | Llama 4 | Various | Experimental |
 | DeepSeek V3 | 16B, 236B, 671B (MoE) | Experimental |
-| GPT-OSS | 20B, 120B (MoE) | Experimental |
+| model-OSS | 20B, 120B (MoE) | Experimental |
 | Qwen 3 | Various | Experimental |
 | Flux | Diffusion | Experimental |
 
@@ -388,13 +388,13 @@ Create seed checkpoint first (see Workflow 4, Step 1).
 
 ## Advanced topics
 
-**FSDP2 configuration**: See [references/fsdp.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md) for detailed FSDP2 vs FSDP1 comparison and ZeRO equivalents.
+**FSDP2 configuration**: See [references/fsdp.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md) for detailed FSDP2 vs FSDP1 comparison and ZeRO equivalents.
 
-**Float8 training**: See [references/float8.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/float8.md) for tensorwise vs rowwise scaling recipes.
+**Float8 training**: See [references/float8.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/float8.md) for tensorwise vs rowwise scaling recipes.
 
-**Checkpointing**: See [references/checkpoint.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md) for HuggingFace conversion and async checkpointing.
+**Checkpointing**: See [references/checkpoint.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md) for HuggingFace conversion and async checkpointing.
 
-**Adding custom models**: See [references/custom-models.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md) for TrainSpec protocol.
+**Adding custom models**: See [references/custom-models.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md) for TrainSpec protocol.
 
 ## Resources
 

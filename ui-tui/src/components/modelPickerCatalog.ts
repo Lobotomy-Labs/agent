@@ -1,8 +1,8 @@
-import { fuzzyRank } from '@hermes/shared/fuzzy'
-import type { ModelOptionProvider, ModelOptionsResult } from '@hermes/shared/gateway-events'
-import type { AnyGatewayEvent } from '@hermes/shared/gateway-types'
-import { modelSearchText } from '@hermes/shared/model-search-text'
-import { providerDisplayNames } from '@hermes/shared/provider-names'
+import { fuzzyRank } from '@lobotomy/shared/fuzzy'
+import type { ModelOptionProvider, ModelOptionsResult } from '@lobotomy/shared/gateway-events'
+import type { AnyGatewayEvent } from '@lobotomy/shared/gateway-types'
+import { modelSearchText } from '@lobotomy/shared/model-search-text'
+import { providerDisplayNames } from '@lobotomy/shared/provider-names'
 import { useCallback, useEffect, useEffectEvent, useRef, useState } from 'react'
 
 import type { GatewayClient } from '../gatewayClient.js'

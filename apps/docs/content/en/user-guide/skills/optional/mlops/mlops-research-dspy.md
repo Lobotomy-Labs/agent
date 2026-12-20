@@ -14,7 +14,7 @@ DSPy: declarative LM programs, auto-optimize prompts, RAG.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/mlops/dspy` |
+| Source | Optional — install with `lobotomy skills install official/mlops/dspy` |
 | Path | `optional-skills/mlops/research/dspy` |
 | Version | `1.0.0` |
 | Author | Orchestra Research |
@@ -26,7 +26,7 @@ DSPy: declarative LM programs, auto-optimize prompts, RAG.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # DSPy: Declarative Language Model Programming
@@ -53,8 +53,8 @@ pip install dspy
 pip install git+https://github.com/stanfordnlp/dspy.git
 
 # With specific LM providers
-pip install dspy[openai]        # OpenAI
-pip install dspy[anthropic]     # Anthropic Claude
+pip install dspy[openai]        # model provider
+pip install dspy[anthropic]     # model provider
 pip install dspy[all]           # All providers
 ```
 
@@ -66,7 +66,7 @@ pip install dspy[all]           # All providers
 import dspy
 
 # Configure your language model
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.model(model="claude-sonnet-4-5-20250929")
 dspy.settings.configure(lm=lm)
 
 # Define a signature (input → output)
@@ -88,7 +88,7 @@ print(response.answer)  # "Paris"
 ```python
 import dspy
 
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.model(model="claude-sonnet-4-5-20250929")
 dspy.settings.configure(lm=lm)
 
 # Use ChainOfThought for better reasoning
@@ -303,12 +303,12 @@ optimized_rag = optimizer.compile(rag, trainset=trainset)
 
 ## LM Provider Configuration
 
-### Anthropic Claude
+### model provider
 
 ```python
 import dspy
 
-lm = dspy.Claude(
+lm = dspy.model(
     model="claude-sonnet-4-5-20250929",
     api_key="your-api-key",  # Or set ANTHROPIC_API_KEY env var
     max_tokens=1000,
@@ -317,10 +317,10 @@ lm = dspy.Claude(
 dspy.settings.configure(lm=lm)
 ```
 
-### OpenAI
+### model provider
 
 ```python
-lm = dspy.OpenAI(
+lm = dspy.model provider(
     model="gpt-4",
     api_key="your-api-key",
     max_tokens=1000
@@ -342,8 +342,8 @@ dspy.settings.configure(lm=lm)
 
 ```python
 # Different models for different tasks
-cheap_lm = dspy.OpenAI(model="gpt-3.5-turbo")
-strong_lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+cheap_lm = dspy.model provider(model="gpt-3.5-turbo")
+strong_lm = dspy.model(model="claude-sonnet-4-5-20250929")
 
 # Use cheap model for retrieval, strong model for reasoning
 with dspy.settings.context(lm=cheap_lm):

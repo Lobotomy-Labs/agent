@@ -2,18 +2,18 @@
 name: page-agent
 description: Embed an in-page natural-language GUI copilot in web apps.
 version: 1.0.0
-author: Hermes Agent
+author: Lobotomy Labs Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [web, javascript, agent, browser, gui, alibaba, embed, copilot, saas]
     category: web-development
 ---
 
 # page-agent
 
-alibaba/page-agent (https://github.com/alibaba/page-agent, 17k+ stars, MIT) is an in-page GUI agent written in TypeScript. It lives inside a webpage, reads the DOM as text (no screenshots, no multi-modal LLM), and executes natural-language instructions like "click the login button, then fill username as John" against the current page. Pure client-side — the host site just includes a script and passes an OpenAI-compatible LLM endpoint.
+alibaba/page-agent (https://github.com/alibaba/page-agent, 17k+ stars, MIT) is an in-page GUI agent written in TypeScript. It lives inside a webpage, reads the DOM as text (no screenshots, no multi-modal LLM), and executes natural-language instructions like "click the login button, then fill username as John" against the current page. Pure client-side — the host site just includes a script and passes an provider-compatible LLM endpoint.
 
 ## When to use this skill
 
@@ -22,19 +22,19 @@ Load this skill when a user wants to:
 - **Ship an AI copilot inside their own web app** (SaaS, admin panel, B2B tool, ERP, CRM) — "users on my dashboard should be able to type 'create invoice for Acme Corp and email it' instead of clicking through five screens"
 - **Modernize a legacy web app** without rewriting the frontend — page-agent drops on top of existing DOM
 - **Add accessibility via natural language** — voice / screen-reader users drive the UI by describing what they want
-- **Demo or evaluate page-agent** against a local (Ollama) or hosted (Qwen, OpenAI, OpenRouter) LLM
+- **Demo or evaluate page-agent** against a local (Ollama) or hosted (Qwen, model provider, OpenRouter) LLM
 - **Build interactive training / product demos** — let an AI walk a user through "how to submit an expense report" live in the real UI
 
 ## When NOT to use this skill
 
-- User wants **Hermes itself to drive a browser** → use Hermes' built-in `browser_exec` tool (local Chromium or a cloud browser). page-agent is the *opposite* direction.
+- User wants **Lobotomy Labs itself to drive a browser** → use Lobotomy Labs' built-in `browser_exec` tool (local Chromium or a cloud browser). page-agent is the *opposite* direction.
 - User wants **cross-tab automation without embedding** → use Playwright, browser-use, or the page-agent Chrome extension
 - User needs **visual grounding / screenshots** → page-agent is text-DOM only; use a multimodal browser agent instead
 
 ## Prerequisites
 
 - Node 22.13+ or 24+, npm 10+ (docs claim 11+ but 10.9 works fine)
-- An OpenAI-compatible LLM endpoint: Qwen (DashScope), OpenAI, Ollama, OpenRouter, or anything speaking `/v1/chat/completions`
+- An provider-compatible LLM endpoint: Qwen (DashScope), model provider, Ollama, OpenRouter, or anything speaking `/v1/chat/completions`
 - Browser with devtools (for debugging)
 
 ## Path 1 — 30-second demo via CDN (no install)
@@ -82,12 +82,12 @@ agent.panel.show()
 await agent.execute('Click submit button, then fill username as John')
 ```
 
-Provider examples (any OpenAI-compatible endpoint works):
+Provider examples (any provider-compatible endpoint works):
 
 | Provider | `baseURL` | `model` |
 |----------|-----------|---------|
 | Qwen / DashScope | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen3.5-plus` |
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| model provider | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | Ollama (local) | `http://localhost:11434/v1` | `qwen3:14b` |
 | OpenRouter | `https://openrouter.ai/api/v1` | `anthropic/claude-sonnet-4.6` |
 
@@ -177,7 +177,7 @@ After Path 3:
 
 - **Demo CDN in production** — don't. It's rate-limited, uses alibaba's free proxy, and their terms forbid production use.
 - **API key exposure** — any key passed to `new PageAgent({apiKey: ...})` ships in your JS bundle. Always proxy through your own backend for real deployments.
-- **Non-OpenAI-compatible endpoints** fail silently or with cryptic errors. If your provider needs native Anthropic/Gemini formatting, use an OpenAI-compatibility proxy (LiteLLM, OpenRouter) in front.
+- **Non-provider-compatible endpoints** fail silently or with cryptic errors. If your provider needs native model provider/Gemini formatting, use an model provider-compatibility proxy (LiteLLM, OpenRouter) in front.
 - **CSP blocks** — sites with strict Content-Security-Policy may refuse to load the CDN script or disallow inline eval. In that case, self-host from your origin.
 - **Restart dev server** after editing `.env` in Path 3 — Vite only reads env at startup.
 - **Node version** — the repo declares `^22.13.0 || >=24`. Node 20 will fail `npm ci` with engine errors.

@@ -200,12 +200,12 @@ class TestFallbackEvictionHonorsChannelOverrides:
     def test_fallback_off_the_channel_model_still_evicts(self, monkeypatch):
         assert self._evicted_after_turn(monkeypatch, _make_source(), "fallback/model") is True
 
-    _WELCOME = "https://welcome-api.nousresearch.com/v1"
+    _WELCOME = "https://welcome-api.github.com/Lobotomy-Labs/v1"
 
     @pytest.mark.parametrize("global_model", ["nous/welcome", "default/model"])
     def test_the_welcome_host_pins_its_model_over_the_channel_model(self, monkeypatch, global_model):
         """AIAgent.__init__ runs a welcome-host agent on ``nous/welcome`` whatever the chat configured."""
-        from hermes_cli.anon_auth import pin_model_for_route
+        from lobotomy_cli.anon_auth import pin_model_for_route
 
         agent_model = pin_model_for_route("nous", self._WELCOME, "chan/model")
         assert agent_model == "nous/welcome"
@@ -239,7 +239,7 @@ class TestFallbackEvictionHonorsChannelOverrides:
         """The agent was built on the session's /model choice, so drift is measured from it."""
         assert self._evicted_after_turn(
             monkeypatch, _make_source(), agent_model, global_model="backing/model", session_model="nous/welcome",
-            session_provider=session_provider, provider="nous", base_url="https://inference-api.nousresearch.com/v1",
+            session_provider=session_provider, provider="nous", base_url="https://inference-api.github.com/Lobotomy-Labs/v1",
             **({"_nous_model_switch": switch} if switch else {}),
         ) is evicted
 
@@ -303,24 +303,24 @@ class TestOneTurnNeverPersisted:
 
     @staticmethod
     def _runner_with_store(tmp_path, monkeypatch):
-        import hermes_yaml as _yaml
+        import lobotomy_yaml as _yaml
 
         import gateway.run as gateway_run
         from gateway.run import GatewayRunner
-        from hermes_cli.model_switch import ModelSwitchResult
+        from lobotomy_cli.model_switch import ModelSwitchResult
 
-        hermes_home = tmp_path / ".hermes"
-        hermes_home.mkdir()
-        (hermes_home / "config.yaml").write_text(
+        lobotomy_home = tmp_path / ".lobotomy"
+        lobotomy_home.mkdir()
+        (lobotomy_home / "config.yaml").write_text(
             _yaml.safe_dump(
                 {"model": {"default": "old-model", "provider": "openrouter"}}
             ),
             encoding="utf-8",
         )
-        monkeypatch.setattr(gateway_run, "_hermes_home", hermes_home)
+        monkeypatch.setattr(gateway_run, "_lobotomy_home", lobotomy_home)
         monkeypatch.setattr("agent.models_dev.fetch_models_dev", dict)
         monkeypatch.setattr(
-            "hermes_cli.model_switch.switch_model",
+            "lobotomy_cli.model_switch.switch_model",
             lambda **kw: ModelSwitchResult(
                 success=True,
                 new_model="gpt-5.5",
@@ -333,8 +333,8 @@ class TestOneTurnNeverPersisted:
                 provider_label="OpenRouter",
             ),
         )
-        monkeypatch.setattr("hermes_constants.get_hermes_home", lambda: hermes_home)
-        monkeypatch.setattr("hermes_cli.config.get_hermes_home", lambda: hermes_home)
+        monkeypatch.setattr("lobotomy_constants.get_lobotomy_home", lambda: lobotomy_home)
+        monkeypatch.setattr("lobotomy_cli.config.get_lobotomy_home", lambda: lobotomy_home)
 
         runner = object.__new__(GatewayRunner)
         runner.adapters = {}

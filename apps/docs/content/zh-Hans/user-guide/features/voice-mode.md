@@ -1,29 +1,29 @@
 ---
 sidebar_position: 10
 title: "语音模式"
-description: "与 Hermes Agent 进行实时语音对话 — CLI、Telegram、Discord（私信、文字频道和语音频道）"
+description: "与 Lobotomy Labs Agent 进行实时语音对话 — CLI、Telegram、Discord（私信、文字频道和语音频道）"
 ---
 
 # 语音模式
 
-Hermes Agent 支持在 CLI 和消息平台上进行完整的语音交互。通过麦克风与 Agent 对话，听取语音回复，并在 Discord 语音频道中进行实时语音对话。
+Lobotomy Labs Agent 支持在 CLI 和消息平台上进行完整的语音交互。通过麦克风与 Agent 对话，听取语音回复，并在 Discord 语音频道中进行实时语音对话。
 
-如需包含推荐配置和实际使用模式的实践指南，请参阅 [使用 Hermes 的语音模式](../../guides/use-voice-mode-with-hermes.md)。
+如需包含推荐配置和实际使用模式的实践指南，请参阅 [使用 Lobotomy Labs 的语音模式](../../guides/use-voice-mode-with-lobotomy.md)。
 
 ## 前提条件
 
 使用语音功能前，请确保已完成以下准备：
 
-1. **已安装 Hermes Agent** — 通过安装脚本（参见 [安装](../../getting-started/installation.md)）
-2. **已配置 LLM 提供商** — 运行 `hermes model` 或在 `~/.hermes/.env` 中设置首选提供商的凭据
-3. **基础设置正常** — 运行 `hermes` 验证 Agent 能够响应文字消息，再启用语音功能
+1. **已安装 Lobotomy Labs Agent** — 通过安装脚本（参见 [安装](../../getting-started/installation.md)）
+2. **已配置 LLM 提供商** — 运行 `lobotomy model` 或在 `~/.lobotomy/.env` 中设置首选提供商的凭据
+3. **基础设置正常** — 运行 `lobotomy` 验证 Agent 能够响应文字消息，再启用语音功能
 
 :::tip
-`~/.hermes/` 目录和默认的 `config.yaml` 会在首次运行 `hermes` 时自动创建。只需手动创建 `~/.hermes/.env` 来存放 API 密钥。
+`~/.lobotomy/` 目录和默认的 `config.yaml` 会在首次运行 `lobotomy` 时自动创建。只需手动创建 `~/.lobotomy/.env` 来存放 API 密钥。
 :::
 
-:::tip[Nous Portal 同时覆盖两项]
-付费的 [Nous Portal](./tool-gateway.md) 订阅通过 Tool Gateway 同时提供 LLM（第 2 步）**和** OpenAI TTS — 无需单独的 OpenAI 密钥。全新安装时，`hermes setup --portal` 可一次性完成两项配置。
+:::tip[Lobotomy Portal 同时覆盖两项]
+付费的 [Lobotomy Portal](./tool-gateway.md) 订阅通过 Tool Gateway 同时提供 LLM（第 2 步）**和** model provider TTS — 无需单独的 model provider 密钥。全新安装时，`lobotomy setup --portal` 可一次性完成两项配置。
 :::
 
 ## 概览
@@ -38,8 +38,8 @@ Hermes Agent 支持在 CLI 和消息平台上进行完整的语音交互。通�
 
 ### Python 包
 
-通过 `hermes tools` 配置语音提供商。缺失的内置功能依赖由 PM 按策略和目标平台支持准备。
-如果选择的环境改变，请按提示重启 Hermes。
+通过 `lobotomy tools` 配置语音提供商。缺失的内置功能依赖由 PM 按策略和目标平台支持准备。
+如果选择的环境改变，请按提示重启 Lobotomy Labs。
 桌面包预装其支持的引擎；Docker 使用较小集合并关闭按需安装。
 不要修改签名载荷或系统 Python。手动开发环境参见[开发配置](../../developer-guide/contributing.md)。
 
@@ -78,17 +78,17 @@ sudo apt install espeak-ng   # for NeuTTS
 
 ### API 密钥
 
-添加到 `~/.hermes/.env`：
+添加到 `~/.lobotomy/.env`：
 
 ```bash
 # 语音转文字（STT）— 本地提供商完全不需要密钥
 # 本地 Faster-Whisper 由 PM 在支持的目标上准备，无需 STT API key。
 GROQ_API_KEY=your-key                 # Groq Whisper — 速度快，有免费额度（云端）
-VOICE_TOOLS_OPENAI_KEY=your-key       # OpenAI Whisper — 付费（云端）
+VOICE_TOOLS_OPENAI_KEY=your-key       # model provider Whisper — 付费（云端）
 
 # 文字转语音（TTS，可选 — Edge TTS 和 NeuTTS 无需任何密钥）
 ELEVENLABS_API_KEY=***           # ElevenLabs — 高级音质
-# 上方的 VOICE_TOOLS_OPENAI_KEY 同时启用 OpenAI TTS
+# 上方的 VOICE_TOOLS_OPENAI_KEY 同时启用 model provider TTS
 ```
 
 :::tip
@@ -99,14 +99,14 @@ ELEVENLABS_API_KEY=***           # ElevenLabs — 高级音质
 
 ## CLI 语音模式
 
-语音模式在**经典 CLI**（`hermes chat`）和 **TUI**（`hermes --tui`）中均可使用。两者行为完全一致 — 相同的斜杠命令、相同的 VAD（语音活动检测）静音检测、相同的流式 TTS、相同的幻觉过滤器。TUI 额外将崩溃诊断日志转发至 `~/.hermes/logs/`，以便在异常音频后端出现按键录音失败时提供完整堆栈跟踪，而非静默消失。
+语音模式在**经典 CLI**（`lobotomy chat`）和 **TUI**（`lobotomy --tui`）中均可使用。两者行为完全一致 — 相同的斜杠命令、相同的 VAD（语音活动检测）静音检测、相同的流式 TTS、相同的幻觉过滤器。TUI 额外将崩溃诊断日志转发至 `~/.lobotomy/logs/`，以便在异常音频后端出现按键录音失败时提供完整堆栈跟踪，而非静默消失。
 
 ### 快速开始
 
 启动 CLI 并启用语音模式：
 
 ```bash
-hermes                # 启动交互式 CLI
+lobotomy                # 启动交互式 CLI
 ```
 
 然后在 CLI 中使用以下命令：
@@ -121,7 +121,7 @@ hermes                # 启动交互式 CLI
 
 ### 工作原理
 
-1. 使用 `hermes` 启动 CLI，并通过 `/voice on` 启用语音模式
+1. 使用 `lobotomy` 启动 CLI，并通过 `/voice on` 启用语音模式
 2. **按下 Ctrl+B** — 播放提示音（880Hz），开始录音
 3. **开始说话** — 实时音频电平条显示输入状态：`● [▁▂▃▅▇▇▅▂] ❯`
 4. **停止说话** — 静音 3 秒后自动停止录音
@@ -133,12 +133,12 @@ hermes                # 启动交互式 CLI
 此循环持续进行，直到在录音过程中按下 **Ctrl+B**（退出连续模式），或连续 3 次录音均未检测到语音为止。
 
 :::tip
-录音键可通过 `~/.hermes/config.yaml` 中的 `voice.record_key` 配置（默认：`ctrl+b`）。
+录音键可通过 `~/.lobotomy/config.yaml` 中的 `voice.record_key` 配置（默认：`ctrl+b`）。
 :::
 
 ### 回复指引
 
-当回复会被朗读而不是阅读时，Hermes 会在这一条消息上附加一条简短说明，让模型像说话一样作答：几句短句，不用表格或代码块，开始耗时较长的工具操作前用一句话预告，最后给出简短的口头答复。适用于：
+当回复会被朗读而不是阅读时，Lobotomy Labs 会在这一条消息上附加一条简短说明，让模型像说话一样作答：几句短句，不用表格或代码块，开始耗时较长的工具操作前用一句话预告，最后给出简短的口头答复。适用于：
 
 - CLI、TUI 或 Desktop 语音对话中的语音轮次；
 - 回复以音频发出的消息平台聊天（`/voice tts`、`/voice on` 下的语音消息，或聊天未设置 `/voice` 模式时的 `voice.auto_tts`）。
@@ -154,16 +154,16 @@ voice:
 
 ### 语音指令
 
-用你自己的话告诉 Hermes 在每次语音对话中如何与你交谈。它们随每个语音轮次发送（位于上面的回复指引之后，冲突时以它们为准），在 `gpt-live` 模式下也会追加到 GPT-Live 人设中。键入的消息不会带上它们。
+用你自己的话告诉 Lobotomy Labs 在每次语音对话中如何与你交谈。它们随每个语音轮次发送（位于上面的回复指引之后，冲突时以它们为准），在 `gpt-live` 模式下也会追加到 model-Live 人设中。键入的消息不会带上它们。
 
 ```yaml
 voice:
   instructions: "I speak English, sometimes Indonesian. Always reply in English."
 ```
 
-可以用来指定回答语言、朗读时需要多少细节，或名字的读法。`concise_responses: false` 时 `voice.instructions` 依然生效；`voice.gpt_live.instructions` 仍是仅用于 GPT-Live 的补充。在 Desktop 应用中，这两项设置位于 **设置 → 语音 → 对话**。
+可以用来指定回答语言、朗读时需要多少细节，或名字的读法。`concise_responses: false` 时 `voice.instructions` 依然生效；`voice.gpt_live.instructions` 仍是仅用于 model-Live 的补充。在 Desktop 应用中，这两项设置位于 **设置 → 语音 → 对话**。
 
-**订阅还是 API 密钥：** GPT-Live 和 Grok Voice 可以使用消费级订阅登录（GPT-Live 用 ChatGPT 登录，Grok Voice 用 `hermes auth add xai-oauth` 的 SuperGrok / X Premium+ 登录），也可以使用你自己的 API 密钥。`voice.gpt_live.auth` 与 `voice.grok_live.auth` 按引擎选择：`auto`（默认）先用订阅，当套餐拒绝通话或语音额度用完时改用 API 密钥（按分钟计费）并提示；`subscription` 只用订阅，失败时提示可一键切换到 API 密钥；`api_key` 只用 API 密钥。Desktop 应用的 **设置 → 语音 → 对话** 在引擎选择器下方显示每个引擎的登录与密钥状态、这一选择，以及下次通话将使用哪种凭据。Gemini Live 没有订阅选项：没有任何 Google 套餐包含 Live API，必须使用 Gemini API 密钥。
+**订阅还是 API 密钥：** model-Live 和 Grok Voice 可以使用消费级订阅登录（model-Live 用 Chatmodel 登录，Grok Voice 用 `lobotomy auth add xai-oauth` 的 SuperGrok / X Premium+ 登录），也可以使用你自己的 API 密钥。`voice.gpt_live.auth` 与 `voice.grok_live.auth` 按引擎选择：`auto`（默认）先用订阅，当套餐拒绝通话或语音额度用完时改用 API 密钥（按分钟计费）并提示；`subscription` 只用订阅，失败时提示可一键切换到 API 密钥；`api_key` 只用 API 密钥。Desktop 应用的 **设置 → 语音 → 对话** 在引擎选择器下方显示每个引擎的登录与密钥状态、这一选择，以及下次通话将使用哪种凭据。Gemini Live 没有订阅选项：没有任何 Google 套餐包含 Live API，必须使用 Gemini API 密钥。
 
 ### 静音检测
 
@@ -199,8 +199,8 @@ Whisper 有时会从静音或背景噪音中生成幻觉文字（如"Thank you f
 启动 gateway 以连接到消息平台：
 
 ```bash
-hermes gateway        # 启动 gateway（连接到已配置的平台）
-hermes gateway setup  # 首次配置的交互式设置向导
+lobotomy gateway        # 启动 gateway（连接到已配置的平台）
+lobotomy gateway setup  # 首次配置的交互式设置向导
 ```
 
 ### Discord：频道与私信
@@ -214,10 +214,10 @@ Bot 在 Discord 上支持两种交互模式：
 
 **私信（个人使用推荐）：** 直接与 Bot 开启私信并发送消息 — 无需 @提及。语音回复和所有命令与在频道中使用完全相同。
 
-**服务器频道：** Bot 仅在被 @提及时响应（例如 `@hermesbyt4 你好`）。请确保从提及弹窗中选择 **Bot 用户**，而非同名角色。
+**服务器频道：** Bot 仅在被 @提及时响应（例如 `@lobotomybyt4 你好`）。请确保从提及弹窗中选择 **Bot 用户**，而非同名角色。
 
 :::tip
-如需在服务器频道中禁用提及要求，在 `~/.hermes/.env` 中添加：
+如需在服务器频道中禁用提及要求，在 `~/.lobotomy/.env` 中添加：
 ```bash
 DISCORD_REQUIRE_MENTION=false
 ```
@@ -328,7 +328,7 @@ Bot 会从以下路径自动加载编解码器：
 #### 4. 环境变量
 
 ```bash
-# ~/.hermes/.env
+# ~/.lobotomy/.env
 
 # Discord bot（已为文字功能配置）
 DISCORD_BOT_TOKEN=your-bot-token
@@ -339,13 +339,13 @@ DISCORD_ALLOWED_USERS=your-user-id
 
 # TTS — 可选。Edge TTS 和 NeuTTS 无需密钥。
 # ELEVENLABS_API_KEY=***      # 高级音质
-# VOICE_TOOLS_OPENAI_KEY=***  # OpenAI TTS / Whisper
+# VOICE_TOOLS_OPENAI_KEY=***  # model provider TTS / Whisper
 ```
 
 ### 启动 Gateway
 
 ```bash
-hermes gateway        # 使用现有配置启动
+lobotomy gateway        # 使用现有配置启动
 ```
 
 Bot 应在几秒内在 Discord 中上线。
@@ -371,7 +371,7 @@ Bot 加入语音频道后：
 
 1. **独立监听**每位用户的音频流
 2. **检测静音** — 至少 0.5 秒语音后出现 1.5 秒静音即触发处理
-3. **转录**音频（通过本地、Groq 或 OpenAI 的 Whisper STT）
+3. **转录**音频（通过本地、Groq 或 model provider 的 Whisper STT）
 4. **处理**完整的 Agent 流水线（会话、工具、记忆）
 5. **语音回复**通过 TTS 在语音频道中播放
 
@@ -393,7 +393,7 @@ Bot 在播放 TTS 回复时会自动暂停音频监听，防止听到并重复�
 只有 `DISCORD_ALLOWED_USERS` 或 `DISCORD_ALLOWED_ROLES` 允许的用户才能通过语音进行交互；每次说话时都会为说话者检查身份组。其他用户的音频会被静默忽略。
 
 ```bash
-# ~/.hermes/.env
+# ~/.lobotomy/.env
 DISCORD_ALLOWED_USERS=284102345871466496
 ```
 
@@ -410,7 +410,7 @@ voice:
   max_recording_seconds: 120       # 最大录音时长
   auto_tts: false                  # 启用语音模式时自动开启 TTS
   concise_responses: true          # 回复会被朗读时保持简短、适合口语（CLI、TUI、Desktop、消息平台）
-  instructions: ""                 # 你自己为每次语音对话写的指令（语音轮次 + GPT-Live）
+  instructions: ""                 # 你自己为每次语音对话写的指令（语音轮次 + model-Live）
   beep_enabled: true               # 播放录音开始/结束提示音
   silence_threshold: 200           # 静音判定的 RMS 电平（0-32767）
   silence_duration: 3.0            # 自动停止前的静音秒数
@@ -438,7 +438,7 @@ tts:
   openai:
     model: "gpt-4o-mini-tts"
     voice: "alloy"                 # alloy, echo, fable, onyx, nova, shimmer
-    base_url: "https://api.openai.com/v1"  # 可选：覆盖为自托管或兼容 OpenAI 的端点
+    base_url: "https://api.openai.com/v1"  # 可选：覆盖为自托管或兼容 model provider 的端点
   neutts:
     ref_audio: ''
     ref_text: ''
@@ -452,17 +452,17 @@ tts:
 # 语音转文字提供商（本地无需密钥）
 # 本地 Faster-Whisper 由 PM 在支持的目标上准备，无需 STT API key。
 GROQ_API_KEY=...                    # Groq Whisper（速度快，有免费额度）
-VOICE_TOOLS_OPENAI_KEY=...         # OpenAI Whisper（付费）
+VOICE_TOOLS_OPENAI_KEY=...         # model provider Whisper（付费）
 
 # STT 高级覆盖（可选）
 STT_GROQ_MODEL=whisper-large-v3-turbo    # 覆盖默认 Groq STT 模型
-STT_OPENAI_MODEL=whisper-1               # 覆盖默认 OpenAI STT 模型
+STT_OPENAI_MODEL=whisper-1               # 覆盖默认 model provider STT 模型
 GROQ_BASE_URL=https://api.groq.com/openai/v1     # 自定义 Groq 端点
-STT_OPENAI_BASE_URL=https://api.openai.com/v1    # 自定义 OpenAI STT 端点
+STT_OPENAI_BASE_URL=https://api.openai.com/v1    # 自定义 model provider STT 端点
 
 # 文字转语音提供商（Edge TTS 和 NeuTTS 无需密钥）
 ELEVENLABS_API_KEY=***             # ElevenLabs（高级音质）
-# 上方的 VOICE_TOOLS_OPENAI_KEY 同时启用 OpenAI TTS
+# 上方的 VOICE_TOOLS_OPENAI_KEY 同时启用 model provider TTS
 
 # Discord 语音频道
 DISCORD_BOT_TOKEN=...
@@ -478,9 +478,9 @@ DISCORD_ALLOWED_USERS=...
 | **本地** | `large-v3` | 慢 | 最佳 | 免费 | 否 |
 | **Groq** | `whisper-large-v3-turbo` | 非常快（约 0.5 秒） | 良好 | 免费额度 | 是 |
 | **Groq** | `whisper-large-v3` | 快（约 1 秒） | 较好 | 免费额度 | 是 |
-| **OpenAI** | `whisper-1` | 快（约 1 秒） | 良好 | 付费 | 是 |
-| **OpenAI** | `gpt-4o-transcribe` | 中等（约 2 秒） | 最佳 | 付费 | 是 |
-| **OpenAI** | `gpt-transcribe` | 快 | 最佳 | 付费（$0.0045/分钟） | 是 |
+| **model provider** | `whisper-1` | 快（约 1 秒） | 良好 | 付费 | 是 |
+| **model provider** | `gpt-4o-transcribe` | 中等（约 2 秒） | 最佳 | 付费 | 是 |
+| **model provider** | `gpt-transcribe` | 快 | 最佳 | 付费（$0.0045/分钟） | 是 |
 
 提供商优先级（自动回退）：**本地** > **groq** > **openai**
 
@@ -490,7 +490,7 @@ DISCORD_ALLOWED_USERS=...
 |----------|---------|------|---------|-------------|
 | **Edge TTS** | 良好 | 免费 | 约 1 秒 | 否 |
 | **ElevenLabs** | 优秀 | 付费 | 约 2 秒 | 是 |
-| **OpenAI TTS** | 良好 | 付费 | 约 1.5 秒 | 是 |
+| **model provider TTS** | 良好 | 付费 | 约 1.5 秒 | 是 |
 | **NeuTTS** | 良好 | 免费 | 取决于 CPU/GPU | 否 |
 
 NeuTTS 使用上方的 `tts.neutts` 配置块。
@@ -514,7 +514,7 @@ Bot 在服务器频道中默认需要 @提及。请确认：
 
 1. 输入 `@` 后选择 **Bot 用户**（带有 #discriminator），而非同名**角色**
 2. 或改用私信 — 无需提及
-3. 或在 `~/.hermes/.env` 中设置 `DISCORD_REQUIRE_MENTION=false`
+3. 或在 `~/.lobotomy/.env` 中设置 `DISCORD_REQUIRE_MENTION=false`
 
 ### Bot 加入语音频道但听不到我说话
 
@@ -526,7 +526,7 @@ Bot 在服务器频道中默认需要 @提及。请确认：
 
 - 验证 STT 是否可用：安装 `faster-whisper`（无需密钥）或设置 `GROQ_API_KEY` / `VOICE_TOOLS_OPENAI_KEY`
 - 检查 LLM 模型是否已配置且可访问
-- 查看 gateway 日志：`tail -f ~/.hermes/logs/gateway.log`
+- 查看 gateway 日志：`tail -f ~/.lobotomy/logs/gateway.log`
 
 ### Bot 有文字回复但语音频道中没有声音
 

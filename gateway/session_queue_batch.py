@@ -16,7 +16,7 @@ from session_rules.automation import automation_descriptor
 def _viewer_key(row):
     payload = row['payload']
     if (not is_viewer_input(row) or payload.get('finite') or payload.get('unattended')
-            or payload.get('hermes_launched') or 'kanban_card_v1' in payload
+            or payload.get('lobotomy_launched') or 'kanban_card_v1' in payload
             or payload['text'].lstrip().startswith('/') or payload.get('display_v1', {}).get('kind')):
         return None
     cli = payload.get('cli_turn_v1', {})

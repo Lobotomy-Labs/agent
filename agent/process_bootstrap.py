@@ -4,7 +4,7 @@ Lazy OpenAI SDK import (``_OpenAIProxy`` keeps ``isinstance`` and
 ``patch("agent.process_bootstrap.OpenAI")`` working), crash-resistant stdio
 (``_SafeWriter``), env-only HTTP proxy resolution, and the httpcore backend that
 runs sync httpx connects through the process-wide Happy Eyeballs racer
-(``hermes_bootstrap``).
+(``lobotomy_bootstrap``).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ import sys
 import threading
 from typing import Any, Optional
 
-from hermes_bootstrap import _happy_eyeballs_create_connection
+from lobotomy_bootstrap import _happy_eyeballs_create_connection
 from utils import base_url_hostname, normalize_proxy_url
 from agent.proxy_bypass import first_proxy_env_value, should_bypass_proxy
 from agent.thread_scoped_output import _ThreadRoutingStream
@@ -38,7 +38,7 @@ _SHARED_TRANSPORTS_MAX = 32
 # ``request.extensions`` key stamped by ``_SharedTransport.handle_request``;
 # the socket-abort walker in agent_runtime_helpers uses it to find only the
 # owning client's in-flight connections on a shared pool.
-HERMES_TRANSPORT_OWNER_EXT = "hermes_transport_owner"
+LOBOTOMY_TRANSPORT_OWNER_EXT = "lobotomy_transport_owner"
 
 
 class _HappyEyeballsSyncBackend:
@@ -76,11 +76,11 @@ class _HappyEyeballsSyncBackend:
 
 # Idle keep-alive reap. 20 s stays below reverse proxies' 30-60 s idle timeouts, so no pooled socket
 # lingers in CLOSE-WAIT (#54049, #67012). Hosts listed here were measured to keep an idle connection
-# open for minutes (inference-api.nousresearch.com: still reused after 185 s), so their pool keeps one
+# open for minutes (inference-api.github.com/Lobotomy-Labs: still reused after 185 s), so their pool keeps one
 # for 120 s and a turn sent after the user read the last reply skips a fresh TCP+TLS handshake.
 _DEFAULT_KEEPALIVE_EXPIRY = 20.0
 _LONG_IDLE_KEEPALIVE_EXPIRY = 120.0
-_LONG_IDLE_HOSTS = frozenset({"inference-api.nousresearch.com"})
+_LONG_IDLE_HOSTS = frozenset({"inference-api.github.com/Lobotomy-Labs"})
 
 
 def _keepalive_expiry(base_url: str, proxy: Optional[str]) -> float:
@@ -248,7 +248,7 @@ def _shared_transport_cls():
         def handle_request(self, request: Any) -> Any:
             if self._closed:
                 raise RuntimeError("Cannot send a request, as the client has been closed.")
-            request.extensions[HERMES_TRANSPORT_OWNER_EXT] = id(self)
+            request.extensions[LOBOTOMY_TRANSPORT_OWNER_EXT] = id(self)
             return self._inner.handle_request(request)
 
         def close(self) -> None:

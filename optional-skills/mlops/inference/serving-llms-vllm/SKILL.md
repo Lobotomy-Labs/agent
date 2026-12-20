@@ -1,14 +1,14 @@
 ---
 name: serving-llms-vllm
-description: "vLLM: high-throughput LLM serving, OpenAI API, quantization."
+description: "vLLM: high-throughput LLM serving, model provider API, quantization."
 version: 1.0.1
 author: Orchestra Research
 license: MIT
 dependencies: [vllm, torch, transformers]
 platforms: [linux, macos]
 metadata:
-  hermes:
-    tags: [vLLM, Inference Serving, PagedAttention, Continuous Batching, High Throughput, Production, OpenAI API, Quantization, Tensor Parallelism]
+  lobotomy:
+    tags: [vLLM, Inference Serving, PagedAttention, Continuous Batching, High Throughput, Production, model provider API, Quantization, Tensor Parallelism]
 
 ---
 
@@ -16,7 +16,7 @@ metadata:
 
 ## When to use
 
-Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports OpenAI-compatible endpoints, quantization (GPTQ/AWQ/FP8), and tensor parallelism.
+Use when deploying production LLM APIs, optimizing inference latency/throughput, or serving models with limited GPU memory. Supports provider-compatible endpoints, quantization (modelQ/AWQ/FP8), and tensor parallelism.
 
 ## Quick start
 
@@ -38,14 +38,14 @@ outputs = llm.generate(["Explain quantum computing"], sampling)
 print(outputs[0].outputs[0].text)
 ```
 
-**OpenAI-compatible server**:
+**provider-compatible server**:
 ```bash
 vllm serve meta-llama/Meta-Llama-3-8B-Instruct
 
-# Query with OpenAI SDK
+# Query with model provider SDK
 python -c "
-from openai import OpenAI
-client = OpenAI(base_url='http://localhost:8000/v1', api_key='EMPTY')
+from openai import model provider
+client = model provider(base_url='http://localhost:8000/v1', api_key='EMPTY')
 print(client.chat.completions.create(
     model='meta-llama/Meta-Llama-3-8B-Instruct',
     messages=[{'role': 'user', 'content': 'Hello!'}]
@@ -238,7 +238,7 @@ Quantization Setup:
 **Step 1: Choose quantization method**
 
 - **AWQ**: Best for 70B models, minimal accuracy loss
-- **GPTQ**: Wide model support, good compression
+- **modelQ**: Wide model support, good compression
 - **FP8**: Fastest on H100 GPUs
 
 **Step 2: Find or create quantized model**
@@ -275,7 +275,7 @@ Test outputs match expected quality:
 
 **Use vLLM when:**
 - Deploying production LLM APIs (100+ req/sec)
-- Serving OpenAI-compatible endpoints
+- Serving provider-compatible endpoints
 - Limited GPU memory but need large models
 - Multi-user applications (chatbots, assistants)
 - Need low latency with high throughput
@@ -350,7 +350,7 @@ vllm serve MODEL \
 
 **Performance optimization**: See [references/optimization.md](references/optimization.md) for PagedAttention tuning, continuous batching details, and benchmark results.
 
-**Quantization guide**: See [references/quantization.md](references/quantization.md) for AWQ/GPTQ/FP8 setup, model preparation, and accuracy comparisons.
+**Quantization guide**: See [references/quantization.md](references/quantization.md) for AWQ/modelQ/FP8 setup, model preparation, and accuracy comparisons.
 
 **Troubleshooting**: See [references/troubleshooting.md](references/troubleshooting.md) for detailed error messages, debugging steps, and performance diagnostics.
 
@@ -358,7 +358,7 @@ vllm serve MODEL \
 
 - **Small models (7B-13B)**: 1x A10 (24GB) or A100 (40GB)
 - **Medium models (30B-40B)**: 2x A100 (40GB) with tensor parallelism
-- **Large models (70B+)**: 4x A100 (40GB) or 2x A100 (80GB), use AWQ/GPTQ
+- **Large models (70B+)**: 4x A100 (40GB) or 2x A100 (80GB), use AWQ/modelQ
 
 Supported platforms: NVIDIA (primary), AMD ROCm, Intel GPUs, TPUs
 

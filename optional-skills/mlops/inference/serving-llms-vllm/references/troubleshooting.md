@@ -228,9 +228,9 @@ sudo ufw allow 8000
 
 1. **Increase timeout**:
 ```python
-from openai import OpenAI
+from openai import model provider
 
-client = OpenAI(
+client = model provider(
     base_url="http://localhost:8000/v1",
     api_key="EMPTY",
     timeout=300.0  # 5 minute timeout
@@ -261,7 +261,7 @@ session.mount('http://', HTTPAdapter(max_retries=retries))
 ```bash
 # Ensure correct quantization method
 vllm serve MODEL --quantization awq  # For AWQ models
-vllm serve MODEL --quantization gptq  # For GPTQ models
+vllm serve MODEL --quantization gptq  # For modelQ models
 
 # Check model card for quantization type
 ```

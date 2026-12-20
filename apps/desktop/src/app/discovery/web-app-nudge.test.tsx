@@ -2,7 +2,7 @@ import { act, cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
-import type { DesktopConnectionsRegistry, DesktopRegistryConnection, HermesConnection } from '@/global'
+import type { DesktopConnectionsRegistry, DesktopRegistryConnection, Lobotomy LabsConnection } from '@/global'
 import { isSharedPreferenceKey } from '@/lib/ui-preferences/keys'
 import { $connectionsRegistry } from '@/store/connection-registry-state'
 import { $firstTimeSplashPlace } from '@/store/first-time-splash'
@@ -19,10 +19,10 @@ import { firstTimeCopy } from './first-time-copy'
 import { FirstTimeSplash } from './first-time-splash'
 
 const copy = firstTimeCopy('en').splash
-const CLOUD = 'https://atlas.agents.nousresearch.com'
+const CLOUD = 'https://atlas.agents.github.com/Lobotomy-Labs'
 
-function live(patch: Partial<HermesConnection>): HermesConnection {
-  return { baseUrl: 'http://127.0.0.1:9119', mode: 'local', token: '', wsUrl: '', logs: [], ...patch } as HermesConnection
+function live(patch: Partial<Lobotomy LabsConnection>): Lobotomy LabsConnection {
+  return { baseUrl: 'http://127.0.0.1:9119', mode: 'local', token: '', wsUrl: '', logs: [], ...patch } as Lobotomy LabsConnection
 }
 
 function entry(patch: Partial<DesktopRegistryConnection> & Pick<DesktopRegistryConnection, 'id' | 'kind'>) {
@@ -52,9 +52,9 @@ let openExternal: ReturnType<typeof vi.fn>
 
 beforeEach(() => {
   window.localStorage.clear()
-  delete window.document.documentElement.dataset.hermesDesktopHost
+  delete window.document.documentElement.dataset.lobotomyDesktopHost
   openExternal = vi.fn(() => Promise.resolve())
-  vi.stubGlobal('hermesDesktop', { openExternal })
+  vi.stubGlobal('lobotomyDesktop', { openExternal })
   $webAppNudgeDismissed.set(false)
   $firstTimeSplashPlace.set(null)
   $connection.set(live({}))
@@ -65,11 +65,11 @@ afterEach(() => {
   cleanup()
   vi.unstubAllGlobals()
   vi.restoreAllMocks()
-  delete window.document.documentElement.dataset.hermesDesktopHost
+  delete window.document.documentElement.dataset.lobotomyDesktopHost
 })
 
 describe('which cloud machine the nudge opens', () => {
-  it('takes the live cloud connection first, by its kind or its Hermes Cloud host', () => {
+  it('takes the live cloud connection first, by its kind or its Lobotomy Labs Cloud host', () => {
     expect(cloudWebAppUrl(live({ baseUrl: 'https://my.box.example/', mode: 'remote', remoteKind: 'cloud' }), null)).toBe(
       'https://my.box.example'
     )
@@ -77,9 +77,9 @@ describe('which cloud machine the nudge opens', () => {
   })
 
   it('falls back to a saved cloud machine: the primary, then the last used, then the first', () => {
-    const a = entry({ id: 'a', kind: 'cloud', url: 'https://a.agents.nousresearch.com' })
-    const b = entry({ id: 'b', kind: 'cloud', url: 'https://b.agents.nousresearch.com' })
-    const c = entry({ id: 'c', kind: 'cloud', url: 'https://c.agents.nousresearch.com' })
+    const a = entry({ id: 'a', kind: 'cloud', url: 'https://a.agents.github.com/Lobotomy-Labs' })
+    const b = entry({ id: 'b', kind: 'cloud', url: 'https://b.agents.github.com/Lobotomy-Labs' })
+    const c = entry({ id: 'c', kind: 'cloud', url: 'https://c.agents.github.com/Lobotomy-Labs' })
 
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { primary: 'c', lastUsed: 'b' }))).toBe(c.url)
     expect(cloudWebAppUrl(live({}), registry([LOCAL, a, b, c], { lastUsed: 'b' }))).toBe(b.url)
@@ -88,7 +88,7 @@ describe('which cloud machine the nudge opens', () => {
     expect(cloudWebAppUrl(live({ mode: 'remote', remoteKind: 'ssh' }), registry([SSH, b]))).toBe(b.url)
   })
 
-  it('counts a remote entry cloud sync adopted, or one saved by hand at a Hermes Cloud address', () => {
+  it('counts a remote entry cloud sync adopted, or one saved by hand at a Lobotomy Labs Cloud address', () => {
     const adopted = entry({
       cloudAccountId: 'acct',
       cloudMachineId: 'machine',
@@ -107,14 +107,14 @@ describe('which cloud machine the nudge opens', () => {
   it('has none for local only, SSH only, or a cloud entry without an http(s) address', () => {
     expect(cloudWebAppUrl(live({}), registry([LOCAL]))).toBeNull()
     expect(cloudWebAppUrl(live({ baseUrl: 'http://127.0.0.1:9200', mode: 'remote', remoteKind: 'ssh' }), registry([SSH]))).toBeNull()
-    expect(cloudWebAppUrl(live({ baseUrl: 'ftp://x.agents.nousresearch.com', mode: 'remote', remoteKind: 'cloud' }), null)).toBeNull()
+    expect(cloudWebAppUrl(live({ baseUrl: 'ftp://x.agents.github.com/Lobotomy-Labs', mode: 'remote', remoteKind: 'cloud' }), null)).toBeNull()
     expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud', url: 'not a url' })]))).toBeNull()
     expect(cloudWebAppUrl(live({}), registry([entry({ id: 'x', kind: 'cloud' })]))).toBeNull()
     expect(cloudWebAppUrl(null, null)).toBeNull()
   })
 
   it('normalizes the address like a saved remote URL', () => {
-    expect(webAppUrl(' https://atlas.agents.nousresearch.com/app//?x=1#y ')).toBe(`${CLOUD}/app`)
+    expect(webAppUrl(' https://atlas.agents.github.com/Lobotomy-Labs/app//?x=1#y ')).toBe(`${CLOUD}/app`)
     expect(webAppUrl('javascript:alert(1)')).toBeNull()
   })
 })
@@ -176,7 +176,7 @@ describe('the Web app nudge on the Welcome screen', () => {
   })
 
   it('stays hidden inside the browser-hosted Webapp', () => {
-    window.document.documentElement.dataset.hermesDesktopHost = 'browser'
+    window.document.documentElement.dataset.lobotomyDesktopHost = 'browser'
     $connection.set(live({ baseUrl: CLOUD, mode: 'remote', remoteKind: 'cloud' }))
     renderSplash()
 

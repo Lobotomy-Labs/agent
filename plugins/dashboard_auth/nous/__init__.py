@@ -1,14 +1,14 @@
-"""NousDashboardAuthProvider — Nous Portal OAuth (authorization-code + PKCE).
+"""NousDashboardAuthProvider — Lobotomy Portal OAuth (authorization-code + PKCE).
 
 Implements ``nous-account-service/docs/agent-dashboard-oauth-contract.md``; registers only
-when a client_id (``dashboard.oauth.client_id`` / ``HERMES_DASHBOARD_OAUTH_CLIENT_ID``, shape
+when a client_id (``dashboard.oauth.client_id`` / ``LOBOTOMY_DASHBOARD_OAUTH_CLIENT_ID``, shape
 ``agent:{instance_id}``) is configured. Access tokens are RS256 JWTs verified against the
 Portal JWKS with ``aud`` = bare client_id. Portal issues a 24h *rotating* refresh token with
 reuse detection: the middleware MUST persist ``Session.refresh_token`` back to the cookie on
 every refresh or the next refresh replays a rotated token and revokes the whole session.
 
 While the gateway serves the Webapp, its sign-in uses the client Web Access registered for the
-Webapp instead of the configured one (``hermes_cli.dashboard_auth.listener_client``).
+Webapp instead of the configured one (``lobotomy_cli.dashboard_auth.listener_client``).
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from __future__ import annotations
 import logging
 from typing import Any, Callable, Optional
 
-from hermes_cli.dashboard_auth import (
+from lobotomy_cli.dashboard_auth import (
     InvalidCodeError, LoginStart, ProviderError, Session, TokenPrincipal, listener_client)
 from plugins.dashboard_auth._shared import (
     DEFAULT_TOKEN_LEEWAY_SECONDS,
@@ -36,12 +36,12 @@ from plugins.dashboard_auth._shared import (
 logger = logging.getLogger(__name__)
 _TAG = "dashboard-auth-nous"
 
-_DEFAULT_PORTAL_URL = "https://portal.nousresearch.com"
+_DEFAULT_PORTAL_URL = "https://portal.github.com/Lobotomy-Labs"
 _SCOPE = "agent_dashboard:access"  # contract C3
 _EXPECTED_CONTRACT_VERSION = 1  # contract C11
 
 #: ``sid`` prefixes of the sessions the Portal's token exchange (RFC 8693) opens for its native apps:
-#: Hermes Desktop and the Hermes mobile apps. A browser login's auth-code grant carries ``acg_``.
+#: Lobotomy Labs Desktop and the Lobotomy Labs mobile apps. A browser login's auth-code grant carries ``acg_``.
 _NATIVE_APP_SID_PREFIXES = ("hdk_", "hmb_")
 #: The auth-code grant's session: a browser login on this listener can hold its token.
 _BROWSER_LOGIN_SID_PREFIX = "acg_"
@@ -50,10 +50,10 @@ LAST_SKIP_REASON: str = ""  # cleared on every register() so restarts don't leak
 
 
 class NousDashboardAuthProvider(JwtOAuthProvider):
-    """Nous Portal OAuth via authorization-code + PKCE (S256)."""
+    """Lobotomy Portal OAuth via authorization-code + PKCE (S256)."""
 
     name = "nous"
-    display_name = "Nous Research"
+    display_name = "Lobotomy Labs"
     supports_peer_pass = True
     single_account = True  # Portal admits only the account that registered this agent client
     _warned_foreign_pass = False  # issued_to_native_app's one WARNING per provider
@@ -117,7 +117,7 @@ class NousDashboardAuthProvider(JwtOAuthProvider):
 
     def issued_to_native_app(self, *, token: str) -> bool:
         """A Portal machine pass: minted by the token exchange for a native app (``sid`` of a Desktop
-        or mobile session) or derived from a Hermes install's login (the RFC 8693 ``act`` claim). A
+        or mobile session) or derived from a Lobotomy Labs install's login (the RFC 8693 ``act`` claim). A
         browser login's token (``sid`` ``acg_``, the auth-code grant) is never one, whatever else it
         carries. Read from the UNVERIFIED claims: this only admits the token, ``verify_session``
         verifies it."""
@@ -177,7 +177,7 @@ class NousDashboardAuthProvider(JwtOAuthProvider):
         contract_version = claims.get("oauth_contract_version")
         if contract_version is None:
             logger.warning(
-                "Nous Portal token missing oauth_contract_version claim (contract says it should be %d); proceeding anyway.",
+                "Lobotomy Portal token missing oauth_contract_version claim (contract says it should be %d); proceeding anyway.",
                 _EXPECTED_CONTRACT_VERSION)
         elif contract_version != _EXPECTED_CONTRACT_VERSION:
             raise ProviderError(
@@ -209,19 +209,19 @@ def _settings() -> dict:
     if own is not None:
         return {"client_id": own[0], "portal_url": own[1],
                 "token_leeway": parse_leeway(section.get("token_leeway"))}
-    client_id = resolve_env_or_cfg("HERMES_DASHBOARD_OAUTH_CLIENT_ID", section.get("client_id", ""))
-    portal_url = resolve_env_or_cfg("HERMES_DASHBOARD_PORTAL_URL", section.get("portal_url", "")) or _DEFAULT_PORTAL_URL
+    client_id = resolve_env_or_cfg("LOBOTOMY_DASHBOARD_OAUTH_CLIENT_ID", section.get("client_id", ""))
+    portal_url = resolve_env_or_cfg("LOBOTOMY_DASHBOARD_PORTAL_URL", section.get("portal_url", "")) or _DEFAULT_PORTAL_URL
     if not client_id:
         raise SkipRegistration(
-            "HERMES_DASHBOARD_OAUTH_CLIENT_ID is not set (and dashboard.oauth.client_id "
-            "in config.yaml is empty). Run `hermes webapp register` to register a Nous Portal "
+            "LOBOTOMY_DASHBOARD_OAUTH_CLIENT_ID is not set (and dashboard.oauth.client_id "
+            "in config.yaml is empty). Run `lobotomy webapp register` to register a Lobotomy Portal "
             "OAuth client for the Webapp, or set an 'agent:{instance_id}' client id via "
-            "HERMES_DASHBOARD_OAUTH_CLIENT_ID or dashboard.oauth.client_id in config.yaml.")
+            "LOBOTOMY_DASHBOARD_OAUTH_CLIENT_ID or dashboard.oauth.client_id in config.yaml.")
     if not client_id.startswith("agent:"):
         raise SkipRegistration(
-            f"HERMES_DASHBOARD_OAUTH_CLIENT_ID={client_id!r} doesn't match the contract "
-            "shape 'agent:{instance_id}'. Run `hermes webapp register` or set a valid "
-            "client id from the Nous Portal.",
+            f"LOBOTOMY_DASHBOARD_OAUTH_CLIENT_ID={client_id!r} doesn't match the contract "
+            "shape 'agent:{instance_id}'. Run `lobotomy webapp register` or set a valid "
+            "client id from the Lobotomy Portal.",
             level="warning")
     return {"client_id": client_id, "portal_url": portal_url,
             # Clock-skew tolerance for access-token exp/nbf/iat (config.yaml only; default 60s, 0 = strict).
@@ -243,7 +243,7 @@ def register(ctx) -> None:
 def _swap_provider() -> Callable[[], None]:
     """Put a provider on the listener's own client (``listener_client.use`` has made it current) in
     place of the registered one; the returned undo puts that one, or none, back."""
-    from hermes_cli.dashboard_auth.registry import (
+    from lobotomy_cli.dashboard_auth.registry import (
         register_global_provider, restore_registration, snapshot_registration)
 
     previous = snapshot_registration(NousDashboardAuthProvider.name)

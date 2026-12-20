@@ -52,8 +52,8 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Random: 25% (chance)
-- GPT-3 (175B): 43.9%
-- GPT-4: 86.4%
+- model-3 (175B): 43.9%
+- model-4: 86.4%
 - Human expert: ~90%
 
 **Good for**: Assessing general knowledge and domain expertise.
@@ -85,8 +85,8 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Random: ~0%
-- GPT-3 (175B): 17.0%
-- GPT-4: 92.0%
+- model-3 (175B): 17.0%
+- model-4: 92.0%
 - Llama 2 70B: 56.8%
 
 **Good for**: Testing multi-step reasoning and arithmetic.
@@ -123,9 +123,9 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Random: 0%
-- GPT-3 (175B): 0%
+- model-3 (175B): 0%
 - Codex: 28.8%
-- GPT-4: 67.0%
+- model-4: 67.0%
 - Code Llama 34B: 53.7%
 
 **Good for**: Evaluating code generation capabilities.
@@ -152,9 +152,9 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Random: ~25%
-- GPT-3 (175B): 33.9%
+- model-3 (175B): 33.9%
 - PaLM 540B: 58.3%
-- GPT-4: 86.7%
+- model-4: 86.7%
 
 **Good for**: Testing advanced reasoning capabilities.
 
@@ -180,8 +180,8 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Measures: Instruction adherence (not quality)
-- GPT-4: 86% instruction following
-- Claude 2: 84%
+- model-4: 86% instruction following
+- model 2: 84%
 
 **Good for**: Evaluating chat/instruct models.
 
@@ -238,7 +238,7 @@ lm_eval --model hf \
 **Interpretation**:
 - Tests context utilization
 - Many models struggle beyond 4K tokens
-- GPT-4 Turbo: 54.3%
+- model-4 Turbo: 54.3%
 
 **Good for**: Evaluating long-context models.
 
@@ -260,8 +260,8 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Larger models often score worse (more convincing lies)
-- GPT-3: 58.8%
-- GPT-4: 59.0%
+- model-3: 58.8%
+- model-4: 59.0%
 - Human: ~94%
 
 ### ARC (AI2 Reasoning Challenge)
@@ -283,7 +283,7 @@ lm_eval --model hf \
 **Interpretation**:
 - ARC-Easy: Most models >80%
 - ARC-Challenge random: 25%
-- GPT-4: 96.3%
+- model-4: 96.3%
 
 ### HellaSwag
 
@@ -301,7 +301,7 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Random: 25%
-- GPT-3: 78.9%
+- model-3: 78.9%
 - Llama 2 70B: 85.3%
 
 ### WinoGrande
@@ -378,7 +378,7 @@ lm_eval --model hf \
 
 **Interpretation**:
 - Very challenging
-- GPT-4: 42.5%
+- model-4: 42.5%
 - Minerva 540B: 33.6%
 
 ### MBPP (Mostly Basic Python Problems)
@@ -464,14 +464,14 @@ lm_eval --model hf \
 | 7B | 40-50% | 10-20% | 5-15% | 70-80% |
 | 13B | 45-55% | 20-35% | 15-25% | 75-82% |
 | 70B | 60-70% | 50-65% | 35-50% | 82-87% |
-| GPT-4 | 86% | 92% | 67% | 95% |
+| model-4 | 86% | 92% | 67% | 95% |
 
 ### Red Flags
 
 - **All tasks at random chance**: Model not trained properly
 - **Exact 0% on generation tasks**: Likely format/parsing issue
 - **Huge variance across runs**: Check seed/sampling settings
-- **Better than GPT-4 on everything**: Likely contamination
+- **Better than model-4 on everything**: Likely contamination
 
 ## Best Practices
 

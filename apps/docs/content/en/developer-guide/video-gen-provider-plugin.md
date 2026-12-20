@@ -1,7 +1,7 @@
 ---
 sidebar_position: 12
 title: "Video Generation Provider Plugins"
-description: "How to build a video-generation backend plugin for Hermes Agent"
+description: "How to build a video-generation backend plugin for Lobotomy Labs Agent"
 ---
 
 # Building a Video Generation Provider Plugin
@@ -23,13 +23,13 @@ Edit and extend are intentionally out of scope. Most backends don't support them
 
 ## How discovery works
 
-Hermes scans for video-gen backends in three places:
+Lobotomy Labs scans for video-gen backends in three places:
 
 1. **Bundled** — `<repo>/plugins/video_gen/<name>/` (auto-loaded with `kind: backend`)
-2. **User** — `~/.hermes/plugins/video_gen/<name>/` (opt-in via `plugins.enabled`)
-3. **Pip** — packages declaring a `hermes_agent.plugins` entry point
+2. **User** — `~/.lobotomy/plugins/video_gen/<name>/` (opt-in via `plugins.enabled`)
+3. **Pip** — packages declaring a `lobotomy_agent.plugins` entry point
 
-Each plugin's `register(ctx)` function calls `ctx.register_video_gen_provider(...)`. The active provider is picked by `video_gen.provider` in `config.yaml`; `hermes tools` → Video Generation walks users through selection. Unlike `image_generate`, there is no in-tree legacy backend — every provider is a plugin.
+Each plugin's `register(ctx)` function calls `ctx.register_video_gen_provider(...)`. The active provider is picked by `video_gen.provider` in `config.yaml`; `lobotomy tools` → Video Generation walks users through selection. Unlike `image_generate`, there is no in-tree legacy backend — every provider is a plugin.
 
 ## Directory structure
 
@@ -101,7 +101,7 @@ class MyVideoGenProvider(VideoGenProvider):
         return {
             "name": "My Backend",
             "badge": "paid",
-            "tag": "Short description shown in `hermes tools`",
+            "tag": "Short description shown in `lobotomy tools`",
             "env_vars": [
                 {
                     "key": "MY_API_KEY",
@@ -186,17 +186,17 @@ The tool exposes one schema across every backend. Optional parameters appear onl
 
 There is deliberately no `model` parameter: the backend and model are user configuration (`video_gen.provider` / `video_gen.model`), never an agent choice. Your `generate()` still receives `model=` — it is the configured model, resolved by the tool layer.
 
-The provider's `capabilities()` advertises which of these are honored. The agent sees the active backend's capabilities in the tool description, dynamically rebuilt when the user changes backend via `hermes tools`.
+The provider's `capabilities()` advertises which of these are honored. The agent sees the active backend's capabilities in the tool description, dynamically rebuilt when the user changes backend via `lobotomy tools`.
 
-By default, local image paths never reach your `generate()`: the tool layer reads them through Hermes' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size. A provider that handles local files itself (FAL uploads them to fal's CDN through the Nous tool gateway) returns `"accepts_local_image_paths": True` and receives the paths unchanged. Shared helper for any FAL input: `tools.fal_media_inputs.prepare_media_input(value, kind="image"|"video"|"audio", managed=...)`. It type-checks the file's content and names uploads neutrally. For a job with several inputs, `prepare_media_batch([(value, kind), ...], managed=...)` validates all of them, of any mix of kinds, before uploading any, and stages each one in an anonymous temporary file so only one input is in memory at a time. Gateway uploads are public to anyone with the link for 24 hours. Callers that use the provider directly, such as the media studio, may pass local paths too.
+By default, local image paths never reach your `generate()`: the tool layer reads them through Lobotomy Labs' guarded resolver and passes `data:image/...;base64,...` URLs (HTTPS URLs and existing `data:` URLs arrive unchanged). If your API caps the request body, return `"max_inline_image_chars": N` from `capabilities()` and the tool layer downscales inlined images until they fit N characters in total; without it, images are sent at full size. A provider that handles local files itself (FAL uploads them to fal's CDN through the Lobotomy Labs tool gateway) returns `"accepts_local_image_paths": True` and receives the paths unchanged. Shared helper for any FAL input: `tools.fal_media_inputs.prepare_media_input(value, kind="image"|"video"|"audio", managed=...)`. It type-checks the file's content and names uploads neutrally. For a job with several inputs, `prepare_media_batch([(value, kind), ...], managed=...)` validates all of them, of any mix of kinds, before uploading any, and stages each one in an anonymous temporary file so only one input is in memory at a time. Gateway uploads are public to anyone with the link for 24 hours. Callers that use the provider directly, such as the media studio, may pass local paths too.
 
 Advertise the end frame and camera moves with `"supports_end_image": True` and `"camera_motions": [...]`, and reference lists with `"max_reference_images"`, `"max_reference_videos"` and `"max_reference_audios"` (0 or absent = not taken) in `capabilities()`. Repeat them per model in `list_models()` entries when support differs by model, as callers like the media studio read those. `video_generate` refuses an input the configured model does not advertise, or a list longer than its limit, before calling `generate()`; a provider that still receives one it cannot honour returns an error instead of dropping it. Reference videos and audio reach `generate()` as given (HTTPS URL, `data:` URL or a local path, which the tool layer confines under a sandboxed terminal backend), so a provider advertising them resolves local files itself.
 
 ### Reference-to-video on FAL
 
-Passing any reference list routes the FAL job to the family's reference-to-video endpoint. It cannot be combined with `image_url`, `end_image_url` or `camera_motion`. Limits differ by route: direct `FAL_KEY` calls send the endpoint's own field names and get fal's published limits, while the Nous managed route sends the tool's field names (the gateway maps them to the endpoint's fields) and takes only what the gateway admits for that endpoint. Reference video is never sent on the managed route: the gateway cannot bound the input seconds fal bills for it. Counts below come from fal's live schemas (December 2026).
+Passing any reference list routes the FAL job to the family's reference-to-video endpoint. It cannot be combined with `image_url`, `end_image_url` or `camera_motion`. Limits differ by route: direct `FAL_KEY` calls send the endpoint's own field names and get fal's published limits, while the Lobotomy Labs managed route sends the tool's field names (the gateway maps them to the endpoint's fields) and takes only what the gateway admits for that endpoint. Reference video is never sent on the managed route: the gateway cannot bound the input seconds fal bills for it. Counts below come from fal's live schemas (December 2026).
 
-| Family | Direct FAL: images / videos / audio | Nous managed route |
+| Family | Direct FAL: images / videos / audio | Lobotomy Labs managed route |
 |---|---|---|
 | `wan-3.0`, `wan-3.0-prime` | 10 / 5 / 5 | 10 images |
 | `wan-2.6` | 0 / 3 / 0 (at least 1 video; 5 or 10 s) | not yet |
@@ -246,7 +246,7 @@ They are opt-in per model. Declare a spec in `capabilities()` and the tool adver
 
 `params` lists the optional arguments the operation honours; `resolutions`, `min_duration` / `max_duration` and `default_resolution` bound them. `agent.video_gen_provider.check_media_request(caps, args)` judges a call against those specs: blank or non-string media, mixing with references / end frames / camera moves, params outside the spec, and out-of-range numbers are refused. `video_generate` runs it before anything is read or uploaded; run it in `generate()` too so direct callers get the same refusals. `generate()` receives the validated `video_url` / `audio_url` / `source_request_id` / `resolution` / `duration` / `seed` and no text-path defaults. Return the id of the job that produced `video` as `request_id` in `extra`, and `duration_seconds` only when the length is known.
 
-Local video and audio paths reach `generate()` as paths; upload them through `tools.fal_media_inputs.prepare_media_input(value, kind=..., managed=..., task_id=...)`, or `prepare_media_batch([(value, kind), ...], ...)` when one job mixes kinds (every input is validated before the first upload) (guarded read, inside the agent's sandbox when there is one, then FAL storage or the Nous managed upload route).
+Local video and audio paths reach `generate()` as paths; upload them through `tools.fal_media_inputs.prepare_media_input(value, kind=..., managed=..., task_id=...)`, or `prepare_media_batch([(value, kind), ...], ...)` when one job mixes kinds (every input is validated before the first upload) (guarded read, inside the agent's sandbox when there is one, then FAL storage or the Lobotomy Labs managed upload route).
 
 ## Model families and endpoint routing (the FAL pattern)
 
@@ -267,7 +267,7 @@ def generate(self, prompt, *, image_url=None, model=None, **kwargs):
     # ... build payload from family's declared capability flags, call endpoint ...
 ```
 
-The user picks `veo3.1` once in `hermes tools`. The agent never thinks about endpoints — it just passes (or doesn't pass) `image_url`.
+The user picks `veo3.1` once in `lobotomy tools`. The agent never thinks about endpoints — it just passes (or doesn't pass) `image_url`.
 
 ## Selection precedence
 
@@ -298,7 +298,7 @@ Error keys: `success`, `video` (None), `error`, `error_type`, `model`, `prompt`,
 
 ## Where to save artifacts
 
-If your backend returns base64, use `save_b64_video()` to write under `$HERMES_HOME/cache/videos/`. For raw bytes from a follow-up HTTP fetch, use `save_bytes_video()`. Otherwise return the upstream URL directly — the gateway resolves remote URLs on delivery.
+If your backend returns base64, use `save_b64_video()` to write under `$LOBOTOMY_HOME/cache/videos/`. For raw bytes from a follow-up HTTP fetch, use `save_bytes_video()`. Otherwise return the upstream URL directly — the gateway resolves remote URLs on delivery.
 
 ## Testing
 

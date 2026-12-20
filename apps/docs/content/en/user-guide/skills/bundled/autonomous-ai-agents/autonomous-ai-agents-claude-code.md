@@ -1,16 +1,16 @@
 ---
-title: "Claude Code — Delegate coding to Claude Code CLI (features, PRs)"
-sidebar_label: "Claude Code"
-description: "Delegate coding to Claude Code CLI (features, PRs)"
+title: "coding-agent CLI — Delegate coding to coding-agent CLI CLI (features, PRs)"
+sidebar_label: "coding-agent CLI"
+description: "Delegate coding to coding-agent CLI CLI (features, PRs)"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Claude Code
+# coding-agent CLI
 
-Delegate coding to Claude Code CLI (features, PRs).
+Delegate coding to coding-agent CLI CLI (features, PRs).
 
-Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesagent.com/compare/claude-code).
+Want the full side-by-side? Read [Lobotomy Labs Agent vs coding-agent CLI](https://lobotomyagent.com/compare/claude-code).
 
 ## Skill metadata
 
@@ -19,21 +19,21 @@ Want the full side-by-side? Read [Hermes Agent vs Claude Code](https://hermesage
 | Source | Bundled (installed by default) |
 | Path | `skills/autonomous-ai-agents/claude-code` |
 | Version | `2.2.1` |
-| Author | Hermes Agent + Teknium |
+| Author | Lobotomy Labs Agent + Teknium |
 | License | MIT |
 | Platforms | linux, macos, windows |
-| Tags | `Coding-Agent`, `Claude`, `Anthropic`, `Code-Review`, `Refactoring`, `PTY`, `Automation` |
-| Related skills | [`codex`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md), [`hermes-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent.md), [`opencode`](../../optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md) |
+| Tags | `Coding-Agent`, `model`, `model provider`, `Code-Review`, `Refactoring`, `PTY`, `Automation` |
+| Related skills | [`codex`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-codex.md), [`lobotomy-agent`](../../bundled/autonomous-ai-agents/autonomous-ai-agents-lobotomy-agent.md), [`opencode`](../../optional/autonomous-ai-agents/autonomous-ai-agents-opencode.md) |
 
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Claude Code — Hermes Orchestration Guide
+# coding-agent CLI — Lobotomy Labs Orchestration Guide
 
-Delegate coding tasks to [Claude Code](https://code.claude.com/docs/en/cli-reference) (Anthropic's autonomous coding agent CLI) via the Hermes terminal. Claude Code v2.x can read files, write code, run shell commands, spawn subagents, and manage git workflows autonomously.
+Delegate coding tasks to [coding-agent CLI](https://code.claude.com/docs/en/cli-reference) (model provider's autonomous coding agent CLI) via the Lobotomy Labs terminal. coding-agent CLI v2.x can read files, write code, run shell commands, spawn subagents, and manage git workflows autonomously.
 
 ## Prerequisites
 
@@ -48,7 +48,7 @@ Delegate coding tasks to [Claude Code](https://code.claude.com/docs/en/cli-refer
 
 ## Two Orchestration Modes
 
-Hermes interacts with Claude Code in two fundamentally different ways. Choose based on the task.
+Lobotomy Labs interacts with coding-agent CLI in two fundamentally different ways. Choose based on the task.
 
 ### Mode 1: Print Mode (`-p`) — Non-Interactive (PREFERRED for most tasks)
 
@@ -69,13 +69,13 @@ terminal(command="claude -p 'Add error handling to all API calls in src/' --allo
 
 ### Mode 2: Interactive PTY via tmux — Multi-Turn Sessions
 
-Interactive mode gives you a full conversational REPL where you can send follow-up prompts, use slash commands, and watch Claude work in real time. **Requires tmux orchestration.**
+Interactive mode gives you a full conversational REPL where you can send follow-up prompts, use slash commands, and watch model work in real time. **Requires tmux orchestration.**
 
 ```
 # Start a tmux session
 terminal(command="tmux new-session -d -s claude-work -x 140 -y 40")
 
-# Launch Claude Code inside it
+# Launch coding-agent CLI inside it
 terminal(command="tmux send-keys -t claude-work 'cd /path/to/project && claude' Enter")
 
 # Wait for startup, then send your task
@@ -96,11 +96,11 @@ terminal(command="tmux send-keys -t claude-work '/exit' Enter")
 - Multi-turn iterative work (refactor → review → fix → test cycle)
 - Tasks requiring human-in-the-loop decisions
 - Exploratory coding sessions
-- When you need to use Claude's slash commands (`/compact`, `/review`, `/model`)
+- When you need to use model's slash commands (`/compact`, `/review`, `/model`)
 
 ## PTY Dialog Handling (CRITICAL for Interactive Mode)
 
-Claude Code presents up to two confirmation dialogs on first launch. You MUST handle these via tmux send-keys:
+coding-agent CLI presents up to two confirmation dialogs on first launch. You MUST handle these via tmux send-keys:
 
 ### Dialog 1: Workspace Trust (first visit to a directory)
 ```
@@ -130,7 +130,7 @@ terminal(command="tmux send-keys -t claude-work 'claude \"your task\"' Enter")
 # Handle trust dialog (Enter for default "Yes")
 terminal(command="sleep 4 && tmux send-keys -t claude-work Enter")
 
-# Now wait for Claude to work
+# Now wait for model to work
 terminal(command="sleep 15 && tmux capture-pane -t claude-work -p -S -60")
 ```
 
@@ -138,7 +138,7 @@ terminal(command="sleep 15 && tmux capture-pane -t claude-work -p -S -60")
 
 ### Opt-in: --dangerously-skip-permissions (isolated environments only)
 
-This disables permission prompts for the whole run — grants filesystem, shell, and network access with no prompts. Use it only when bypass was explicitly requested, and only with the whole Claude Code process inside an isolation boundary — a container, a VM, or the [sandbox runtime](https://code.claude.com/docs/en/sandbox-environments#sandbox-runtime) — run as a non-root user, where you know which files, network and credentials the session can reach. A git worktree (including `claude -w`) isolates file edits only; it is not a filesystem, network or credential sandbox. Neither is the built-in Bash sandbox (`/sandbox`) on its own: file tools, MCP servers and hooks still run on the host. Even in a container, whatever is mounted or stored there — including Claude Code's own login in `~/.claude` — stays reachable.
+This disables permission prompts for the whole run — grants filesystem, shell, and network access with no prompts. Use it only when bypass was explicitly requested, and only with the whole coding-agent CLI process inside an isolation boundary — a container, a VM, or the [sandbox runtime](https://code.claude.com/docs/en/sandbox-environments#sandbox-runtime) — run as a non-root user, where you know which files, network and credentials the session can reach. A git worktree (including `claude -w`) isolates file edits only; it is not a filesystem, network or credential sandbox. Neither is the built-in Bash sandbox (`/sandbox`) on its own: file tools, MCP servers and hooks still run on the host. Even in a container, whatever is mounted or stored there — including coding-agent CLI's own login in `~/.claude` — stays reachable.
 ```
 ❯ 1. No, exit                    ← DEFAULT (safe choice)
   2. Yes, I accept
@@ -162,11 +162,11 @@ To accept: `tmux send-keys -t <session> Down && sleep 0.3 && tmux send-keys -t <
 | `claude mcp remove <name>` | Remove an MCP server |
 | `claude agents` | List configured agents |
 | `claude doctor` | Run health checks on installation and auto-updater |
-| `claude update` / `claude upgrade` | Update Claude Code to latest version |
-| `claude remote-control` | Start server to control Claude from claude.ai or mobile app |
+| `claude update` / `claude upgrade` | Update coding-agent CLI to latest version |
+| `claude remote-control` | Start server to control model from claude.ai or mobile app |
 | `claude install [target]` | Install native build (stable, latest, or specific version) |
 | `claude setup-token` | Set up long-lived auth token (requires subscription) |
-| `claude plugin` / `claude plugins` | Manage Claude Code plugins |
+| `claude plugin` / `claude plugins` | Manage coding-agent CLI plugins |
 | `claude auto-mode` | Inspect auto mode classifier configuration |
 
 ## Print Mode Deep Dive
@@ -233,15 +233,15 @@ terminal(command="git diff HEAD~3 | claude -p 'Summarize these changes' --max-tu
 terminal(command="claude -p 'List all functions in src/' --output-format json --json-schema '{\"type\":\"object\",\"properties\":{\"functions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"functions\"]}' --max-turns 5", workdir="/project", timeout=90)
 ```
 
-Parse `structured_output` from the JSON result. Claude validates output against the schema before returning.
+Parse `structured_output` from the JSON result. model validates output against the schema before returning.
 
 ### Session Continuation
 ```
 # Start a task
-terminal(command="claude -p 'Start refactoring the database layer' --output-format json --max-turns 10 > ~/.hermes/cache/scratch/session.json", workdir="/project", timeout=180)
+terminal(command="claude -p 'Start refactoring the database layer' --output-format json --max-turns 10 > ~/.lobotomy/cache/scratch/session.json", workdir="/project", timeout=180)
 
 # Resume with session ID
-terminal(command="claude -p 'Continue and add connection pooling' --resume $(cat ~/.hermes/cache/scratch/session.json | python -c 'import json,sys; print(json.load(sys.stdin)[\"session_id\"])') --max-turns 5", workdir="/project", timeout=120)
+terminal(command="claude -p 'Continue and add connection pooling' --resume $(cat ~/.lobotomy/cache/scratch/session.json | python -c 'import json,sys; print(json.load(sys.stdin)[\"session_id\"])') --max-turns 5", workdir="/project", timeout=120)
 
 # Or resume the most recent session in the same directory
 terminal(command="claude -p 'What did you do last time?' --continue --max-turns 1", workdir="/project", timeout=30)
@@ -282,7 +282,7 @@ Automatically falls back to the specified model when the default is overloaded (
 | `--fork-session` | When resuming, create new session ID instead of reusing original |
 | `--session-id <uuid>` | Use a specific UUID for the conversation |
 | `--no-session-persistence` | Don't save session to disk (print mode only) |
-| `--add-dir <paths...>` | Grant Claude access to additional working directories |
+| `--add-dir <paths...>` | Grant model access to additional working directories |
 | `-w, --worktree [name]` | Run in an isolated git worktree at `.claude/worktrees/<name>` |
 | `--tmux` | Create a tmux session for the worktree (requires `--worktree`) |
 | `--ide` | Auto-connect to a valid IDE on startup |
@@ -445,7 +445,7 @@ Run the deploy pipeline:
 Usage: `/deploy production` — `$ARGUMENTS` is replaced with the user's input.
 
 ### Skills (Natural Language Invocation)
-Unlike slash commands (manually invoked), skills in `.claude/skills/` are markdown guides that Claude invokes automatically via natural language when the task matches:
+Unlike slash commands (manually invoked), skills in `.claude/skills/` are markdown guides that model invokes automatically via natural language when the task matches:
 
 ```markdown
 # .claude/skills/database-migration.md
@@ -465,7 +465,7 @@ When asked to create or modify database migrations:
 | `Ctrl+R` | Reverse search command history |
 | `Ctrl+B` | Background a running task |
 | `Ctrl+V` | Paste image into conversation |
-| `Ctrl+O` | Transcript mode — see Claude's thinking process |
+| `Ctrl+O` | Transcript mode — see model's thinking process |
 | `Ctrl+G` or `Ctrl+X Ctrl+E` | Open prompt in external editor |
 | `Esc Esc` | Rewind conversation or code state / summarize |
 
@@ -516,15 +516,15 @@ terminal(command="sleep 30 && tmux capture-pane -t review -p -S -60")
 terminal(command="claude -p 'Review this PR thoroughly' --from-pr 42 --max-turns 10", workdir="/path/to/repo", timeout=120)
 ```
 
-### Claude Worktree with tmux
+### model Worktree with tmux
 ```
 terminal(command="claude -w feature-x --tmux", workdir="/path/to/repo")
 ```
 Creates an isolated git worktree at `.claude/worktrees/feature-x` AND a tmux session for it. Uses iTerm2 native panes when available; add `--tmux=classic` for traditional tmux.
 
-## Parallel Claude Instances
+## Parallel model Instances
 
-Run multiple independent Claude tasks simultaneously:
+Run multiple independent model tasks simultaneously:
 
 ```
 # Task 1: Fix backend
@@ -542,7 +542,7 @@ terminal(command="sleep 30 && for s in task1 task2 task3; do echo '=== '$s' ==='
 
 ## CLAUDE.md — Project Context File
 
-Claude Code auto-loads `CLAUDE.md` from the project root. Use it to persist project context:
+coding-agent CLI auto-loads `CLAUDE.md` from the project root. Use it to persist project context:
 
 ```markdown
 # Project: My API
@@ -574,9 +574,9 @@ For projects with many rules, use the rules directory instead of one massive CLA
 Each `.md` file in the rules directory is loaded as additional context. This is cleaner than cramming everything into a single CLAUDE.md.
 
 ### Auto-Memory
-Claude automatically stores learned project context in `~/.claude/projects/<project>/memory/`.
+model automatically stores learned project context in `~/.claude/projects/<project>/memory/`.
 - **Limit:** 25KB or 200 lines per project
-- This is separate from CLAUDE.md — it's Claude's own notes about the project, accumulated across sessions
+- This is separate from CLAUDE.md — it's model's own notes about the project, accumulated across sessions
 
 ## Custom Subagents
 
@@ -610,7 +610,7 @@ Invoke via: `@security-reviewer review the auth module`
 terminal(command="claude --agents '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer focused on performance\"}}' -p 'Use @reviewer to check auth.py'", timeout=120)
 ```
 
-Claude can orchestrate multiple agents: "Use @db-expert to optimize queries, then @security to audit the changes."
+model can orchestrate multiple agents: "Use @db-expert to optimize queries, then @security to audit the changes."
 
 ## Hooks — Automation on Events
 
@@ -628,7 +628,7 @@ Configure in `.claude/settings.json` (project) or `~/.claude/settings.json` (glo
       "hooks": [{"type": "command", "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'rm -rf'; then echo 'Blocked!' && exit 2; fi"}]
     }],
     "Stop": [{
-      "hooks": [{"type": "command", "command": "echo 'Claude finished a response' >> ~/.hermes/cache/scratch/claude-activity.log"}]
+      "hooks": [{"type": "command", "command": "echo 'model finished a response' >> ~/.lobotomy/cache/scratch/claude-activity.log"}]
     }]
   }
 }
@@ -637,11 +637,11 @@ Configure in `.claude/settings.json` (project) or `~/.claude/settings.json` (glo
 ### All 8 Hook Types
 | Hook | When it fires | Common use |
 |------|--------------|------------|
-| `UserPromptSubmit` | Before Claude processes a user prompt | Input validation, logging |
+| `UserPromptSubmit` | Before model processes a user prompt | Input validation, logging |
 | `PreToolUse` | Before tool execution | Security gates, block dangerous commands (exit 2 = block) |
 | `PostToolUse` | After a tool finishes | Auto-format code, run linters |
 | `Notification` | On permission requests or input waits | Desktop notifications, alerts |
-| `Stop` | When Claude finishes a response | Completion logging, status updates |
+| `Stop` | When model finishes a response | Completion logging, status updates |
 | `SubagentStop` | When a subagent completes | Agent orchestration |
 | `PreCompact` | Before context memory is cleared | Backup session transcripts |
 | `SessionStart` | When a session begins | Load dev context (e.g., `git status`) |
@@ -703,13 +703,13 @@ Reference MCP resources in chat: `@github:issue://123`
 
 ### Reading the TUI Status
 ```
-# Periodic capture to check if Claude is still working or waiting for input
+# Periodic capture to check if model is still working or waiting for input
 terminal(command="tmux capture-pane -t dev -p -S -10")
 ```
 
 Look for these indicators:
-- `❯` at bottom = waiting for your input (Claude is done or asking a question)
-- `●` lines = Claude is actively using tools (reading, writing, running commands)
+- `❯` at bottom = waiting for your input (model is done or asking a question)
+- `●` lines = model is actively using tools (reading, writing, running commands)
 - `⏵⏵ bypass permissions on` = status bar showing permissions mode
 - `◐ medium · /effort` = current effort level in status bar
 - `ctrl+o to expand` = tool output was truncated (can be expanded interactively)
@@ -739,7 +739,7 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 4. **Use `--bare`** for CI/scripting to skip plugin/hook discovery overhead.
 5. **Use `--allowedTools`** to restrict to only what's needed (e.g., `Read` only for reviews).
 6. **Use `/compact`** in interactive sessions when context gets large.
-7. **Pipe input** instead of having Claude read files when you just need analysis of known content.
+7. **Pipe input** instead of having model read files when you just need analysis of known content.
 8. **Use `--model haiku`** for simple tasks (cheaper) and `--model opus` for complex multi-step work.
 9. **Use `--fallback-model haiku`** in print mode to gracefully handle model overload.
 10. **Start new sessions for distinct tasks** — sessions last 5 hours; fresh context is more efficient.
@@ -747,28 +747,28 @@ Use `/context` in interactive mode to see a colored grid of context usage. Key t
 
 ## Pitfalls & Gotchas
 
-1. **Interactive mode REQUIRES tmux** — Claude Code is a full TUI app. Using `pty=true` alone in Hermes terminal works but tmux gives you `capture-pane` for monitoring and `send-keys` for input, which is essential for orchestration.
+1. **Interactive mode REQUIRES tmux** — coding-agent CLI is a full TUI app. Using `pty=true` alone in Lobotomy Labs terminal works but tmux gives you `capture-pane` for monitoring and `send-keys` for input, which is essential for orchestration.
 2. **The `--dangerously-skip-permissions` warning dialog defaults to "No, exit"** — that default is the safe answer; only send Down then Enter when you deliberately opted into the bypass in an isolated environment. Print mode (`-p`) skips the dialog entirely.
 3. **`--max-budget-usd` minimum is ~$0.05** — system prompt cache creation alone costs this much. Setting lower will error immediately.
 4. **`--max-turns` is print-mode only** — ignored in interactive sessions.
-5. **Claude may use `python` instead of `python`** — on systems without a `python` symlink, Claude's bash commands will fail on first try but it self-corrects.
+5. **model may use `python` instead of `python`** — on systems without a `python` symlink, model's bash commands will fail on first try but it self-corrects.
 6. **Session resumption requires same directory** — `--continue` finds the most recent session for the current working directory.
-7. **`--json-schema` needs enough `--max-turns`** — Claude must read files before producing structured output, which takes multiple turns.
+7. **`--json-schema` needs enough `--max-turns`** — model must read files before producing structured output, which takes multiple turns.
 8. **Trust dialog only appears once per directory** — first-time only, then cached.
 9. **Background tmux sessions persist** — always clean up with `tmux kill-session -t <name>` when done.
 10. **Slash commands (like `/commit`) only work in interactive mode** — in `-p` mode, describe the task in natural language instead.
 11. **`--bare` skips OAuth** — requires `ANTHROPIC_API_KEY` env var or an `apiKeyHelper` in settings.
 12. **Context degradation is real** — AI output quality measurably degrades above 70% context window usage. Monitor with `/context` and proactively `/compact`.
 
-## Rules for Hermes Agents
+## Rules for Lobotomy Labs Agents
 
 1. **Prefer print mode (`-p`) for single tasks** — cleaner, no dialog handling, structured output
 2. **Use tmux for multi-turn interactive work** — the only reliable way to orchestrate the TUI
-3. **Always set `workdir`** — keep Claude focused on the right project directory
+3. **Always set `workdir`** — keep model focused on the right project directory
 4. **Set `--max-turns` in print mode** — prevents infinite loops and runaway costs
 5. **Monitor tmux sessions** — use `tmux capture-pane -t <session> -p -S -50` to check progress
-6. **Look for the `❯` prompt** — indicates Claude is waiting for input (done or asking a question)
+6. **Look for the `❯` prompt** — indicates model is waiting for input (done or asking a question)
 7. **Clean up tmux sessions** — kill them when done to avoid resource leaks
-8. **Report results to user** — after completion, summarize what Claude did and what changed
-9. **Don't kill slow sessions** — Claude may be doing multi-step work; check progress instead
+8. **Report results to user** — after completion, summarize what model did and what changed
+9. **Don't kill slow sessions** — model may be doing multi-step work; check progress instead
 10. **Use `--allowedTools`** — restrict capabilities to what the task actually needs

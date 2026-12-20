@@ -17,7 +17,7 @@ Search arXiv papers by keyword, author, category, or ID.
 | Source | Bundled (installed by default) |
 | Path | `skills/research/arxiv` |
 | Version | `1.0.0` |
-| Author | Hermes Agent |
+| Author | Lobotomy Labs Agent |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `Research`, `Arxiv`, `Papers`, `Academic`, `Science`, `API` |
@@ -26,7 +26,7 @@ Search arXiv papers by keyword, author, category, or ID.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # arXiv Research
@@ -93,7 +93,7 @@ for i, entry in enumerate(root.findall('a:entry', ns)):
 search_query=all:transformer+attention
 
 # OR
-search_query=all:GPT+OR+all:BERT
+search_query=all:model+OR+all:BERT
 
 # AND NOT
 search_query=all:language+model+ANDNOT+all:vision

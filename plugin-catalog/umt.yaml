@@ -5,7 +5,7 @@ subdir: plugin
 description: 'Connect 28 production-ready MCP servers to any coding agent. Portable Agent
   Plugins v1 package (mcp.json + skills/): three zero-config stdio servers out of the box
   (Hacker News, arXiv, npm registry, each pinned to an exact npm version), plus the umt-mcp
-  skill that drives the umt CLI to wire any of the 28 servers into Claude Code, Cursor,
+  skill that drives the umt CLI to wire any of the 28 servers into coding-agent CLI, Cursor,
   Codex, Windsurf, Zed and more. Needs Node.js and npm on PATH.'
 maintainer: Markgatcha
 tier: community

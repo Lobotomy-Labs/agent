@@ -1,4 +1,4 @@
-"""Tests for agent.portal_tags — Nous Portal request tag contract."""
+"""Tests for agent.portal_tags — Lobotomy Portal request tag contract."""
 
 from __future__ import annotations
 
@@ -8,13 +8,13 @@ from __future__ import annotations
 
 
 def test_nous_portal_tags_contains_product_and_client():
-    """Every Nous Portal request gets BOTH the product tag and the base-version tag."""
+    """Every Lobotomy Portal request gets BOTH the product tag and the base-version tag."""
     from agent.portal_tags import nous_portal_tags
-    from hermes_cli.version_info import get_version_info
+    from lobotomy_cli.version_info import get_version_info
 
     tags = nous_portal_tags()
-    assert "product=hermes-agent" in tags
-    assert f"client=hermes-client-v{get_version_info().base_version}" in tags
+    assert "product=lobotomy-agent" in tags
+    assert f"client=lobotomy-client-v{get_version_info().base_version}" in tags
 
 
 

@@ -1617,7 +1617,7 @@ def _rows_to_conversation(holder: StoreHolder, rows, *, session_id: str, include
     reactions); reasoning restored on assistant rows only; ``api_content`` VERBATIM (no sanitize/strip)
     so replay keeps the provider prompt cache byte-stable."""
     from persistence.sqlite.conversation._store.core import _strip_background_review_harness, _strip_stale_tool_call_markers
-    # Runtime import avoids the transcript_repair -> hermes_state_messages module cycle.
+    # Runtime import avoids the transcript_repair -> lobotomy_state_messages module cycle.
     from persistence.sqlite.conversation._store.transcript_repair import transcript_row_snapshot
     # Only the unaddressed live replay gets the digest: row-addressed loaders (include_row_ids) keep the
     # legacy resumed-dict path, whose rewrite never re-writes columns the projection does not decode
@@ -1795,7 +1795,7 @@ def get_ancestor_display_prefix(holder: StoreHolder, session_id: str) -> list[di
 
 def get_conversation_root(holder: ReadHolder, session_id: str) -> str:
     """ROOT id of the lineage: the stable conversation id across compression segments and delegate
-    subagents (Nous Portal usage tagging). Unchanged when there is no recorded parent."""
+    subagents (Lobotomy Portal usage tagging). Unchanged when there is no recorded parent."""
     from persistence.sqlite.conversation._store.sessions import _session_lineage_root_to_tip
     chain = _session_lineage_root_to_tip(holder, session_id)
     return chain[0] if chain and chain[0] else session_id

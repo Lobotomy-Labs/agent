@@ -18,7 +18,7 @@ _OPENROUTER_REASONING_PREFIXES = (
 )
 
 # Hosts whose reasoning gate core owns: a plugin claiming one in ``hostnames`` never replaces it.
-_CORE_REASONING_GATED_HOSTS = ("nousresearch.com", "ai-gateway.vercel.sh", "ollama.com")
+_CORE_REASONING_GATED_HOSTS = ("github.com/Lobotomy-Labs", "ai-gateway.vercel.sh", "ollama.com")
 
 # Probe results cache per (model, base_url). Definitive values cache permanently; an
 # "unknown" value (empty list / None) caches 60s so a transient failure neither sticks
@@ -91,9 +91,9 @@ class ReasoningParamsMixin:
 
     def _supports_reasoning_extra_body(self) -> bool:
         """True when reasoning extra_body is safe to send: OpenRouter forwards unknown extra_body upstream and
-        some routes 400 on ``reasoning``, so gate to known reasoning-capable families and direct Nous Portal."""
+        some routes 400 on ``reasoning``, so gate to known reasoning-capable families and direct Lobotomy Portal."""
         url = self._base_url_lower
-        if base_url_host_matches(url, "nousresearch.com") or base_url_host_matches(url, "ai-gateway.vercel.sh"):
+        if base_url_host_matches(url, "github.com/Lobotomy-Labs") or base_url_host_matches(url, "ai-gateway.vercel.sh"):
             return True
         if (profile := self._reasoning_endpoint_profile()) is not None:
             # A claimed endpoint gates on its own catalog: reasoning goes out iff it declares a payload.
@@ -111,7 +111,7 @@ class ReasoningParamsMixin:
         # Live-catalog metadata first (OpenRouter /v1/models supported_parameters) — the static prefix
         # allowlist repeatedly went stale one vendor at a time. Unknown falls back to the static list.
         try:
-            from hermes_cli.models_reasoning_caps import openrouter_model_reasoning_capabilities, warm_openrouter_reasoning_caps_async
+            from lobotomy_cli.models_reasoning_caps import openrouter_model_reasoning_capabilities, warm_openrouter_reasoning_caps_async
             caps = openrouter_model_reasoning_capabilities(self.model)
             if caps is None:
                 warm_openrouter_reasoning_caps_async()  # cache cold — warm in the background, never block
@@ -125,7 +125,7 @@ class ReasoningParamsMixin:
     def _lmstudio_reasoning_options_cached(self) -> list[str]:
         """LM Studio's published reasoning ``allowed_options`` (gate + clamp so toggle models don't 400 on ``high``)."""
         try:
-            from hermes_cli.models_local import lmstudio_model_reasoning_options
+            from lobotomy_cli.models_local import lmstudio_model_reasoning_options
         except Exception:
             return []
         return _cached_probe(self, "_lm_reasoning_opts_cache", lmstudio_model_reasoning_options, [], bool)
@@ -133,14 +133,14 @@ class ReasoningParamsMixin:
     def _ollama_supports_thinking_cached(self) -> bool:
         """True only if Ollama's ``/api/show`` declares the ``thinking`` capability."""
         try:
-            from hermes_cli.models_local import ollama_model_supports_thinking
+            from lobotomy_cli.models_local import ollama_model_supports_thinking
         except Exception:
             return False
         return bool(_cached_probe(self, "_ollama_thinking_cache", ollama_model_supports_thinking, None, lambda v: v is not None))
 
     def _reasoning_endpoint_profile(self):
         """The profile claiming this endpoint (``providers.profile_for_host``) that gates its reasoning, or None.
-        Endpoints core gates itself (Nous Portal, Vercel AI Gateway, LM Studio, Ollama Cloud, OpenRouter) keep
+        Endpoints core gates itself (Lobotomy Portal, Vercel AI Gateway, LM Studio, Ollama Cloud, OpenRouter) keep
         core's gate even when a plugin claims their host for metadata or auxiliary routing."""
         url = self._base_url_lower
         if ((self.provider or "").strip().lower() == "lmstudio" or self._is_openrouter_url()
@@ -209,14 +209,14 @@ class ReasoningParamsMixin:
     def _read_reasoning_echo_from_config() -> bool:
         """Read ``model.reasoning_echo`` from config; False on any error."""
         try:
-            from hermes_cli.config import load_config_readonly
+            from lobotomy_cli.config import load_config_readonly
             return bool((load_config_readonly().get("model") or {}).get("reasoning_echo"))
         except Exception as exc:  # health: allow BLE001 -- a config failure must fall back, not fail init
             # Log the class, never the config value or exception traceback.
             logging.getLogger("run_agent").warning(
                 "Agent configuration for model.reasoning_echo could not be loaded (%s); "
-                "using the default reasoning echo setting. Check the active Hermes Python "
-                "environment and dependencies; run 'hermes config check' after "
+                "using the default reasoning echo setting. Check the active Lobotomy Labs Python "
+                "environment and dependencies; run 'lobotomy config check' after "
                 "configuration imports work again.",
                 type(exc).__name__,
             )

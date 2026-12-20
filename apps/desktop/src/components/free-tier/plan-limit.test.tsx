@@ -15,7 +15,7 @@ import { FreePlanLimitStrip } from './plan-limit'
 
 const copy = en.freePlanLimit
 const orgId = 'org-test'
-const portal = `https://portal.nousresearch.com/manage-subscription?org_id=${orgId}`
+const portal = `https://portal.github.com/Lobotomy-Labs/manage-subscription?org_id=${orgId}`
 const sessionId = 'limit-session'
 const prompt = 'Research these competitors and provide a summary.'
 
@@ -31,7 +31,7 @@ function mount(resetsAt?: number) {
   const free = { ok: true, logged_in: true, org_id: orgId, paid_plan: false }
   const subscription = vi.fn().mockResolvedValue(free)
   const openExternal = vi.fn()
-  vi.stubGlobal('hermesDesktop', { openExternal })
+  vi.stubGlobal('lobotomyDesktop', { openExternal })
   $gateway.set({ request: subscription } as never)
 
   const messages = toChatMessages([

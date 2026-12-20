@@ -1,8 +1,8 @@
 import { vi } from 'vitest'
 
-import type { HermesApiRequest } from '@/global'
+import type { Lobotomy LabsApiRequest } from '@/global'
 
-export type MockApiMatcher = (request: HermesApiRequest) => boolean
+export type MockApiMatcher = (request: Lobotomy LabsApiRequest) => boolean
 
 export interface MockApiResponseSpec<T = unknown> {
   body?: T
@@ -16,7 +16,7 @@ export interface MockApiResponseSpec<T = unknown> {
 
 interface RegisteredMockResponse {
   spec: MockApiResponseSpec
-  spy: ReturnType<typeof vi.fn<(request: HermesApiRequest) => void>>
+  spy: ReturnType<typeof vi.fn<(request: Lobotomy LabsApiRequest) => void>>
 }
 
 function matchesPath(pattern: RegExp | string | undefined, requestPath: string): boolean {
@@ -42,7 +42,7 @@ function matchesPath(pattern: RegExp | string | undefined, requestPath: string):
 const MOCK_API_STATE_SYMBOL = Symbol.for('vitest.desktopMockApiClient')
 
 interface MockApiState {
-  requests: HermesApiRequest[]
+  requests: Lobotomy LabsApiRequest[]
   responses: RegisteredMockResponse[]
 }
 
@@ -59,13 +59,13 @@ function getMockApiState(): MockApiState {
 }
 
 /**
- * Shared in-memory fake for `window.hermesDesktop.api`, modeled after Sentry's MockApiClient.
+ * Shared in-memory fake for `window.lobotomyDesktop.api`, modeled after Sentry's MockApiClient.
  * Tests register expected endpoints via `addMockResponse(...)` and `resetDesktopTestState()`
  * clears all registered routes and recorded requests after each test.
  */
 export class MockApiClient {
   static addMockResponse<T = unknown>(spec: MockApiResponseSpec<T>) {
-    const spy = vi.fn<(request: HermesApiRequest) => void>()
+    const spy = vi.fn<(request: Lobotomy LabsApiRequest) => void>()
     getMockApiState().responses.unshift({ spec, spy })
 
     return spy
@@ -77,11 +77,11 @@ export class MockApiClient {
     state.requests = []
   }
 
-  static getRequests(): readonly HermesApiRequest[] {
+  static getRequests(): readonly Lobotomy LabsApiRequest[] {
     return getMockApiState().requests
   }
 
-  static findMockResponse(request: HermesApiRequest): RegisteredMockResponse | undefined {
+  static findMockResponse(request: Lobotomy LabsApiRequest): RegisteredMockResponse | undefined {
     const method = (request.method ?? 'GET').toUpperCase()
 
     return getMockApiState().responses.find(({ spec }) => {
@@ -109,7 +109,7 @@ export class MockApiClient {
     })
   }
 
-  static async dispatch<T = unknown>(request: HermesApiRequest): Promise<T> {
+  static async dispatch<T = unknown>(request: Lobotomy LabsApiRequest): Promise<T> {
     getMockApiState().requests.push(request)
     const entry = MockApiClient.findMockResponse(request)
 
@@ -128,14 +128,14 @@ export class MockApiClient {
 }
 
 /**
- * Install `MockApiClient.dispatch` on `window.hermesDesktop.api` (preserving any other
- * bridge properties already mounted on `window.hermesDesktop`).
+ * Install `MockApiClient.dispatch` on `window.lobotomyDesktop.api` (preserving any other
+ * bridge properties already mounted on `window.lobotomyDesktop`).
  */
-export function installMockApiClient(extraBridge: Partial<Window['hermesDesktop']> = {}) {
-  const api = vi.fn(<T = unknown>(request: HermesApiRequest): Promise<T> => MockApiClient.dispatch<T>(request))
-  const current = typeof window !== 'undefined' ? (window as { hermesDesktop?: Record<string, unknown> }).hermesDesktop : undefined
+export function installMockApiClient(extraBridge: Partial<Window['lobotomyDesktop']> = {}) {
+  const api = vi.fn(<T = unknown>(request: Lobotomy LabsApiRequest): Promise<T> => MockApiClient.dispatch<T>(request))
+  const current = typeof window !== 'undefined' ? (window as { lobotomyDesktop?: Record<string, unknown> }).lobotomyDesktop : undefined
 
-  Object.defineProperty(window, 'hermesDesktop', {
+  Object.defineProperty(window, 'lobotomyDesktop', {
     configurable: true,
     value: { ...current, ...extraBridge, api },
     writable: true

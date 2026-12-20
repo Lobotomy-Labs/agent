@@ -88,8 +88,8 @@ def _make_agent(
 
 def _sample_messages() -> list[dict[str, Any]]:
     return [
-        {"role": "user", "content": "Remember canary code DELTA-42 and inspect hermes_state.py."},
-        {"role": "assistant", "content": "Inspecting hermes_state.py now."},
+        {"role": "user", "content": "Remember canary code DELTA-42 and inspect lobotomy_state.py."},
+        {"role": "assistant", "content": "Inspecting lobotomy_state.py now."},
         {"role": "user", "content": "Check WAL checkpoints too — canary SECOND-ASK-99."},
         {"role": "assistant", "content": "Checked WAL checkpoints."},
     ]
@@ -234,7 +234,7 @@ def test_local_compress_followed_by_native_compress_commits_through_compress_con
         ({"force": True, "focus_topic": None}, {"native_mode": False}),
         ({"force": True, "focus_topic": None}, {"checkpoint_required": True}),
         ({"force": True, "focus_topic": None}, {"replay_enabled": False}),
-        ({"force": True, "focus_topic": None}, {"api_mode": "chat_completions", "provider": "nous", "base_url": "https://inference-api.nousresearch.com/v1"}),
+        ({"force": True, "focus_topic": None}, {"api_mode": "chat_completions", "provider": "nous", "base_url": "https://inference-api.github.com/Lobotomy-Labs/v1"}),
         ({"force": True, "focus_topic": None}, {"compressor": SimpleNamespace(name="custom_engine")}),
     ],
 )

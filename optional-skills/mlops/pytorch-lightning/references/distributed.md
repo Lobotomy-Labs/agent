@@ -79,17 +79,17 @@ strategy = FSDPStrategy(sharding_strategy="NO_SHARD")
 **Auto-wrap policy** (wrap transformer blocks):
 ```python
 from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
-from transformers.models.gpt2.modeling_gpt2 import GPT2Block
+from transformers.models.gpt2.modeling_gpt2 import model2Block
 import functools
 
 auto_wrap_policy = functools.partial(
     transformer_auto_wrap_policy,
-    transformer_layer_cls={GPT2Block}
+    transformer_layer_cls={model2Block}
 )
 
 strategy = FSDPStrategy(
     auto_wrap_policy=auto_wrap_policy,
-    activation_checkpointing_policy={GPT2Block}  # Checkpoint these blocks
+    activation_checkpointing_policy={model2Block}  # Checkpoint these blocks
 )
 ```
 

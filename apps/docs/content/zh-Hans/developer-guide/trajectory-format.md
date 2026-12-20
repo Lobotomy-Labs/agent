@@ -1,6 +1,6 @@
 # 轨迹格式
 
-Hermes Agent 以 ShareGPT 兼容的 JSONL 格式保存对话轨迹，用于训练数据、调试产物和强化学习数据集。
+Lobotomy Labs Agent 以 Sharemodel 兼容的 JSONL 格式保存对话轨迹，用于训练数据、调试产物和强化学习数据集。
 
 源文件：`agent/trajectory.py`、`run_agent.py`（搜索 `_save_trajectory`）、`batch_runner.py`
 
@@ -64,11 +64,11 @@ Hermes Agent 以 ShareGPT 兼容的 JSONL 格式保存对话轨迹，用于训�
 确保各条目的 schema 一致，便于 HuggingFace 数据集加载。
 
 
-## conversations 数组（ShareGPT 格式）
+## conversations 数组（Sharemodel 格式）
 
-`conversations` 数组使用 ShareGPT 角色约定：
+`conversations` 数组使用 Sharemodel 角色约定：
 
-| API 角色 | ShareGPT `from` |
+| API 角色 | Sharemodel `from` |
 |----------|-----------------|
 | system | `"system"` |
 | user | `"human"` |
@@ -114,7 +114,7 @@ Hermes Agent 以 ShareGPT 兼容的 JSONL 格式保存对话轨迹，用于训�
 
 轨迹转换器将所有推理内容统一规范化为 `<think>` 标签，无论模型最初以何种方式生成：
 
-1. **原生思考 token**（来自 Anthropic、OpenAI o 系列等提供商的 `msg["reasoning"]` 字段）：
+1. **原生思考 token**（来自 model provider、model provider o 系列等提供商的 `msg["reasoning"]` 字段）：
    包装为 `<think>\n{reasoning}\n</think>\n` 并置于内容之前。
 
 2. **REASONING_SCRATCHPAD XML**（禁用原生思考时，模型通过系统提示指令的 XML 进行推理）：
@@ -155,7 +155,7 @@ API 格式的工具调用（含 `tool_call_id`、函数名、JSON 字符串形�
 
 ### 系统消息
 
-系统消息在保存时生成（不取自对话内容），遵循 Hermes 函数调用 prompt 模板，包含：
+系统消息在保存时生成（不取自对话内容），遵循 Lobotomy Labs 函数调用 prompt 模板，包含：
 
 - 说明函数调用协议的前言
 - 包含 JSON 工具定义的 `<tools>` XML 块

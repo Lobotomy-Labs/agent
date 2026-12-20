@@ -7,7 +7,7 @@ license: MIT
 dependencies: [torch>=2.6.0, torchtitan>=0.2.0, torchao>=0.5.0]
 platforms: [linux, macos]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Model Architecture, Distributed Training, TorchTitan, FSDP2, Tensor Parallel, Pipeline Parallel, Context Parallel, Float8, Llama, Pretraining]
 
 ---
@@ -294,7 +294,7 @@ srun torchrun --nnodes=64 --nproc_per_node=8 \
 - **Megatron-LM**: Maximum performance for NVIDIA-only deployments
 - **DeepSpeed**: Broader ZeRO optimization ecosystem, inference support
 - **Axolotl/TRL**: Fine-tuning rather than pretraining
-- **LitGPT**: Educational, smaller-scale training
+- **Litmodel**: Educational, smaller-scale training
 
 ## Common issues
 
@@ -356,7 +356,7 @@ Create seed checkpoint first (see Workflow 4, Step 1).
 | Llama 3.1 | 8B, 70B, 405B | Production |
 | Llama 4 | Various | Experimental |
 | DeepSeek V3 | 16B, 236B, 671B (MoE) | Experimental |
-| GPT-OSS | 20B, 120B (MoE) | Experimental |
+| model-OSS | 20B, 120B (MoE) | Experimental |
 | Qwen 3 | Various | Experimental |
 | Flux | Diffusion | Experimental |
 

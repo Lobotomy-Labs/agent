@@ -137,7 +137,7 @@ Specifically for text-to-image generation. Often produces stills that go to
 - **Toolsets:** kanban, terminal, file
 - **Skills:** optionally `comfyui` (drives a local
   ComfyUI install for image generation)
-- **External APIs (alternative to local ComfyUI):** FAL, Replicate, OpenAI
+- **External APIs (alternative to local ComfyUI):** FAL, Replicate, model provider
   Images, Midjourney
 - **Outputs:** `scenes/scene-NN/stills/*.png`
 
@@ -170,13 +170,13 @@ audio's energy.
 
 ### voice-talent / narrator
 
-Generates voiceover audio. Calls a TTS API directly; no Hermes skill required
+Generates voiceover audio. Calls a TTS API directly; no Lobotomy Labs skill required
 (kanban guidance is auto-injected into every kanban worker). The user can also
 supply pre-recorded VO instead of generation.
 
 - **Toolsets:** kanban, terminal, file
 - **Skills:** none — kanban guidance is auto-injected into every kanban worker
-- **External APIs:** ElevenLabs, OpenAI TTS, etc.
+- **External APIs:** ElevenLabs, model provider TTS, etc.
 - **Outputs:** `audio/voiceover/line-NN.mp3`, `audio/voiceover/timeline.mp3`
 
 ### foley / sfx-designer

@@ -242,7 +242,7 @@ def _resolve_inference_api_key(cfg: Optional[dict[str, Any]], provider: str) -> 
     runtime_key = _resolve_inference_value(None, provider, "api_key", runtime_ok=lambda _: True)
     if runtime_key or not isinstance(cfg, dict) or callable(_runtime_main("api_key")):
         return runtime_key
-    from hermes_cli.runtime_provider_custom import _is_model_base_url, main_endpoint_key_for
+    from lobotomy_cli.runtime_provider_custom import _is_model_base_url, main_endpoint_key_for
     base_url, model_cfg = _resolve_inference_base_url(cfg, provider), _dict_or_empty(cfg.get("model"))
     if _is_model_base_url(model_cfg, base_url):
         return main_endpoint_key_for(model_cfg, base_url)
@@ -291,7 +291,7 @@ def _probe_managed_runtime(provider: str, model: str, cfg: Optional[dict[str, An
     on whether it can see (its /props reports modalities). Cloud catalogs have never
     heard of a local GGUF, so without this every local model reads as text-only and
     screenshots detour to a cloud auxiliary."""
-    from hermes_cli.local_runtime.capabilities import is_managed_provider, managed_model_supports_vision
+    from lobotomy_cli.local_runtime.capabilities import is_managed_provider, managed_model_supports_vision
 
     managed = is_managed_provider(provider, _resolve_inference_base_url(cfg, provider) or "")
     return managed_model_supports_vision(model) if managed else None
@@ -312,7 +312,7 @@ def _probe_models_dev(provider: str, model: str, cfg: Optional[dict[str, Any]]) 
     raw = _clean_str(provider)
     canonical = _canonical_provider(provider)
     if canonical == "openai-codex":
-        # A Codex ``-900k`` id is a Hermes-side alias of its base slug; the catalog only knows the
+        # A Codex ``-900k`` id is a Lobotomy Labs-side alias of its base slug; the catalog only knows the
         # base, so look that up. The runtime model id stays untouched (the transport owns wire
         # normalization); only the context budget needs evidence that the base extends (#102189).
         from agent.model_metadata import strip_codex_context_variant_suffix
@@ -330,13 +330,13 @@ def _probe_models_dev(provider: str, model: str, cfg: Optional[dict[str, Any]]) 
 
 
 def _probe_nous_catalog(provider: str, model: str, cfg: Optional[dict[str, Any]]) -> Optional[bool]:
-    """Nous Portal ``/v1/models`` verdict (``architecture.input_modalities``). models.dev has no
+    """Lobotomy Portal ``/v1/models`` verdict (``architecture.input_modalities``). models.dev has no
     Nous catalog, so without this every Portal model reads as unknown and ``auto`` describes its
     images through the auxiliary vision model. Network on a cold cache for the same reason as
     :func:`_probe_models_dev`; the catalog is cached in memory and mirrored to disk."""
     if _canonical_provider(provider) != "nous":
         return None
-    from hermes_cli.models_reasoning_caps import nous_catalog_url, nous_model_supports_vision
+    from lobotomy_cli.models_reasoning_caps import nous_catalog_url, nous_model_supports_vision
 
     # The catalog describes the Portal the saved credentials name; a run pointed at another
     # endpoint (``--base-url`` to staging or a proxy) gets no verdict from it, so it stays unknown.
@@ -371,12 +371,12 @@ _VISION_PROBES: tuple[tuple[str, Callable[..., Optional[bool]]], ...] = (
 )
 
 
-_NOUS_PROVIDER_ALIASES = frozenset({"nous", "nous-portal", "nousresearch"})
+_NOUS_PROVIDER_ALIASES = frozenset({"nous", "nous-portal", "lobotomy-labs"})
 
 
 def _canonical_provider(provider: str) -> str:
     """Resolve config/CLI provider aliases (``claude-oauth``, ``aws-bedrock``, ``google-vertex``,
-    ``commandcode-claude``, ``nous-portal``, mixed case) to the canonical Hermes provider id so
+    ``commandcode-claude``, ``nous-portal``, mixed case) to the canonical Lobotomy Labs provider id so
     downstream capability probes do not silently return unknown."""
     clean = _clean_str(provider)
     if not clean:
@@ -412,7 +412,7 @@ def _lookup_supports_vision(
     """Return True/False if vision capability can be resolved, None if unknown.
 
     Order: config ``supports_vision`` override → :data:`_VISION_PROBES`
-    (managed local runtime → models.dev catalog → Nous Portal catalog → Ollama probe). A plugin's
+    (managed local runtime → models.dev catalog → Lobotomy Portal catalog → Ollama probe). A plugin's
     per-model ``ProviderProfile.model_capabilities`` reaches this through the
     catalog probe. The provider-wide ``ProviderProfile.supports_vision`` flag is
     deliberately NOT consulted: it declares that tool-result messages may carry
@@ -524,7 +524,7 @@ def _transcode_to_png(raw: bytes) -> Optional[bytes]:
     except ImportError:
         logger.info(
             "image_routing: Pillow not installed; cannot transcode "
-            "non-standard image format to PNG. Run `hermes pm repair` to restore Pillow, "
+            "non-standard image format to PNG. Run `lobotomy pm repair` to restore Pillow, "
             "or convert the image to PNG before sending it."
         )
         return None
@@ -569,7 +569,7 @@ def _accepted_mimes() -> frozenset:
     confabulates a description), so its narrower set transcodes those here."""
     try:
         from agent.auxiliary_client import _runtime_main_value
-        from hermes_cli.local_runtime.capabilities import ACCEPTED_IMAGE_MIMES, is_managed_provider
+        from lobotomy_cli.local_runtime.capabilities import ACCEPTED_IMAGE_MIMES, is_managed_provider
 
         if is_managed_provider(str(_runtime_main_value("provider") or ""), str(_runtime_main_value("base_url") or "")):
             return ACCEPTED_IMAGE_MIMES

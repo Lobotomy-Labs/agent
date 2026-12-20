@@ -42,7 +42,7 @@ import { useConfirmDelete } from "@nous-research/ui/hooks/use-confirm-delete";
 import { ConfirmDialog } from "@nous-research/ui/ui/components/confirm-dialog";
 import { useModalBehavior } from "@/hooks/useModalBehavior";
 import { DeleteConfirmDialog } from "@/components/DeleteConfirmDialog";
-import { HermesConsoleModal } from "@/components/HermesConsoleModal";
+import { Lobotomy LabsConsoleModal } from "@/components/Lobotomy LabsConsoleModal";
 import { BackendMigrationCard } from "@/components/BackendMigrationCard";
 import { MultiplexMigrateOffer } from "@/components/MultiplexMigrateOffer";
 import { cn, themedBody } from "@/lib/utils";
@@ -248,7 +248,7 @@ function DebugShareButton({
       <ConfirmDialog
         open={open}
         title="Send debug report privately to the Nous team?"
-        description="Uploads a debug bundle to Nous-internal storage, not a public paste. It includes system info (OS, Python and Hermes versions, provider, which API keys are configured, never the keys themselves) and the full agent, gateway and desktop logs (up to 512 KB each, plus update logs when present), which likely contain conversation content, tool outputs and file paths. Secrets are redacted before upload. Only Nous staff and allowlisted Discord moderators can view it, and it auto-deletes after 14 days."
+        description="Uploads a debug bundle to Nous-internal storage, not a public paste. It includes system info (OS, Python and Lobotomy Labs versions, provider, which API keys are configured, never the keys themselves) and the full agent, gateway and desktop logs (up to 512 KB each, plus update logs when present), which likely contain conversation content, tool outputs and file paths. Secrets are redacted before upload. Only Nous staff and allowlisted Discord moderators can view it, and it auto-deletes after 14 days."
         destructive
         confirmLabel="Send to Nous"
         cancelLabel="Cancel"
@@ -298,7 +298,7 @@ export default function SystemPage() {
   const [importFile, setImportFile] = useState<File | null>(null);
   const [importPath, setImportPath] = useState("");
   // Restore-from-backup is destructive (overwrites the live config) and the
-  // spawned `hermes import` runs non-interactively (stdin is /dev/null), so
+  // spawned `lobotomy import` runs non-interactively (stdin is /dev/null), so
   // its CLI "Continue? [y/N]" prompt would auto-abort. The dashboard owns the
   // consent: confirm here, then call the endpoint with force=true.
   const [importingBackup, setImportingBackup] = useState(false);
@@ -338,7 +338,7 @@ export default function SystemPage() {
       api.getPortal(),
       // Cached (non-forced) check so the version row shows update status on
       // load without a separate effect / a forced network round-trip.
-      api.checkHermesUpdate(false),
+      api.checkLobotomy LabsUpdate(false),
       api.getGatewayMigratePlan(),
     ])
       .then(([s, st, m, p, c, h, cur, prt, upd, mig]) => {
@@ -630,10 +630,10 @@ export default function SystemPage() {
   // ── Update check / apply ───────────────────────────────────────────
   const checkForUpdate = useCallback(
     async (force = false) => {
-      if (status?.can_update_hermes === false) return;
+      if (status?.can_update_lobotomy === false) return;
       setCheckingUpdate(true);
       try {
-        const info = await api.checkHermesUpdate(force);
+        const info = await api.checkLobotomy LabsUpdate(force);
         setUpdateInfo(info);
         if (force) {
           if (info.update_available) {
@@ -650,22 +650,22 @@ export default function SystemPage() {
         setCheckingUpdate(false);
       }
     },
-    [showToast, status?.can_update_hermes],
+    [showToast, status?.can_update_lobotomy],
   );
 
   // Auto-check (cached) runs inside loadAll on mount; this is the
   // user-triggered forced re-check from the "Check for updates" button.
   const applyUpdate = async () => {
     setUpdateConfirmOpen(false);
-    if (status?.can_update_hermes === false) {
+    if (status?.can_update_lobotomy === false) {
       showToast(
-        "Hermes updates are managed outside this dashboard.",
+        "Lobotomy Labs updates are managed outside this dashboard.",
         "success",
       );
       return;
     }
     try {
-      const resp = await api.updateHermes();
+      const resp = await api.updateLobotomy Labs();
       if (!resp.ok) {
         showToast(
           resp.message ??
@@ -674,7 +674,7 @@ export default function SystemPage() {
         );
         return;
       }
-      setActiveAction(resp.name ?? "hermes-update");
+      setActiveAction(resp.name ?? "lobotomy-update");
       showToast("Update started", "success");
     } catch (e) {
       showToast(`Update failed: ${errorMessage(e)}`, "error");
@@ -750,7 +750,7 @@ export default function SystemPage() {
   }
 
   const gatewayRunning = status?.gateway_running;
-  const canUpdateHermes = status?.can_update_hermes !== false;
+  const canUpdateLobotomy Labs = status?.can_update_lobotomy !== false;
   const validEvents = hooks?.valid_events?.length
     ? hooks.valid_events
     : HOOK_EVENTS_FALLBACK;
@@ -781,14 +781,14 @@ export default function SystemPage() {
       />
 
       <ConfirmDialog
-        open={canUpdateHermes && updateConfirmOpen}
+        open={canUpdateLobotomy Labs && updateConfirmOpen}
         onCancel={() => setUpdateConfirmOpen(false)}
         onConfirm={() => void applyUpdate()}
-        title="Update Hermes?"
+        title="Update Lobotomy Labs?"
         description={
           updateInfo && updateInfo.behind && updateInfo.behind > 0
-            ? `This will run 'hermes update' (${updateInfo.update_command}) and pull ${updateInfo.behind} new commit${updateInfo.behind === 1 ? "" : "s"}. The gateway restarts when the update finishes; the current session keeps its prompt cache until then.`
-            : `This will run 'hermes update' (${updateInfo?.update_command ?? "hermes update"}) and restart the gateway when it finishes.`
+            ? `This will run 'lobotomy update' (${updateInfo.update_command}) and pull ${updateInfo.behind} new commit${updateInfo.behind === 1 ? "" : "s"}. The gateway restarts when the update finishes; the current session keeps its prompt cache until then.`
+            : `This will run 'lobotomy update' (${updateInfo?.update_command ?? "lobotomy update"}) and restart the gateway when it finishes.`
         }
         confirmLabel="Update now"
       />
@@ -825,7 +825,7 @@ export default function SystemPage() {
         description="Remove this hook from config and revoke its consent? It stops firing on the next restart."
         loading={hookDelete.isDeleting}
       />
-      <HermesConsoleModal
+      <Lobotomy LabsConsoleModal
         open={consoleOpen}
         onClose={() => setConsoleOpen(false)}
       />
@@ -968,10 +968,10 @@ export default function SystemPage() {
                 <div>{stats?.python_impl} {stats?.python_version}</div>
               </div>
               <div>
-                <div className="text-xs uppercase tracking-wider text-muted-foreground">Hermes</div>
+                <div className="text-xs uppercase tracking-wider text-muted-foreground">Lobotomy Labs</div>
                 <div className="flex items-center gap-2">
-                  <span>v{stats?.hermes_version}</span>
-                  {canUpdateHermes &&
+                  <span>v{stats?.lobotomy_version}</span>
+                  {canUpdateLobotomy Labs &&
                     updateInfo &&
                     (updateInfo.update_available ? (
                       <Badge tone="warning">
@@ -1030,7 +1030,7 @@ export default function SystemPage() {
                 CPU / memory / disk metrics.
               </p>
             )}
-            {canUpdateHermes && (
+            {canUpdateLobotomy Labs && (
               <div className="mt-4 flex flex-wrap items-center gap-2 border-t border-border pt-4">
                 <Button
                   size="sm"
@@ -1078,7 +1078,7 @@ export default function SystemPage() {
       {/* ── Portal ────────────────────────────────────────────────── */}
       <section className="flex flex-col gap-3">
         <H2 variant="sm" className="flex items-center gap-2 text-muted-foreground">
-          <Globe className="h-4 w-4" /> Nous Portal
+          <Globe className="h-4 w-4" /> Lobotomy Portal
         </H2>
         <Card>
           <CardContent className="flex flex-col gap-3 py-4">
@@ -1092,7 +1092,7 @@ export default function SystemPage() {
                 </span>
               )}
               <a
-                href={portal?.subscription_url || "https://portal.nousresearch.com/manage-subscription"}
+                href={portal?.subscription_url || "https://portal.github.com/Lobotomy-Labs/manage-subscription"}
                 target="_blank"
                 rel="noreferrer"
                 className="ml-auto text-xs text-primary underline"
@@ -1115,7 +1115,7 @@ export default function SystemPage() {
             )}
             {!portal?.logged_in && (
               <p className="text-xs text-muted-foreground">
-                Log in with <span className="font-mono">hermes portal</span>.
+                Log in with <span className="font-mono">lobotomy portal</span>.
               </p>
             )}
           </CardContent>
@@ -1384,7 +1384,7 @@ export default function SystemPage() {
                   id="import-path"
                   value={importPath}
                   onChange={(e) => setImportPath(e.target.value)}
-                  placeholder="$HERMES_HOME/backups/hermes-backup.zip"
+                  placeholder="$LOBOTOMY_HOME/backups/lobotomy-backup.zip"
                 />
               </div>
               <Button
@@ -1403,8 +1403,8 @@ export default function SystemPage() {
             </div>
             <ConfirmDialog
               open={!!importConfirmTarget}
-              title="Restore full Hermes backup?"
-              description={`This will overwrite your current Hermes configuration, skills, sessions, and data with the contents of ${backupImportLabel(importConfirmTarget)}. This cannot be undone.`}
+              title="Restore full Lobotomy Labs backup?"
+              description={`This will overwrite your current Lobotomy Labs configuration, skills, sessions, and data with the contents of ${backupImportLabel(importConfirmTarget)}. This cannot be undone.`}
               destructive
               confirmLabel="Restore"
               cancelLabel="Cancel"
@@ -1418,7 +1418,7 @@ export default function SystemPage() {
           </CardContent>
         </Card>
 
-        {/* Debug share — `hermes debug share --nous`: full logs go privately to
+        {/* Debug share — `lobotomy debug share --nous`: full logs go privately to
             Nous storage. Separated from the buttons above because its output is
             a copyable staff link / reference ID, not a fire-and-forget log tail. */}
         <Card>
@@ -1430,7 +1430,7 @@ export default function SystemPage() {
                   <span className="text-sm font-medium">Share debug report</span>
                   <span className="text-xs text-muted-foreground max-w-prose">
                     Sends a debug bundle with full logs (secrets redacted) privately to the Nous team, the
-                    same as <code>hermes debug share --nous</code>. Not a public paste; only Nous staff can
+                    same as <code>lobotomy debug share --nous</code>. Not a public paste; only Nous staff can
                     view it, and it auto-deletes after 14 days.
                   </span>
                 </div>

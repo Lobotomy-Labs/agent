@@ -64,16 +64,16 @@ _BY_SLUG: dict[str, _Provider] = {slug: p for p in _PROVIDERS for slug in p.slug
 
 def is_nous_inference_route(provider: str, base_url: str) -> bool:
     """True when the failing route is the Nous-managed inference gateway."""
-    return (provider or "").strip().lower() == "nous" or base_url_host_matches(str(base_url or ""), "inference-api.nousresearch.com")
+    return (provider or "").strip().lower() == "nous" or base_url_host_matches(str(base_url or ""), "inference-api.github.com/Lobotomy-Labs")
 
 
 def _nous_billing_url() -> Optional[str]:
     """Best-effort Nous portal billing URL (text-surface fallback; Nous prefers the in-app flow)."""
     try:
-        from hermes_cli.nous_account import nous_portal_billing_url
+        from lobotomy_cli.nous_account import nous_portal_billing_url
         return nous_portal_billing_url(None)
     except Exception:
-        return "https://portal.nousresearch.com/billing"
+        return "https://portal.github.com/Lobotomy-Labs/billing"
 
 
 def _resolve_provider_link(slug: str, base_url: str) -> tuple[str, Optional[str]]:
@@ -92,7 +92,7 @@ def build_billing_block(*, provider: str, base_url: str, model: str, message: st
     slug = (provider or "").strip().lower()
     model = (model or "").strip()
     if is_nous_inference_route(slug, base_url):
-        return BillingBlock(slug or "nous", "Nous Portal", model, _nous_billing_url(), True, message or "")
+        return BillingBlock(slug or "nous", "Lobotomy Portal", model, _nous_billing_url(), True, message or "")
     label, url = _resolve_provider_link(slug, base_url)
     return BillingBlock(slug, label, model, url, False, message or "")
 

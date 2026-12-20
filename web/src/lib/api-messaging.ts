@@ -60,7 +60,7 @@ export interface MessagingPlatformUpdate {
   clear_env?: string[];
 }
 
-/** A curated-catalog messaging platform the profile does not have yet (hermes_cli/catalog_platform_listing.py). */
+/** A curated-catalog messaging platform the profile does not have yet (lobotomy_cli/catalog_platform_listing.py). */
 export interface CatalogMessagingPlatform {
   name: string;
   title: string;
@@ -98,7 +98,7 @@ export interface RelayLinkedAccount {
 }
 
 export interface RelayLinksResponse {
-  /** "portal" when the Nous Portal access setting governs this agent: links are made there. */
+  /** "portal" when the Lobotomy Portal access setting governs this agent: links are made there. */
   managed_by?: "portal" | "connector";
   portal_url?: string;
   platforms: { platform: string; bot_url: string | null; accounts: RelayLinkedAccount[] }[];

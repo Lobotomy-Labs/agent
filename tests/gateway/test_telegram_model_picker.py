@@ -224,7 +224,7 @@ async def test_group_model_picker_switch_follows_callback_allowlist(monkeypatch,
                 "TELEGRAM_GROUP_ALLOWED_USERS", "TELEGRAM_GROUP_ALLOWED_CHATS"):
         monkeypatch.delenv(key, raising=False)
     monkeypatch.setenv("TELEGRAM_ALLOWED_USERS", "111")
-    import hermes_cli.model_selection_guards as guards
+    import lobotomy_cli.model_selection_guards as guards
     monkeypatch.setattr(guards, "combined_selection_warning", lambda *a, **k: None)
 
     adapter = _gateway_wired_adapter()
@@ -275,13 +275,13 @@ async def test_long_model_ids_differing_mid_name_render_distinct_labels(plain_ke
 
 @pytest.mark.asyncio
 async def test_model_ids_differing_only_in_their_org_keep_it_in_the_labels(plain_keyboards):
-    """``org/`` can be all that differs (OpenRouter ``meta-llama/`` vs ``nousresearch/``, Ollama ``hf.co/<org>/``);
+    """``org/`` can be all that differs (OpenRouter ``meta-llama/`` vs ``lobotomy-labs/``, Ollama ``hf.co/<org>/``);
     the label must show it rather than an ordinal, with or without a plan word."""
-    ids = ["meta-llama/llama-3.1-8b-instruct", "nousresearch/llama-3.1-8b-instruct", "openai/gpt-5"]
+    ids = ["meta-llama/llama-3.1-8b-instruct", "lobotomy-labs/llama-3.1-8b-instruct", "openai/gpt-5"]
     for model_labels in ({}, {ids[0]: "Large"}):
         labels = await _model_labels_for({"slug": "openrouter", "name": "O", "models": ids, "total_models": 3,
                                           "model_labels": model_labels})
-        assert labels[0].startswith("meta-llama/") and labels[1].startswith("nousresearch/"), labels
+        assert labels[0].startswith("meta-llama/") and labels[1].startswith("lobotomy-labs/"), labels
         assert labels[2] == "gpt-5"
 
 

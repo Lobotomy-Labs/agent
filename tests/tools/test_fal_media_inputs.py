@@ -16,7 +16,7 @@ import pytest
 
 from tools.fal_media_inputs import prepare_media_inputs
 
-ROUTE = "https://tool-gateway.nousresearch.com/api/uploads/fal"
+ROUTE = "https://tool-gateway.github.com/Lobotomy-Labs/api/uploads/fal"
 UPLOAD_URL = "https://v3b.fal.media/files/b/up/still.png?signature=s"
 FILE_URL = "https://v3b.fal.media/files/b/up/still.png"
 

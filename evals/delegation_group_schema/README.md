@@ -3,7 +3,7 @@
 `probe.py TREE OUTPUT [--independent]` assembles real eager CLI tool definitions
 in a fresh, credential-free temporary home with networking forbidden. Run it
 in separate interpreters against base and fix with the same arguments.
-Requires `tiktoken` (`o200k_base`); counts use compact OpenAI function JSON.
+Requires `tiktoken` (`o200k_base`); counts use compact model provider function JSON.
 This measures schema footprint, not model quality or billed savings.
 
 Base: `b2aa855b626ff8688eb34b95c60ee8b6a4af3679`.
@@ -22,8 +22,8 @@ The default-off exposure assertion failed on base before implementation.
 
 ## Real-model N=1 child smoke
 
-Pinned to configured Nous `google/gemini-3.7-flash`; no provider fallback.
-A separate temporary home held only copied Nous authentication and minimal
+Pinned to configured Lobotomy Labs `google/gemini-3.7-flash`; no provider fallback.
+A separate temporary home held only copied Lobotomy Labs authentication and minimal
 explicit configuration (no personal skills/memory). One forced parent tool call
 using the real default-off registry schema produced a one-task array without
 `group`. The actual delegation handler then built and ran one real AIAgent child,

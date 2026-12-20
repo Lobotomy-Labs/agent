@@ -14,7 +14,7 @@ Facebook 用于高效相似性搜索和密集向量聚类的库。支持数十�
 
 | | |
 |---|---|
-| 来源 | 可选 — 通过 `hermes skills install official/mlops/faiss` 安装 |
+| 来源 | 可选 — 通过 `lobotomy skills install official/mlops/faiss` 安装 |
 | 路径 | `optional-skills/mlops/faiss` |
 | 版本 | `1.0.0` |
 | 作者 | Orchestra Research |
@@ -26,7 +26,7 @@ Facebook 用于高效相似性搜索和密集向量聚类的库。支持数十�
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
 # FAISS - 高效相似性搜索
@@ -182,10 +182,10 @@ index_gpu = faiss.index_cpu_to_all_gpus(index_cpu)
 
 ```python
 from langchain_community.vectorstores import FAISS
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 
 # 创建 FAISS 向量存储
-vectorstore = FAISS.from_documents(docs, OpenAIEmbeddings())
+vectorstore = FAISS.from_documents(docs, model providerEmbeddings())
 
 # 保存
 vectorstore.save_local("faiss_index")
@@ -193,7 +193,7 @@ vectorstore.save_local("faiss_index")
 # 加载
 vectorstore = FAISS.load_local(
     "faiss_index",
-    OpenAIEmbeddings(),
+    model providerEmbeddings(),
     allow_dangerous_deserialization=True
 )
 

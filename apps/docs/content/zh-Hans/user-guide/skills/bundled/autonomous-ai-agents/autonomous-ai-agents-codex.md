@@ -1,14 +1,14 @@
 ---
-title: "Codex — 将编码任务委托给 OpenAI Codex CLI（功能开发、PR）"
+title: "Codex — 将编码任务委托给 model provider Codex CLI（功能开发、PR）"
 sidebar_label: "Codex"
-description: "将编码任务委托给 OpenAI Codex CLI（功能开发、PR）"
+description: "将编码任务委托给 model provider Codex CLI（功能开发、PR）"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
 # Codex
 
-将编码任务委托给 OpenAI Codex CLI（功能开发、PR）。
+将编码任务委托给 model provider Codex CLI（功能开发、PR）。
 
 ## Skill 元数据
 
@@ -17,21 +17,21 @@ description: "将编码任务委托给 OpenAI Codex CLI（功能开发、PR）"
 | 来源 | 内置（默认安装） |
 | 路径 | `skills/autonomous-ai-agents/codex` |
 | 版本 | `1.0.0` |
-| 作者 | Hermes Agent |
+| 作者 | Lobotomy Labs Agent |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
-| 标签 | `Coding-Agent`, `Codex`, `OpenAI`, `Code-Review`, `Refactoring` |
-| 相关 skill | [`claude-code`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`hermes-agent`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent) |
+| 标签 | `Coding-Agent`, `Codex`, `model provider`, `Code-Review`, `Refactoring` |
+| 相关 skill | [`claude-code`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-claude-code), [`lobotomy-agent`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-lobotomy-agent) |
 
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
 # Codex CLI
 
-通过 Hermes 终端将编码任务委托给 [Codex](https://github.com/openai/codex)。Codex 是 OpenAI 的自主编码 agent CLI。
+通过 Lobotomy Labs 终端将编码任务委托给 [Codex](https://github.com/openai/codex)。Codex 是 model provider 的自主编码 agent CLI。
 
 ## 使用场景
 
@@ -45,11 +45,11 @@ description: "将编码任务委托给 OpenAI Codex CLI（功能开发、PR）"
 ## 前置条件
 
 - 已安装 Codex：`npm install -g @openai/codex`
-- 已配置 OpenAI 认证：`OPENAI_API_KEY` 或通过 Codex CLI 登录流程获取的 Codex OAuth 凭证
+- 已配置 model provider 认证：`OPENAI_API_KEY` 或通过 Codex CLI 登录流程获取的 Codex OAuth 凭证
 - **必须在 git 仓库内运行** — Codex 拒绝在 git 仓库外运行
 - 终端调用中使用 `pty=true` — Codex 是一个交互式终端应用
 
-对于 Hermes 本身，`model.provider: openai-codex` 会在执行 `hermes auth add openai-codex` 后使用 `~/.hermes/auth.json` 中 Hermes 管理的 Codex OAuth。对于独立的 Codex CLI，有效的 CLI OAuth 会话可能存储在 `~/.codex/auth.json` 中；不要仅凭缺少 `OPENAI_API_KEY` 就认为 Codex 认证缺失。
+对于 Lobotomy Labs 本身，`model.provider: openai-codex` 会在执行 `lobotomy auth add openai-codex` 后使用 `~/.lobotomy/auth.json` 中 Lobotomy Labs 管理的 Codex OAuth。对于独立的 Codex CLI，有效的 CLI OAuth 会话可能存储在 `~/.codex/auth.json` 中；不要仅凭缺少 `OPENAI_API_KEY` 就认为 Codex 认证缺失。
 
 ## 单次任务
 

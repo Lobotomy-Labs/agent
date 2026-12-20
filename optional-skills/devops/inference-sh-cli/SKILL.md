@@ -6,8 +6,8 @@ author: okaris
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
-    tags: [AI, image-generation, video, LLM, search, inference, FLUX, Veo, Claude]
+  lobotomy:
+    tags: [AI, image-generation, video, LLM, search, inference, FLUX, Veo, model]
     related_skills: []
 ---
 

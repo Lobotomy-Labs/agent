@@ -14,7 +14,7 @@ description: "使用 torchtitan 提供 PyTorch 原生分布式 LLM 预训练，�
 
 | | |
 |---|---|
-| 来源 | 可选 — 通过 `hermes skills install official/mlops/torchtitan` 安装 |
+| 来源 | 可选 — 通过 `lobotomy skills install official/mlops/torchtitan` 安装 |
 | 路径 | `optional-skills/mlops/torchtitan` |
 | 版本 | `1.0.0` |
 | 作者 | Orchestra Research |
@@ -26,7 +26,7 @@ description: "使用 torchtitan 提供 PyTorch 原生分布式 LLM 预训练，�
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发该 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发该 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
 # TorchTitan - PyTorch 原生分布式 LLM 预训练
@@ -290,7 +290,7 @@ srun torchrun --nnodes=64 --nproc_per_node=8 \
 - **Megatron-LM**：仅限 NVIDIA 部署时追求最高性能
 - **DeepSpeed**：更广泛的 ZeRO 优化生态，支持推理
 - **Axolotl/TRL**：微调而非预训练
-- **LitGPT**：教学用途，小规模训练
+- **Litmodel**：教学用途，小规模训练
 
 ## 常见问题
 
@@ -347,7 +347,7 @@ python -m torch.distributed.checkpoint.format_utils \
 | Llama 3.1 | 8B, 70B, 405B | 生产可用 |
 | Llama 4 | 多种 | 实验性 |
 | DeepSeek V3 | 16B, 236B, 671B (MoE) | 实验性 |
-| GPT-OSS | 20B, 120B (MoE) | 实验性 |
+| model-OSS | 20B, 120B (MoE) | 实验性 |
 | Qwen 3 | 多种 | 实验性 |
 | Flux | 扩散模型 | 实验性 |
 
@@ -362,13 +362,13 @@ python -m torch.distributed.checkpoint.format_utils \
 
 ## 进阶主题
 
-**FSDP2 配置**：参见 [references/fsdp.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md)，了解 FSDP2 与 FSDP1 的详细对比及 ZeRO 等价关系。
+**FSDP2 配置**：参见 [references/fsdp.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/fsdp.md)，了解 FSDP2 与 FSDP1 的详细对比及 ZeRO 等价关系。
 
-**Float8 训练**：参见 [references/float8.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/float8.md)，了解 tensorwise 与 rowwise 缩放方案。
+**Float8 训练**：参见 [references/float8.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/float8.md)，了解 tensorwise 与 rowwise 缩放方案。
 
-**检查点**：参见 [references/checkpoint.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md)，了解 HuggingFace 转换与异步检查点。
+**检查点**：参见 [references/checkpoint.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/checkpoint.md)，了解 HuggingFace 转换与异步检查点。
 
-**添加自定义模型**：参见 [references/custom-models.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md)，了解 TrainSpec 协议。
+**添加自定义模型**：参见 [references/custom-models.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/torchtitan/references/custom-models.md)，了解 TrainSpec 协议。
 
 ## 资源
 

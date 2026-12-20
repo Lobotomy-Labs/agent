@@ -1,10 +1,10 @@
-"""Home-channel warning before a served profile's Nous Portal sign-in runs out (#135518).
+"""Home-channel warning before a served profile's Lobotomy Portal sign-in runs out (#135518).
 
 A Portal whose device-code grant dies a fixed time after a human approved it, whatever the hourly
 token refreshes do, lets a headless gateway report itself healthy right up to the refused refresh
 that takes it down. A Portal that reports a sliding horizon keeps a refreshing gateway out of the
-window, so this only fires for a sign-in that really is about to die. ``hermes auth status nous`` now knows the deadline
-(``hermes_cli.auth_nous._apply_nous_grant_expiry``); this module tells the operator through the
+window, so this only fires for a sign-in that really is about to die. ``lobotomy auth status nous`` now knows the deadline
+(``lobotomy_cli.auth_nous._apply_nous_grant_expiry``); this module tells the operator through the
 profile's home channels, once a day inside the warning window, while ``/login`` still works.
 """
 
@@ -64,7 +64,7 @@ def mark_sent(notice: GrantNotice, delivered: set) -> None:
 
 
 def _message(status: dict[str, Any]) -> str:
-    from hermes_cli.auth import _parse_iso_timestamp
+    from lobotomy_cli.auth import _parse_iso_timestamp
     expires = _parse_iso_timestamp(status["grant_expires_at"]) or time.time()
     days = max(1, math.ceil((expires - time.time()) / 86400))
     when = datetime.fromtimestamp(expires, tz=UTC).strftime("%Y-%m-%d %H:%M UTC")
@@ -74,8 +74,8 @@ def _message(status: dict[str, Any]) -> str:
 def _expiring_status() -> Optional[dict[str, Any]]:
     """The bound profile's local Nous status when its grant is inside the warning window and still
     usable (a quarantined grant is already dead: the sign-in path owns that message)."""
-    from hermes_cli.auth_nous import get_nous_auth_status_local
-    from hermes_cli.auth import _parse_iso_timestamp
+    from lobotomy_cli.auth_nous import get_nous_auth_status_local
+    from lobotomy_cli.auth import _parse_iso_timestamp
     status = get_nous_auth_status_local()
     if not status.get("grant_expiring") or status.get("relogin_required") or not status.get("logged_in"):
         return None
@@ -134,7 +134,7 @@ async def _deliver(runner: Any, notice: GrantNotice, targets: list) -> None:
     homes = [(platform, home, transport) for profile, platform, _cfg, home, transport in targets
              if profile == notice.profile]
     if not homes:
-        logger.warning("Nous Portal sign-in for profile %s is about to expire and it has no reachable "
+        logger.warning("Lobotomy Portal sign-in for profile %s is about to expire and it has no reachable "
                        "home channel to warn: %s", notice.profile or "default", notice.message)
         return
     owed = [(platform, home, transport) for platform, home, transport in homes
@@ -151,5 +151,5 @@ async def _deliver(runner: Any, notice: GrantNotice, targets: list) -> None:
             await present_notification(send, platform=platform)
     if delivered != notice.delivered:
         await asyncio.to_thread(mark_sent, notice, delivered)
-        logger.info("Warned %d home channel(s) that the Nous Portal sign-in for %s expires soon",
+        logger.info("Warned %d home channel(s) that the Lobotomy Portal sign-in for %s expires soon",
                     len(delivered - notice.delivered), notice.profile or "default")

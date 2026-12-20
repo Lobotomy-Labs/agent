@@ -1,0 +1,20 @@
+name: lobotomy-workbench
+repo: https://github.com/sxuff/lobotomy-workbench
+sha: f07fb5c90e24c1a396604758feb0fd4ae077760b
+description: The Lobotomy Labs desktop app in your browser. `lobotomy workbench` serves the desktop interface through the Lobotomy Labs dashboard, for headless servers, VPSes and tablets. Disclosure — community plugin, not a Nous product. On the first `lobotomy workbench` run and again after each Lobotomy Labs update it runs `npm install --ignore-scripts` (guided by Lobotomy Labs's lockfile) and Vite against your Lobotomy Labs checkout's desktop sources, writing only under ~/.lobotomy/lobotomy-workbench and its own plugin dir (the checkout is only read), and starts `lobotomy dashboard` on loopback when none is running.
+maintainer: sxuff
+tier: community
+category: desktop
+requires_lobotomy: ">=0.21"
+docs_url: https://github.com/sxuff/lobotomy-workbench#readme
+version: "0.2.1"
+image: https://raw.githubusercontent.com/sxuff/lobotomy-workbench/f07fb5c90e24c1a396604758feb0fd4ae077760b/docs/media/banner.png
+screenshots:
+  - https://raw.githubusercontent.com/sxuff/lobotomy-workbench/f07fb5c90e24c1a396604758feb0fd4ae077760b/docs/media/session.png
+  - https://raw.githubusercontent.com/sxuff/lobotomy-workbench/f07fb5c90e24c1a396604758feb0fd4ae077760b/docs/media/slash-commands.png
+  - https://raw.githubusercontent.com/sxuff/lobotomy-workbench/f07fb5c90e24c1a396604758feb0fd4ae077760b/docs/media/model-picker.png
+capabilities:
+  provides_tools: []
+  provides_hooks: []
+  provides_middleware: []
+  requires_env: []

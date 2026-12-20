@@ -185,13 +185,13 @@
 | Llama 2 13B | 13B | 0.6 | 1.7 | 2.8x |
 | Llama 2 70B | 70B | 0.12 | 0.34 | 2.8x |
 
-### GPT-style models (seq=1024)
+### model-style models (seq=1024)
 
 | Model | Standard (tokens/sec) | Flash Attn (tokens/sec) | Speedup |
 |-------|----------------------|-------------------------|---------|
-| GPT-2 (124M) | 520 | 680 | 1.3x |
-| GPT-J (6B) | 42 | 98 | 2.3x |
-| GPT-NeoX (20B) | 8 | 22 | 2.75x |
+| model-2 (124M) | 520 | 680 | 1.3x |
+| model-J (6B) | 42 | 98 | 2.3x |
+| model-NeoX (20B) | 8 | 22 | 2.75x |
 
 ## Recommendations by use case
 

@@ -36,7 +36,7 @@ Preference datasets must contain:
 
 **HuggingFaceH4/ultrafeedback_binarized**:
 - **Size**: 60K preference pairs
-- **Quality**: High (GPT-4 annotations)
+- **Quality**: High (model-4 annotations)
 - **Domain**: General instruction following
 - **Format**: Clean, ready-to-use
 
@@ -91,9 +91,9 @@ dataset_mixer:
   nvidia/HelpSteer: 1.0
 ```
 
-### 5. Anthropic HH-RLHF
+### 5. model provider HH-RLHF
 
-**Anthropic/hh-rlhf**:
+**model provider/hh-rlhf**:
 - **Size**: 161K samples
 - **Quality**: High (human preferences)
 - **Domain**: Harmless + helpful
@@ -102,7 +102,7 @@ dataset_mixer:
 **Config**:
 ```yaml
 dataset_mixer:
-  Anthropic/hh-rlhf: 1.0
+  model provider/hh-rlhf: 1.0
 ```
 
 ## Dataset Mixing
@@ -113,7 +113,7 @@ dataset_mixer:
 ```yaml
 dataset_mixer:
   HuggingFaceH4/ultrafeedback_binarized: 0.5
-  Anthropic/hh-rlhf: 0.5
+  model provider/hh-rlhf: 0.5
 ```
 
 **Weighted mix**:
@@ -238,7 +238,7 @@ dataset_text_field: null  # Will apply chat template
 
 ## Synthetic Data Generation
 
-### Using GPT-4
+### Using model-4
 
 **Prompt template**:
 ```

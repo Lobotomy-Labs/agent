@@ -1,11 +1,11 @@
 ---
 title: 上下文压缩与缓存
-description: Hermes Agent 如何通过双重压缩系统和 Anthropic prompt 缓存高效管理上下文窗口。
+description: Lobotomy Labs Agent 如何通过双重压缩系统和 model provider prompt 缓存高效管理上下文窗口。
 ---
 
 # 上下文压缩与缓存
 
-Hermes Agent 使用双重压缩系统和 Anthropic prompt（提示词）缓存，在长对话中高效管理上下文窗口用量。
+Lobotomy Labs Agent 使用双重压缩系统和 model provider prompt（提示词）缓存，在长对话中高效管理上下文窗口用量。
 
 源文件：`agent/context_engine.py`（ABC）、`agent/context_compressor.py`（默认引擎）、
 `agent/prompt_caching.py`、`gateway/run.py`（会话清理）、`run_agent.py`（搜索 `_compress_context`）
@@ -34,13 +34,13 @@ context:
 
 插件引擎**永远不会自动激活**——用户必须在 `context.engine` 中显式设置插件名称。默认的 `"compressor"` 始终使用内置实现。
 
-通过 `hermes plugins` → Provider Plugins → Context Engine 进行配置，或直接编辑 `config.yaml`。
+通过 `lobotomy plugins` → Provider Plugins → Context Engine 进行配置，或直接编辑 `config.yaml`。
 
 关于构建上下文引擎插件，请参阅 [Context Engine 插件](./context-engine-plugin.md)。
 
 ## 双重压缩系统
 
-Hermes 有两个独立运行的压缩层：
+Lobotomy Labs 有两个独立运行的压缩层：
 
 ```
                      ┌──────────────────────────┐
@@ -88,7 +88,7 @@ auxiliary:
   compression:
     model: null              # Override model for summaries (default: auto-detect)
     provider: auto           # Provider: "auto", "openrouter", "nous", "main", etc.
-    base_url: null           # Custom OpenAI-compatible endpoint
+    base_url: null           # Custom provider-compatible endpoint
 ```
 
 ### 参数详情
@@ -258,15 +258,15 @@ max_summary_tokens   = min(200,000 × 0.05, 12,000) = 10,000
 ```
 
 
-## Prompt 缓存（Anthropic）
+## Prompt 缓存（model provider）
 
 来源：`agent/prompt_caching.py`
 
-通过缓存对话前缀，在多轮对话中将输入 token 成本降低约 75%。使用 Anthropic 的 `cache_control` 断点。
+通过缓存对话前缀，在多轮对话中将输入 token 成本降低约 75%。使用 model provider 的 `cache_control` 断点。
 
 ### 策略：system_and_3
 
-Anthropic 每次请求最多允许 4 个 `cache_control` 断点。Hermes 使用"system_and_3"策略：
+model provider 每次请求最多允许 4 个 `cache_control` 断点。Lobotomy Labs 使用"system_and_3"策略：
 
 ```
 Breakpoint 1: System prompt           (stable across all turns)
@@ -293,7 +293,7 @@ marker = {"type": "ephemeral", "ttl": "1h"}
 | 字符串内容 | 转换为 `[{"type": "text", "text": ..., "cache_control": ...}]` |
 | 列表内容 | 添加到最后一个元素的字典中 |
 | None/空 | 作为 `msg["cache_control"]` 添加 |
-| 工具消息 | 作为 `msg["cache_control"]` 添加（仅限原生 Anthropic） |
+| 工具消息 | 作为 `msg["cache_control"]` 添加（仅限原生 model provider） |
 
 ### 缓存感知设计模式
 
@@ -308,8 +308,8 @@ marker = {"type": "ephemeral", "ttl": "1h"}
 ### 启用 Prompt 缓存
 
 满足以下条件时，prompt 缓存自动启用：
-- 模型为 Anthropic Claude 模型（通过模型名称检测）
-- 提供商支持 `cache_control`（原生 Anthropic API 或 OpenRouter）
+- 模型为 model provider 模型（通过模型名称检测）
+- 提供商支持 `cache_control`（原生 model provider API 或 OpenRouter）
 
 ```yaml
 # config.yaml — TTL is configurable (must be "5m" or "1h")
@@ -319,7 +319,7 @@ prompt_caching:
 
 CLI 在启动时显示缓存状态：
 ```
-💾 Prompt caching: ENABLED (Claude via OpenRouter, 5m TTL)
+💾 Prompt caching: ENABLED (model via OpenRouter, 5m TTL)
 ```
 
 

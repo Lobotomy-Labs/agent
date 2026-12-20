@@ -75,13 +75,13 @@ describe('host.settings', () => {
 
     expect(writes).toEqual(
       expect.arrayContaining([
-        ['hermes.desktop.sessionListDensity', 'detailed'],
-        ['hermes.desktop.tabStripDefault', 'never'],
-        ['hermes.desktop.backdrop.v1', 'true'],
-        ['hermes.desktop.intro-splash.v1', 'false'],
-        ['hermes.desktop.reasoning.collapsedByDefault', 'true'],
-        ['hermes.desktop.composerPopout.gesturesEnabled', 'false'],
-        ['hermes.desktop.chat-text-scale.v1', '150']
+        ['lobotomy.desktop.sessionListDensity', 'detailed'],
+        ['lobotomy.desktop.tabStripDefault', 'never'],
+        ['lobotomy.desktop.backdrop.v1', 'true'],
+        ['lobotomy.desktop.intro-splash.v1', 'false'],
+        ['lobotomy.desktop.reasoning.collapsedByDefault', 'true'],
+        ['lobotomy.desktop.composerPopout.gesturesEnabled', 'false'],
+        ['lobotomy.desktop.chat-text-scale.v1', '150']
       ])
     )
   })

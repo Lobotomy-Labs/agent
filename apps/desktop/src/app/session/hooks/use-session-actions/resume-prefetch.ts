@@ -1,6 +1,6 @@
-import { getLatestSessionMessages, type ProfileScope } from '@/hermes'
+import { getLatestSessionMessages, type ProfileScope } from '@/lobotomy'
 import { sameTranscriptScope, type TranscriptTailScope } from '@/store/transcript-tail-cache'
-import type { SessionMessagesResponse } from '@/types/hermes'
+import type { SessionMessagesResponse } from '@/types/lobotomy'
 
 export interface HoistedTranscriptPrefetch {
   promise: Promise<SessionMessagesResponse | null>

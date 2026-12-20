@@ -1338,7 +1338,7 @@
  },
  "aux:nous": {
   "aux_options": {},
-  "base_url": "https://inference-api.nousresearch.com/v1",
+  "base_url": "https://inference-api.github.com/Lobotomy-Labs/v1",
   "high": {
    "extra_body": {
     "reasoning": {
@@ -1346,8 +1346,8 @@
      "enabled": true
     },
     "tags": [
-     "product=hermes-agent",
-     "client=hermes-client-v<VERSION>"
+     "product=lobotomy-agent",
+     "client=lobotomy-client-v<VERSION>"
     ]
    },
    "messages": [
@@ -1410,8 +1410,8 @@
   "off": {
    "extra_body": {
     "tags": [
-     "product=hermes-agent",
-     "client=hermes-client-v<VERSION>"
+     "product=lobotomy-agent",
+     "client=lobotomy-client-v<VERSION>"
     ]
    },
    "messages": [
@@ -1474,8 +1474,8 @@
   "unset": {
    "extra_body": {
     "tags": [
-     "product=hermes-agent",
-     "client=hermes-client-v<VERSION>"
+     "product=lobotomy-agent",
+     "client=lobotomy-client-v<VERSION>"
     ]
    },
    "messages": [

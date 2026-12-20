@@ -11,7 +11,7 @@ export async function generateMetadata({ params }: Props) {
   return {
     alternates: catalogAlternates('/search', lang),
     title: lang === 'en' ? 'Search' : '搜索',
-    description: lang === 'en' ? 'Search the Hermes Agent documentation.' : '搜索 Hermes Agent 文档。',
+    description: lang === 'en' ? 'Search the Lobotomy Labs Agent documentation.' : '搜索 Lobotomy Labs Agent 文档。',
   };
 }
 

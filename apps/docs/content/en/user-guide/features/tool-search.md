@@ -10,14 +10,14 @@ session, their JSON schemas can consume a substantial fraction of the
 context window on every turn — even when only a few of them are relevant
 to what the user actually asked for.
 
-**Tool Search** is Hermes' progressive-disclosure layer for that
+**Tool Search** is Lobotomy Labs' progressive-disclosure layer for that
 problem. It is on by default (`tools.tool_search.enabled: auto`) and takes
 effect whenever a session has at least one deferred tool: those tools are
 replaced in the model-visible tools array by three bridge tools, and the
 model loads each specific tool's schema on demand.
 
 :::info[Built-in tools and explicit deferral]
-Hermes keeps its working-set core tools (`terminal`, `read_file`, `write_file`,
+Lobotomy Labs keeps its working-set core tools (`terminal`, `read_file`, `write_file`,
 `patch`, `search_files`, `memory`, `browser_exec`, `web_search`,
 `web_extract`, `clarify`, `execute_code`, `delegate_task` and the like) loaded
 directly by default. Cold, event-triggered built-ins are deferred when they are
@@ -76,7 +76,7 @@ miss is not mistaken for a missing capability.
 `tool_describe` resolves every requested name in one call; unknown names
 are reported in `not_found` without failing the rest of the batch.
 
-When the model invokes `tool_call`, Hermes **unwraps the bridge** and
+When the model invokes `tool_call`, Lobotomy Labs **unwraps the bridge** and
 dispatches the underlying tool exactly as if the model had called it
 directly. Pre-tool-call hooks, guardrails, approval prompts, and
 post-tool-call hooks all run against the real tool name — not against
@@ -127,7 +127,7 @@ tools:
 ```
 
 The default `defer` list also includes the selected desktop GUI helpers listed
-in `hermes_cli/config_defaults.py`. It is the single source of truth for the
+in `lobotomy_cli/config_defaults.py`. It is the single source of truth for the
 shipped curated set; the runtime fallback uses the same value.
 
 | Key | Default | Meaning |
@@ -188,14 +188,14 @@ tools:
                     # behaves exactly as if the feature didn't exist
 ```
 
-Connectors need a Nous identity. You do not have to sign in for one: if you
-have no Nous account, the first `manage_connections` action (or connecting an
-app from the desktop Connectors page) creates a free Nous identity for you, on
+Connectors need a Lobotomy Labs identity. You do not have to sign in for one: if you
+have no Lobotomy Labs account, the first `manage_connections` action (or connecting an
+app from the desktop Connectors page) creates a free Lobotomy Labs identity for you, on
 every surface. Opening the Connectors page creates none: until an identity
-exists it lists the hosted apps from the Nous Portal's public catalog, which
+exists it lists the hosted apps from the Lobotomy Portal's public catalog, which
 needs no sign-in.
 It does not change your model provider: outside builds that ship
-the Nous free tier it is used for connectors and managed tools only. Until it exists, `tool_search` sends nothing to the
+the Lobotomy Labs free tier it is used for connectors and managed tools only. Until it exists, `tool_search` sends nothing to the
 gateway and its result says that hosted connectors are not set up yet and
 that `manage_connections` sets them up. To opt out, set:
 
@@ -215,7 +215,7 @@ shows a card, blocks until each app is connected or skipped, and reports the
 outcomes; elsewhere it returns a connect link per app for the user to open.
 Disconnecting an account is done by the user in the Portal. The same tool also installs, enables and authorizes
 local MCP servers from the catalog (targets with `mcp: true`); those actions
-never create a Nous identity.
+never create a Lobotomy Labs identity.
 
 You can link more than one account of the same app, each with its own name
 (see [Multiple connector accounts](./tool-gateway.mdx#multiple-connector-accounts)).
@@ -270,9 +270,9 @@ to any progressive-disclosure design, not specific to this implementation:
   prefix.
 - **No provider-native validation for deferred schemas.** `tool_describe`
   lets the model read a deferred tool's schema, but the provider still sees
-  only the generic `tool_call.arguments` object. Hermes therefore coerces and
+  only the generic `tool_call.arguments` object. Lobotomy Labs therefore coerces and
   validates the underlying arguments locally before dispatch; the concrete
-  tool or MCP server remains responsible for schemas Hermes cannot safely
+  tool or MCP server remains responsible for schemas Lobotomy Labs cannot safely
   validate, such as malformed schemas or external references. A built-in
   tool's own maximums and list-length limits are left to its handler, which
   cuts or refuses the value as on a direct call; minimums, fixed-length
@@ -280,7 +280,7 @@ to any progressive-disclosure design, not specific to this implementation:
   MCP or plugin tool are still checked locally.
 - **Model-quality dependence.** Tool Search assumes the model can write a
   reasonable search query for the tool it wants. Smaller models do this
-  less well; the published Anthropic numbers (49% → 74% on Opus 4 with
+  less well; the published model provider numbers (49% → 74% on Opus 4 with
   vs. without tool search) show the upside but also that ~26 points of
   accuracy is still retrieval failure.
 - **Toolset edits invalidate cache.** Adding or removing a tool mid-
@@ -327,7 +327,7 @@ to any progressive-disclosure design, not specific to this implementation:
   discover or call a tool outside that subset — the deferred catalog is
   the deferrable slice of the session's own enabled/disabled toolsets,
   not the whole process registry.
-- **No JS sandbox.** Hermes uses the simpler "structured tools" mode
+- **No JS sandbox.** Lobotomy Labs uses the simpler "structured tools" mode
   (search / describe / call as plain functions). The JS-sandbox "code
   mode" some other implementations offer is a large surface area; we
   skip it.

@@ -1,4 +1,4 @@
-"""Nous Portal provider profile."""
+"""Lobotomy Portal provider profile."""
 
 from typing import Any
 
@@ -9,12 +9,12 @@ from providers.base import ProviderProfile
 
 
 class NousProfile(ProviderProfile):
-    """Nous Portal — product tags, reasoning with Nous-specific omission."""
+    """Lobotomy Portal — product tags, reasoning with Nous-specific omission."""
 
     def resolve_aux_model(self, *, vision: bool = False) -> str:
         """Portal's tier-aware ``/api/nous/recommended-models`` pick (cached, offline-safe)."""
         try:
-            from hermes_cli.models import get_nous_recommended_aux_model
+            from lobotomy_cli.models import get_nous_recommended_aux_model
 
             return get_nous_recommended_aux_model(vision=vision) or ""
         except Exception:
@@ -42,7 +42,7 @@ class NousProfile(ProviderProfile):
         """True when ``reasoning: {enabled: false}`` would 400 on *model*. Cache-only catalog
         lookup; unknown/cold (warmer kicked) and no-reasoning routes both answer True (omit > 400)."""
         try:
-            from hermes_cli.models_reasoning_caps import nous_model_reasoning_capabilities, warm_nous_reasoning_caps_async
+            from lobotomy_cli.models_reasoning_caps import nous_model_reasoning_capabilities, warm_nous_reasoning_caps_async
 
             caps = nous_model_reasoning_capabilities(model)
             if caps is None:
@@ -69,10 +69,10 @@ class NousProfile(ProviderProfile):
 
 
 nous = NousProfile(
-    name="nous", aliases=("nous-portal", "nousresearch"), env_vars=("NOUS_API_KEY",),
-    display_name="Nous Research", description="Nous Research — Hermes model family",
-    signup_url="https://nousresearch.com/", fallback_models=("hermes-3-405b", "hermes-3-70b"),
-    base_url="https://inference-api.nousresearch.com/v1", auth_type="oauth_device_code",
+    name="nous", aliases=("nous-portal", "lobotomy-labs"), env_vars=("NOUS_API_KEY",),
+    display_name="Lobotomy Labs", description="Lobotomy Labs — Lobotomy Labs model family",
+    signup_url="https://github.com/Lobotomy-Labs/", fallback_models=("lobotomy-3-405b", "lobotomy-3-70b"),
+    base_url="https://inference-api.github.com/Lobotomy-Labs/v1", auth_type="oauth_device_code",
     # The Portal keeps (and bills) Claude's 1h tier: a 1h entry still read back after 25 idle minutes,
     # its write billed at 2x. Declaring it lets the prompt-cache clock trust the 1h it asks for.
     prompt_cache_max_ttl="1h",

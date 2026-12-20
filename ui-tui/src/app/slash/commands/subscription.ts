@@ -4,7 +4,7 @@ import type {
   SubscriptionPreviewResponse,
   SubscriptionStateResponse,
   SubscriptionUpgradeResponse
-} from '@hermes/shared/gateway-types'
+} from '@lobotomy/shared/gateway-types'
 
 import { t } from '../../../i18n/runtime.js'
 import { openExternalUrl } from '../../../lib/openExternalUrl.js'
@@ -24,7 +24,7 @@ type Sys = (text: string) => void
  */
 function buildManageUrl(s: SubscriptionStateResponse, tierId?: string): string | null {
   // portal_url is already an absolute URL resolved by resolve_portal_base_url()
-  // on the Python side (e.g. https://portal.nousresearch.com/billing). Strip any
+  // on the Python side (e.g. https://portal.github.com/Lobotomy-Labs/billing). Strip any
   // path so we can attach /manage-subscription cleanly.
   let base: string | null = null
 

@@ -3,7 +3,7 @@
 ## Contents
 - Quantization methods comparison
 - AWQ setup and usage
-- GPTQ setup and usage
+- modelQ setup and usage
 - FP8 quantization (H100)
 - Model preparation
 - Accuracy vs compression trade-offs
@@ -13,14 +13,14 @@
 | Method | Compression | Accuracy Loss | Speed | Best For |
 |--------|-------------|---------------|-------|----------|
 | **AWQ** | 4-bit (75%) | <1% | Fast | 70B models, production |
-| **GPTQ** | 4-bit (75%) | 1-2% | Fast | Wide model support |
+| **modelQ** | 4-bit (75%) | 1-2% | Fast | Wide model support |
 | **FP8** | 8-bit (50%) | <0.5% | Fastest | H100 GPUs only |
 | **SqueezeLLM** | 3-4 bit (75-80%) | 2-3% | Medium | Extreme compression |
 
 **Recommendation**:
 - **Production**: Use AWQ for 70B models
 - **H100 GPUs**: Use FP8 for best speed
-- **Maximum compatibility**: Use GPTQ
+- **Maximum compatibility**: Use modelQ
 - **Extreme compression**: Use SqueezeLLM
 
 ## AWQ setup and usage
@@ -55,9 +55,9 @@ Llama 2 70B AWQ: 35GB VRAM (1x A100 40GB)
 
 Test that outputs are acceptable:
 ```python
-from openai import OpenAI
+from openai import model provider
 
-client = OpenAI(base_url="http://localhost:8000/v1", api_key="EMPTY")
+client = model provider(base_url="http://localhost:8000/v1", api_key="EMPTY")
 
 # Test complex reasoning
 response = client.chat.completions.create(
@@ -91,28 +91,28 @@ model.save_quantized(quant_path)
 tokenizer.save_pretrained(quant_path)
 ```
 
-## GPTQ setup and usage
+## modelQ setup and usage
 
-**GPTQ** has widest model support and good compression.
+**modelQ** has widest model support and good compression.
 
-**Step 1: Find GPTQ model**
+**Step 1: Find modelQ model**
 
 ```bash
-# Example: TheBloke/Llama-2-13B-GPTQ
-# Example: TheBloke/CodeLlama-34B-GPTQ
+# Example: TheBloke/Llama-2-13B-modelQ
+# Example: TheBloke/CodeLlama-34B-modelQ
 ```
 
-**Step 2: Launch with GPTQ**
+**Step 2: Launch with modelQ**
 
 ```bash
-vllm serve TheBloke/Llama-2-13B-GPTQ \
+vllm serve TheBloke/Llama-2-13B-modelQ \
   --quantization gptq \
   --dtype float16
 ```
 
-**GPTQ configuration options**:
+**modelQ configuration options**:
 ```bash
-# Specify GPTQ parameters if needed
+# Specify modelQ parameters if needed
 vllm serve MODEL \
   --quantization gptq \
   --gptq-act-order \  # Activation ordering
@@ -122,7 +122,7 @@ vllm serve MODEL \
 **Quantize your own model**:
 
 ```python
-from auto_gptq import AutoGPTQForCausalLM, BaseQuantizeConfig
+from auto_gptq import AutomodelQForCausalLM, BaseQuantizeConfig
 from transformers import AutoTokenizer
 
 model_name = "meta-llama/Llama-2-13b-hf"
@@ -130,7 +130,7 @@ quantized_name = "llama-2-13b-gptq"
 
 # Load model
 tokenizer = AutoTokenizer.from_pretrained(model_name)
-model = AutoGPTQForCausalLM.from_pretrained(model_name, quantize_config)
+model = AutomodelQForCausalLM.from_pretrained(model_name, quantize_config)
 
 # Prepare calibration data
 calib_data = [...]  # List of sample texts
@@ -192,7 +192,7 @@ vllm serve MODEL --quantization fp8
 
 **Pre-quantized models (easiest)**:
 
-1. Search HuggingFace: `[model name] AWQ` or `[model name] GPTQ`
+1. Search HuggingFace: `[model name] AWQ` or `[model name] modelQ`
 2. Download or use directly: `TheBloke/[Model]-AWQ`
 3. Launch with appropriate `--quantization` flag
 
@@ -207,9 +207,9 @@ pip install autoawq
 python quantize_awq.py --model MODEL --output OUTPUT
 ```
 
-**GPTQ**:
+**modelQ**:
 ```bash
-# Install AutoGPTQ
+# Install AutomodelQ
 pip install auto-gptq
 
 # Run quantization script
@@ -230,7 +230,7 @@ python quantize_gptq.py --model MODEL --output OUTPUT
 | FP16 (baseline) | 100% | 140GB | 1.0x | ✅ (if memory available) |
 | FP8 | 99.5% | 70GB | 1.8x | ✅ (H100 only) |
 | AWQ 4-bit | 99.0% | 35GB | 1.5x | ✅ (best for 70B) |
-| GPTQ 4-bit | 98.5% | 35GB | 1.5x | ✅ (good compatibility) |
+| modelQ 4-bit | 98.5% | 35GB | 1.5x | ✅ (good compatibility) |
 | SqueezeLLM 3-bit | 96.0% | 26GB | 1.3x | ⚠️ (check accuracy) |
 
 **When to use each**:
@@ -250,7 +250,7 @@ python quantize_gptq.py --model MODEL --output OUTPUT
 - Production deployment
 - <1% accuracy loss acceptable
 
-**GPTQ 4-bit**:
+**modelQ 4-bit**:
 - Wide model support needed
 - Not on H100 (use FP8 instead)
 - 1-2% accuracy loss acceptable

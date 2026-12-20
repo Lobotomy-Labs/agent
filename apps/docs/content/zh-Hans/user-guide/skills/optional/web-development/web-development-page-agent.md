@@ -8,16 +8,16 @@ description: "将 alibaba/page-agent 嵌入你自己的 Web 应用——一个�
 
 # Page Agent
 
-将 alibaba/page-agent 嵌入你自己的 Web 应用——一个纯 JavaScript 页内 GUI agent，以单个 &lt;script> 标签或 npm 包形式发布，让你网站的终端用户能用自然语言驱动 UI（"点击登录，将用户名填为 John"）。无需 Python，无需无头浏览器，无需扩展程序。当用户是 Web 开发者，希望为其 SaaS / 管理面板 / B2B 工具添加 AI copilot、通过自然语言让遗留 Web 应用可访问，或针对本地（Ollama）或云端（Qwen / OpenAI / OpenRouter）LLM 评估 page-agent 时，使用此 skill。不适用于服务端浏览器自动化——此类需求请将用户引导至 Hermes 内置的浏览器工具。
+将 alibaba/page-agent 嵌入你自己的 Web 应用——一个纯 JavaScript 页内 GUI agent，以单个 &lt;script> 标签或 npm 包形式发布，让你网站的终端用户能用自然语言驱动 UI（"点击登录，将用户名填为 John"）。无需 Python，无需无头浏览器，无需扩展程序。当用户是 Web 开发者，希望为其 SaaS / 管理面板 / B2B 工具添加 AI copilot、通过自然语言让遗留 Web 应用可访问，或针对本地（Ollama）或云端（Qwen / model provider / OpenRouter）LLM 评估 page-agent 时，使用此 skill。不适用于服务端浏览器自动化——此类需求请将用户引导至 Lobotomy Labs 内置的浏览器工具。
 
 ## Skill 元数据
 
 | | |
 |---|---|
-| 来源 | 可选——通过 `hermes skills install official/web-development/page-agent` 安装 |
+| 来源 | 可选——通过 `lobotomy skills install official/web-development/page-agent` 安装 |
 | 路径 | `optional-skills/web-development/page-agent` |
 | 版本 | `1.0.0` |
-| 作者 | Hermes Agent |
+| 作者 | Lobotomy Labs Agent |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
 | 标签 | `web`, `javascript`, `agent`, `browser`, `gui`, `alibaba`, `embed`, `copilot`, `saas` |
@@ -25,12 +25,12 @@ description: "将 alibaba/page-agent 嵌入你自己的 Web 应用——一个�
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
 # page-agent
 
-alibaba/page-agent（https://github.com/alibaba/page-agent，17k+ stars，MIT）是一个用 TypeScript 编写的页内 GUI agent。它运行在网页内部，以文本形式读取 DOM（无需截图，无需多模态 LLM），并对当前页面执行自然语言指令，如"点击登录按钮，然后将用户名填为 John"。纯客户端——宿主网站只需引入一个 script 并传入兼容 OpenAI 的 LLM 端点即可。
+alibaba/page-agent（https://github.com/alibaba/page-agent，17k+ stars，MIT）是一个用 TypeScript 编写的页内 GUI agent。它运行在网页内部，以文本形式读取 DOM（无需截图，无需多模态 LLM），并对当前页面执行自然语言指令，如"点击登录按钮，然后将用户名填为 John"。纯客户端——宿主网站只需引入一个 script 并传入兼容 model provider 的 LLM 端点即可。
 
 ## 何时使用此 skill
 
@@ -39,19 +39,19 @@ alibaba/page-agent（https://github.com/alibaba/page-agent，17k+ stars，MIT）
 - **在自己的 Web 应用中集成 AI copilot**（SaaS、管理面板、B2B 工具、ERP、CRM）——"我仪表盘上的用户应该能输入'为 Acme Corp 创建发票并发送邮件'，而不是点击五个页面"
 - **在不重写前端的情况下现代化遗留 Web 应用**——page-agent 可直接叠加在现有 DOM 之上
 - **通过自然语言提升无障碍访问能力**——语音 / 屏幕阅读器用户通过描述需求来驱动 UI
-- **演示或评估 page-agent**，对接本地（Ollama）或托管（Qwen、OpenAI、OpenRouter）LLM
+- **演示或评估 page-agent**，对接本地（Ollama）或托管（Qwen、model provider、OpenRouter）LLM
 - **构建交互式培训 / 产品演示**——让 AI 在真实 UI 中引导用户完成"如何提交报销单"
 
 ## 何时不应使用此 skill
 
-- 用户希望 **Hermes 本身驱动浏览器** → 使用 Hermes 内置的 `browser_exec` 工具（本地 Chromium 或云端浏览器）。page-agent 是*相反*的方向。
+- 用户希望 **Lobotomy Labs 本身驱动浏览器** → 使用 Lobotomy Labs 内置的 `browser_exec` 工具（本地 Chromium 或云端浏览器）。page-agent 是*相反*的方向。
 - 用户希望**在不嵌入的情况下实现跨标签页自动化** → 使用 Playwright、browser-use 或 page-agent Chrome 扩展
 - 用户需要**视觉定位 / 截图** → page-agent 仅支持文本 DOM；请改用多模态浏览器 agent
 
 ## 前置条件
 
 - Node 22.13+ 或 24+，npm 10+（文档声称需要 11+，但 10.9 实际可用）
-- 兼容 OpenAI 的 LLM 端点：Qwen（DashScope）、OpenAI、Ollama、OpenRouter，或任何支持 `/v1/chat/completions` 的服务
+- 兼容 model provider 的 LLM 端点：Qwen（DashScope）、model provider、Ollama、OpenRouter，或任何支持 `/v1/chat/completions` 的服务
 - 带开发者工具的浏览器（用于调试）
 
 ## 路径 1——通过 CDN 30 秒快速体验（无需安装）
@@ -99,12 +99,12 @@ agent.panel.show()
 await agent.execute('Click submit button, then fill username as John')
 ```
 
-Provider 示例（任何兼容 OpenAI 的端点均可使用）：
+Provider 示例（任何兼容 model provider 的端点均可使用）：
 
 | Provider | `baseURL` | `model` |
 |----------|-----------|---------|
 | Qwen / DashScope | `https://dashscope.aliyuncs.com/compatible-mode/v1` | `qwen3.5-plus` |
-| OpenAI | `https://api.openai.com/v1` | `gpt-4o-mini` |
+| model provider | `https://api.openai.com/v1` | `gpt-4o-mini` |
 | Ollama（本地） | `http://localhost:11434/v1` | `qwen3:14b` |
 | OpenRouter | `https://openrouter.ai/api/v1` | `anthropic/claude-sonnet-4.6` |
 
@@ -194,7 +194,7 @@ javascript:(function(){var s=document.createElement('script');s.src=`http://loca
 
 - **在生产环境使用演示 CDN** — 不要这样做。它有速率限制，使用阿里巴巴的免费代理，且其服务条款禁止生产使用。
 - **API key 泄露** — 传入 `new PageAgent({apiKey: ...})` 的任何 key 都会打包进你的 JS bundle。真实部署时务必通过自己的后端代理。
-- **不兼容 OpenAI 格式的端点**会静默失败或报出难以理解的错误。如果你的 provider 需要原生 Anthropic/Gemini 格式，请在前面加一层 OpenAI 兼容代理（LiteLLM、OpenRouter）。
+- **不兼容 model provider 格式的端点**会静默失败或报出难以理解的错误。如果你的 provider 需要原生 model provider/Gemini 格式，请在前面加一层 model provider 兼容代理（LiteLLM、OpenRouter）。
 - **CSP 拦截** — 启用严格 Content-Security-Policy 的网站可能拒绝加载 CDN script 或禁止内联 eval。此时请从你自己的域名自托管。
 - **编辑路径 3 中的 `.env` 后需重启开发服务器** — Vite 仅在启动时读取环境变量。
 - **Node 版本** — 仓库声明支持 `^22.13.0 || >=24`。Node 20 在 `npm ci` 时会因引擎检查报错失败。

@@ -90,7 +90,7 @@ vllm serve MODEL --enable-prefix-caching
 **Automatic prefix detection**:
 - vLLM detects common prefixes automatically
 - No code changes required
-- Works with OpenAI-compatible API
+- Works with provider-compatible API
 
 **Cache hit rate monitoring**:
 ```bash
@@ -152,7 +152,7 @@ Metric                  | TensorRT-LLM | vLLM   | Notes
 Throughput (req/sec)    | 320          | 285    | TRT 12% faster
 Setup complexity        | High         | Low    | vLLM much easier
 NVIDIA-only            | Yes          | No     | vLLM multi-platform
-Quantization support    | FP8, INT8    | AWQ/GPTQ/FP8 | vLLM more options
+Quantization support    | FP8, INT8    | AWQ/modelQ/FP8 | vLLM more options
 ```
 
 ## Performance tuning guide

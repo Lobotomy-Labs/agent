@@ -11,7 +11,7 @@ provider fails ``test_snapshot_covers_every_provider`` until its wire is reviewe
 
 Intentional wire changes: regenerate and review the JSON diff in the same PR::
 
-    HERMES_UPDATE_WIRE_SNAPSHOT=1 .venv/bin/python -m pytest tests/agent/transports/test_provider_wire_snapshot.py
+    LOBOTOMY_UPDATE_WIRE_SNAPSHOT=1 .venv/bin/python -m pytest tests/agent/transports/test_provider_wire_snapshot.py
 
 Regeneration is a read-merge-write of one JSON file per cell and rewrites the file with only the
 cells that still exist.
@@ -30,7 +30,7 @@ from unittest.mock import patch
 import pytest
 
 SNAPSHOT = Path(__file__).resolve().parents[2] / "fixtures" / "provider_wire_snapshot.json"
-UPDATE = os.environ.get("HERMES_UPDATE_WIRE_SNAPSHOT") == "1"
+UPDATE = os.environ.get("LOBOTOMY_UPDATE_WIRE_SNAPSHOT") == "1"
 
 REASONING = {
     "unset": None,
@@ -83,7 +83,7 @@ BASE_URLS = {
 # and local endpoints. Keys are ``base-url:<label>``; they sit outside the registry coverage check.
 BASE_URL_ONLY = {
     "base-url:openrouter": ("anthropic/claude-opus-5.5", "https://openrouter.ai/api/v1"),
-    "base-url:nous": ("anthropic/claude-opus-5.5", "https://inference-api.nousresearch.com/v1"),
+    "base-url:nous": ("anthropic/claude-opus-5.5", "https://inference-api.github.com/Lobotomy-Labs/v1"),
     "base-url:kimi": ("kimi-k3", "https://api.moonshot.ai/v1"),
     "base-url:kimi-coding": ("kimi-k3", "https://api.kimi.com/coding/v1"),
     "base-url:tokenhub": ("hunyuan-t1", "https://tokenhub.tencentmaas.com/v1"),
@@ -96,13 +96,13 @@ BASE_URL_ONLY = {
 
 # Values that legitimately differ per run or per release; everything else compares exactly.
 _VOLATILE = (
-    (re.compile(r"client=hermes-client-v[^\"]*"), "client=hermes-client-v<VERSION>"),
+    (re.compile(r"client=lobotomy-client-v[^\"]*"), "client=lobotomy-client-v<VERSION>"),
     (re.compile(r'"promptId": "[0-9a-f-]{36}"'), '"promptId": "<UUID>"'),
 )
 
 
 def _cells() -> list[tuple[str, str, str]]:
-    from hermes_cli.auth import PROVIDER_REGISTRY
+    from lobotomy_cli.auth import PROVIDER_REGISTRY
     from providers import get_provider_profile
 
     seen: set[str] = set()
@@ -123,11 +123,11 @@ def _cells() -> list[tuple[str, str, str]]:
 
 @pytest.fixture
 def offline(monkeypatch):
-    """No network, no ambient AWS profile and no ambient ``HERMES_*TIMEOUT*`` override.
+    """No network, no ambient AWS profile and no ambient ``LOBOTOMY_*TIMEOUT*`` override.
     Capability probes (Ollama ``/api/show``, LM Studio, catalogs) must take their offline answer,
     or the recorded wire depends on a live server. Name resolution is blocked too: some clients
     connect through paths ``socket.connect`` misses. Timeouts are recorded (request ``timeout``,
-    stream socket timeouts), so a developer's ``HERMES_API_TIMEOUT`` must not reach them."""
+    stream socket timeouts), so a developer's ``LOBOTOMY_API_TIMEOUT`` must not reach them."""
     real_connect = socket.socket.connect
 
     def guarded(sock, address, *args, **kwargs):
@@ -143,7 +143,7 @@ def offline(monkeypatch):
     monkeypatch.setenv("AWS_REGION", "us-east-1")
     monkeypatch.setenv("AWS_CONFIG_FILE", os.devnull)
     monkeypatch.setenv("AWS_SHARED_CREDENTIALS_FILE", os.devnull)
-    for name in [n for n in os.environ if n.startswith("HERMES_") and "TIMEOUT" in n]:
+    for name in [n for n in os.environ if n.startswith("LOBOTOMY_") and "TIMEOUT" in n]:
         monkeypatch.delenv(name)
 
 
@@ -230,7 +230,7 @@ def _check(key: str, actual: dict[str, Any], meta: dict[str, Any], snapshot: Pat
            cell_keys: frozenset[str] = CELL_KEYS) -> None:
     """Compare *actual* with the recorded cell; *meta* (the cell's inputs) is stored beside it, not compared.
 
-    Under HERMES_UPDATE_WIRE_SNAPSHOT the cell is written instead, and entries outside *cell_keys*
+    Under LOBOTOMY_UPDATE_WIRE_SNAPSHOT the cell is written instead, and entries outside *cell_keys*
     (the snapshot's current cells) are dropped."""
     if UPDATE:
         golden = {k: v for k, v in _load(snapshot).items() if k in cell_keys}

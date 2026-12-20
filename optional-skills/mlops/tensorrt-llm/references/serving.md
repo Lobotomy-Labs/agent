@@ -7,7 +7,7 @@ Comprehensive guide to deploying TensorRT-LLM in production environments.
 ### trtllm-serve (Recommended)
 
 **Features**:
-- OpenAI-compatible API
+- provider-compatible API
 - Automatic model download and compilation
 - Built-in load balancing
 - Prometheus metrics
@@ -66,7 +66,7 @@ def generate(prompt: str):
     return {"response": service.generate(prompt)}
 ```
 
-## OpenAI-Compatible API
+## model provider-Compatible API
 
 ### Chat Completions
 

@@ -4,7 +4,7 @@ import { displayPath, displayProfilePath, normalizeDisplayPath, pathLeaf } from 
 
 describe('displayPath', () => {
   it('collapses a macOS home prefix to ~', () => {
-    expect(displayPath('/Users/brooklyn/www/hermes-agent')).toBe('~/www/hermes-agent')
+    expect(displayPath('/Users/brooklyn/www/lobotomy-agent')).toBe('~/www/lobotomy-agent')
     expect(displayPath('/Users/brooklyn')).toBe('~')
   })
 
@@ -40,24 +40,24 @@ describe('displayPath', () => {
 
 describe('pathLeaf', () => {
   it('returns the last segment', () => {
-    expect(pathLeaf('/Users/me/www/hermes-agent')).toBe('hermes-agent')
-    expect(pathLeaf('~/www/hermes-agent')).toBe('hermes-agent')
+    expect(pathLeaf('/Users/me/www/lobotomy-agent')).toBe('lobotomy-agent')
+    expect(pathLeaf('~/www/lobotomy-agent')).toBe('lobotomy-agent')
     expect(pathLeaf('/')).toBe('/')
   })
 })
 
 describe('displayProfilePath', () => {
   it('collapses the home the profile folder lives under, wherever that is', () => {
-    expect(displayProfilePath('/srv/sandbox/home/.hermes')).toBe('~/.hermes')
-    expect(displayProfilePath('/srv/sandbox/home/.hermes/profiles/ops')).toBe('~/.hermes/profiles/ops')
-    expect(displayProfilePath('C:\\Users\\me\\.hermes')).toBe('~/.hermes')
+    expect(displayProfilePath('/srv/sandbox/home/.lobotomy')).toBe('~/.lobotomy')
+    expect(displayProfilePath('/srv/sandbox/home/.lobotomy/profiles/ops')).toBe('~/.lobotomy/profiles/ops')
+    expect(displayProfilePath('C:\\Users\\me\\.lobotomy')).toBe('~/.lobotomy')
   })
 
   it('keeps every character of a dotted path', () => {
-    expect(displayProfilePath('/home/me/.cache/x/.hermes-custom')).toBe('~/.cache/x/.hermes-custom')
+    expect(displayProfilePath('/home/me/.cache/x/.lobotomy-custom')).toBe('~/.cache/x/.lobotomy-custom')
   })
 
-  it('leaves a custom HERMES_HOME outside a home untouched', () => {
-    expect(displayProfilePath('/opt/hermes')).toBe('/opt/hermes')
+  it('leaves a custom LOBOTOMY_HOME outside a home untouched', () => {
+    expect(displayProfilePath('/opt/lobotomy')).toBe('/opt/lobotomy')
   })
 })

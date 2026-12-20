@@ -26,14 +26,14 @@ vi.mock('@/app/gateway/hooks/use-gateway-request', () => ({
   useGatewayRequest: () => ({ requestGateway })
 }))
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/lobotomy', async importOriginal => ({
   ...(await importOriginal<object>()),
   getEnvVars: async () => ({}),
-  getHermesConfigSchema: async () => ({ fields: {} })
+  getLobotomy LabsConfigSchema: async () => ({ fields: {} })
 }))
 
 vi.mock('../hooks/use-config-record', () => ({
-  useHermesConfigRecord: () => ({ data: {} })
+  useLobotomy LabsConfigRecord: () => ({ data: {} })
 }))
 
 const row = (key: string, status: AgentPluginRow['status'] = 'enabled'): AgentPluginRow => ({

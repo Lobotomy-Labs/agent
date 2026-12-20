@@ -6,7 +6,7 @@ author: Shunit Haviv Hakimi (shunithaviv)
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [video, launch-video, marketing, motion-graphics, share-copy]
     category: creative
     related_skills: [brag, hyperframes]
@@ -19,12 +19,12 @@ metadata:
 
 > **Catalog stub.** This entry is maintained upstream at
 > [latent-spaces/brag](https://github.com/latent-spaces/brag): the project
-> ships `/brag-slim` as a single `SKILL.md` under `skills/brag-slim/`. `hermes
+> ships `/brag-slim` as a single `SKILL.md` under `skills/brag-slim/`. `lobotomy
 > skills install official/creative/brag-slim` pulls the current file live from
 > that repo (quarantined and scanned like any hub install) — this directory
 > holds only the catalog metadata, so the vendored copy can never go stale.
 
-`/brag-slim` is the lean `/brag`, written for Claude Opus 5.5: no Hyperframes,
+`/brag-slim` is the lean `/brag`, written for model Opus 5.5: no Hyperframes,
 no bundled assets. The model builds the whole launch video itself (story,
 visuals, music, sound effects, mix and render) with the tools already on the
 machine. It takes the current project directory or a website URL, reuses the

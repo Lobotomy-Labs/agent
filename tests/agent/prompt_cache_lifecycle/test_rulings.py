@@ -63,8 +63,8 @@ class _InertTimer:
 def _setup(monkeypatch, tmp_path):
     from agent.usage_pricing import PricingEntry
 
-    monkeypatch.setenv("HERMES_HOME", str(tmp_path))
-    for key in ("HERMES_SESSION_SOURCE", "HERMES_SESSION_SOURCE_EXPLICIT", "HERMES_SINGLE_QUERY_SESSION"):
+    monkeypatch.setenv("LOBOTOMY_HOME", str(tmp_path))
+    for key in ("LOBOTOMY_SESSION_SOURCE", "LOBOTOMY_SESSION_SOURCE_EXPLICIT", "LOBOTOMY_SINGLE_QUERY_SESSION"):
         monkeypatch.delenv(key, raising=False)
     entry = PricingEntry(**{k: Decimal(str(v)) for k, v in vars(_OPUS).items()}, source="official_docs_snapshot")
     monkeypatch.setattr("agent.usage_pricing.get_pricing_entry", lambda *a, **k: entry)
@@ -135,15 +135,15 @@ def test_ruling_1_a_marked_request_is_claude_rules_on_any_wire_and_an_unmarked_o
     assert (event.route_class, window.tier, window.confidence) == ("anthropic_spec", "1h", "declared")
     assert window.guaranteed_until == 4_600.0  # the 1h it asked for is trusted: warm/compact/offload act on it
 
-    from hermes_constants import get_hermes_home
-    (get_hermes_home() / "config.yaml").write_text(
+    from lobotomy_constants import get_lobotomy_home
+    (get_lobotomy_home() / "config.yaml").write_text(
         f"prompt_caching:\n  route_ttl_ceilings:\n    {route['provider']}: 5m\n", encoding="utf-8")
     event = record_cache_response(agent, CanonicalUsage(input_tokens=50, cache_write_tokens=119_950),
                                   model=agent.model, provider=agent.provider, base_url=agent.base_url,
                                   api_mode=agent.api_mode)
     assert (event.tier, event.reason) == ("5m", "route_ceiling_5m")  # a declared ceiling still clamps
 
-    unmarked = _chat(provider="nous", base_url="https://inference-api.nousresearch.com/v1",
+    unmarked = _chat(provider="nous", base_url="https://inference-api.github.com/Lobotomy-Labs/v1",
                      api_mode="chat_completions", model="qwen/qwen3.7-max")
     unmarked._prompt_cache_attempt = {"sent_at": 1_000.0, "marker_ttl": None}
     event = record_cache_response(unmarked, CanonicalUsage(input_tokens=50, cache_read_tokens=40_000),
@@ -209,7 +209,7 @@ def test_ruling_3_a_running_tool_is_kept_warm_until_it_returns_bounded_by_one_re
 
 # ── Nous catalog rule: input_cache_write in /v1/models = explicit markers (Anthropic spec) ──────────
 
-_NOUS = "https://inference-api.nousresearch.com/v1"
+_NOUS = "https://inference-api.github.com/Lobotomy-Labs/v1"
 _CATALOG = {  # per-token strings, as the Nous /v1/models pricing parses
     "qwen/qwen3.7-max": {"pricing": {"prompt": "0.000001475", "completion": "0.000004425",
                                      "cache_read": "0.000000295", "cache_write": "0.0000018437"}},

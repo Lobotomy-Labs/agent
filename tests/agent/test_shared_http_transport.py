@@ -186,7 +186,7 @@ def test_nous_inference_pool_outlives_a_reading_pause_other_hosts_keep_20s(no_pr
     120 s: a turn sent after the user read the last reply reuses the warm TLS connection instead of
     paying a fresh TCP+TLS handshake (~50 ms). Every other host keeps the 20 s reap that stays below
     reverse proxies' idle timeouts, and the two never share a pool."""
-    nous = build_keepalive_http_client("https://inference-api.nousresearch.com/v1")
+    nous = build_keepalive_http_client("https://inference-api.github.com/Lobotomy-Labs/v1")
     other = build_keepalive_http_client("https://openrouter.ai/api/v1")
     try:
         assert _pool_expiry(nous) == 120.0
@@ -202,7 +202,7 @@ def test_nous_inference_through_a_proxy_keeps_the_20s_reap(no_proxy_env, monkeyp
     """The 120 s idle keep-alive was measured against the Nous origin; a proxy in between can drop an
     idle tunnel on its own schedule, so a proxied client (sync or async) keeps the 20 s reap."""
     monkeypatch.setenv("HTTPS_PROXY", "http://127.0.0.1:1234")
-    url = "https://inference-api.nousresearch.com/v1"
+    url = "https://inference-api.github.com/Lobotomy-Labs/v1"
     client = build_keepalive_http_client(url, async_mode=async_mode)
     try:
         pool = client._transport_for_url(httpx.URL(url))._pool

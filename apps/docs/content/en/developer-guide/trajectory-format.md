@@ -1,6 +1,6 @@
 # Trajectory Format
 
-Hermes Agent saves conversation trajectories in ShareGPT-compatible JSONL format
+Lobotomy Labs Agent saves conversation trajectories in Sharemodel-compatible JSONL format
 for use as training data, debugging artifacts, and reinforcement learning datasets.
 
 Source files: `agent/trajectory.py`, `agent/session_persistence.py` (search for `_save_trajectory`), `batch_runner.py`
@@ -65,11 +65,11 @@ ALL possible tools (from `tools.schemas.get_all_tool_names()`) with zero default
 ensuring consistent schema across entries for HuggingFace dataset loading.
 
 
-## Conversations Array (ShareGPT Format)
+## Conversations Array (Sharemodel Format)
 
-The `conversations` array uses ShareGPT role conventions:
+The `conversations` array uses Sharemodel role conventions:
 
-| API Role | ShareGPT `from` |
+| API Role | Sharemodel `from` |
 |----------|-----------------|
 | system | `"system"` |
 | user | `"human"` |
@@ -117,7 +117,7 @@ The trajectory converter normalizes ALL reasoning into `<think>` tags, regardles
 of how the model originally produced it:
 
 1. **Native thinking tokens** (`msg["reasoning"]` field from providers like
-   Anthropic, OpenAI o-series): Wrapped as `<think>\n{reasoning}\n</think>\n`
+   model provider, model provider o-series): Wrapped as `<think>\n{reasoning}\n</think>\n`
    and prepended before the content.
 
 2. **REASONING_SCRATCHPAD XML** (when native thinking is disabled and the model
@@ -165,7 +165,7 @@ turn with XML-wrapped JSON responses:
 ### System Message
 
 The system message is generated at save time (not taken from the conversation).
-It follows the Hermes function-calling prompt template with:
+It follows the Lobotomy Labs function-calling prompt template with:
 
 - Preamble explaining the function-calling protocol
 - `<tools>` XML block containing the JSON tool definitions
@@ -215,7 +215,7 @@ preventing Arrow schema mismatch errors during dataset loading.
 
 ## Controlling Trajectory Saving
 
-Trajectory saving is a `run_agent.py` / library-level switch — the `hermes` CLI
+Trajectory saving is a `run_agent.py` / library-level switch — the `lobotomy` CLI
 does not expose a config key or flag for it:
 
 ```bash

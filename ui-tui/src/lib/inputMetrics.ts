@@ -1,4 +1,4 @@
-import { stringWidth, wrapAnsi } from '@hermes/ink'
+import { stringWidth, wrapAnsi } from '@lobotomy/ink'
 
 import type { Role } from '../types.js'
 

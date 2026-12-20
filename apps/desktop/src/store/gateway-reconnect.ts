@@ -1,20 +1,20 @@
-import type { HermesGateway } from '@/hermes'
+import type { Lobotomy LabsGateway } from '@/lobotomy'
 import { translateNow } from '@/i18n'
 import { $gatewayActivationEpoch } from '@/store/gateway-activation-epoch'
 
 export type GatewayReconnectSource = 'manual' | 'restart-followthrough'
 
 export interface PrimaryGatewayRecoveryResult {
-  gateway: HermesGateway | null
+  gateway: Lobotomy LabsGateway | null
   reauthError: unknown
 }
 
 type PrimaryGatewayRecoveryHandler = () => Promise<PrimaryGatewayRecoveryResult>
 
-const primaryRecoveryHandlers = new WeakMap<HermesGateway, PrimaryGatewayRecoveryHandler>()
+const primaryRecoveryHandlers = new WeakMap<Lobotomy LabsGateway, PrimaryGatewayRecoveryHandler>()
 
 export function registerPrimaryGatewayRecovery(
-  gateway: HermesGateway,
+  gateway: Lobotomy LabsGateway,
   handler: PrimaryGatewayRecoveryHandler
 ): () => void {
   primaryRecoveryHandlers.set(gateway, handler)
@@ -27,7 +27,7 @@ export function registerPrimaryGatewayRecovery(
 }
 
 export function recoverRegisteredPrimaryGateway(
-  gateway: HermesGateway
+  gateway: Lobotomy LabsGateway
 ): Promise<PrimaryGatewayRecoveryResult> | null {
   const handler = primaryRecoveryHandlers.get(gateway)
 
@@ -102,7 +102,7 @@ export function reconnectGateway(options?: GatewayReconnectOptions): Promise<voi
 }
 
 /** Toast button that re-dials the active connection — attached wherever a
- *  send fails because Hermes is offline (sudo/secret/approval prompts …). */
+ *  send fails because Lobotomy Labs is offline (sudo/secret/approval prompts …). */
 export function reconnectAction(): { label: string; onClick: () => void } {
   return {
     label: translateNow('prompts.reconnect'),

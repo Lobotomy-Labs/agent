@@ -1,4 +1,4 @@
-import type { SubscriptionStateResponse } from '@hermes/shared/gateway-types'
+import type { SubscriptionStateResponse } from '@lobotomy/shared/gateway-types'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getOverlayState, resetOverlayState } from '../app/overlayStore.js'
@@ -22,7 +22,7 @@ const loggedInState = (overrides: Partial<SubscriptionStateResponse> = {}): Subs
   role: 'OWNER',
   current: null,
   tiers: [],
-  portal_url: 'https://portal.nousresearch.com/billing',
+  portal_url: 'https://portal.github.com/Lobotomy-Labs/billing',
   ...overrides
 })
 

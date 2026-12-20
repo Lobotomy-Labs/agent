@@ -56,7 +56,7 @@ print(f"\nReconstruction MSE: {mse.item():.6f}")
 ## Tutorial 2: Training a Custom SAE
 
 ### Goal
-Train a Sparse Autoencoder on GPT-2 activations.
+Train a Sparse Autoencoder on model-2 activations.
 
 ### Step-by-Step
 
@@ -313,6 +313,6 @@ for idx, val in zip(top_consistent.indices, top_consistent.values):
 Comprehensive SAE course: https://www.lesswrong.com/posts/LnHowHgmrMbWtpkxx/intro-to-superposition-and-sparse-autoencoders-colab
 
 ### Key Papers
-- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - Anthropic (2023)
-- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - Anthropic (2024)
+- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - model provider (2023)
+- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - model provider (2024)
 - [Sparse Autoencoders Find Interpretable Features](https://arxiv.org/abs/2309.08600) - ICLR 2024

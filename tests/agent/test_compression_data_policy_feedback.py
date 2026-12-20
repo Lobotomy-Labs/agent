@@ -9,7 +9,7 @@ from agent.manual_compression_feedback import compression_aborted_warning, summa
 from run_agent import AIAgent
 
 # Long enough that the error code sits past the 220-character cap on the stored error text.
-MODEL = "nousresearch/hermes-4-405b-instruct-reasoning-preview-2026-11"
+MODEL = "lobotomy-labs/lobotomy-4-405b-instruct-reasoning-preview-2026-11"
 
 
 def _data_policy_denied(model: str) -> openai.PermissionDeniedError:
@@ -19,7 +19,7 @@ def _data_policy_denied(model: str) -> openai.PermissionDeniedError:
         "code": "data_policy_denied", "type": "data_policy_denied", "requirement": ["no_training"],
         "sources": ["request"], "suggested_action": "switch_model",
     }}
-    request = httpx.Request("POST", "https://inference-api.nousresearch.com/v1/chat/completions")
+    request = httpx.Request("POST", "https://inference-api.github.com/Lobotomy-Labs/v1/chat/completions")
     return openai.PermissionDeniedError(f"Error code: 403 - {body}", response=httpx.Response(403, request=request,
                                         json=body), body=body)
 

@@ -53,7 +53,7 @@
           "id": "cloud-1",
           "kind": "cloud",
           "label": "My Cloud",
-          "url": "https://agent.example.hermes.cloud",
+          "url": "https://agent.example.lobotomy.cloud",
           "org": " acme ",
           "name": "inst-1"
         },
@@ -83,7 +83,7 @@
           "label": "Box",
           "host": "ssh alice@box.lan:2222",
           "keyPath": " ~/.ssh/id ",
-          "remoteHermesPath": "/opt/hermes",
+          "remoteLobotomy LabsPath": "/opt/lobotomy",
           "remoteProfile": "coder",
           "token": {
             "encoding": "plain",
@@ -256,10 +256,10 @@
           "label": "This device"
         },
         {
-          "id": "hermes-1",
+          "id": "lobotomy-1",
           "kind": "cloud",
-          "label": "Hermes 1",
-          "url": "https://a1.agents.nousresearch.com",
+          "label": "Lobotomy Labs 1",
+          "url": "https://a1.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth",
           "org": "team-a",
           "cloudAccountId": "user-1:org-a",
@@ -270,7 +270,7 @@
           "id": "by-hand",
           "kind": "cloud",
           "label": "By hand",
-          "url": "https://a2.agents.nousresearch.com",
+          "url": "https://a2.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "cloudMachineId": "agt_2",
@@ -280,7 +280,7 @@
           "id": "half",
           "kind": "cloud",
           "label": "Half link",
-          "url": "https://a3.agents.nousresearch.com",
+          "url": "https://a3.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "autoDiscovered": true
@@ -577,7 +577,7 @@
           "id": "cloud-1",
           "kind": "cloud",
           "label": "My Cloud",
-          "url": "https://agent.example.hermes.cloud",
+          "url": "https://agent.example.lobotomy.cloud",
           "authMode": "oauth",
           "name": "inst-1",
           "org": "acme"
@@ -608,7 +608,7 @@
           "user": "alice",
           "port": 2222,
           "keyPath": "~/.ssh/id",
-          "remoteHermesPath": "/opt/hermes",
+          "remoteLobotomy LabsPath": "/opt/lobotomy",
           "remoteProfile": "coder",
           "token": {
             "encoding": "plain",
@@ -807,10 +807,10 @@
           "label": "This device"
         },
         {
-          "id": "hermes-1",
+          "id": "lobotomy-1",
           "kind": "cloud",
-          "label": "Hermes 1",
-          "url": "https://a1.agents.nousresearch.com",
+          "label": "Lobotomy Labs 1",
+          "url": "https://a1.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth",
           "org": "team-a",
           "cloudAccountId": "user-1:org-a",
@@ -821,7 +821,7 @@
           "id": "by-hand",
           "kind": "cloud",
           "label": "By hand",
-          "url": "https://a2.agents.nousresearch.com",
+          "url": "https://a2.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth",
           "cloudAccountId": "user-1:org-a",
           "cloudMachineId": "agt_2"
@@ -830,7 +830,7 @@
           "id": "half",
           "kind": "cloud",
           "label": "Half link",
-          "url": "https://a3.agents.nousresearch.com",
+          "url": "https://a3.agents.github.com/Lobotomy-Labs",
           "authMode": "oauth"
         }
       ]

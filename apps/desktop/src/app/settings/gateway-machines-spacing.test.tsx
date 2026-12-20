@@ -33,12 +33,12 @@ beforeEach(() => {
   })
   getConnectionConfig.mockResolvedValue(localConnection)
   saveConnectionConfig.mockResolvedValue(localConnection)
-  Object.defineProperty(window, 'hermesDesktop', {
+  Object.defineProperty(window, 'lobotomyDesktop', {
     configurable: true,
     value: {
       cloud: {
         discover: vi.fn().mockResolvedValue({ agents: [], org: null }),
-        status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.nousresearch.com', signedIn: true })
+        status: vi.fn().mockResolvedValue({ portalBaseUrl: 'https://portal.github.com/Lobotomy-Labs', signedIn: true })
       },
       connections: { list },
       getConnectionConfig,
@@ -50,7 +50,7 @@ beforeEach(() => {
 afterEach(() => {
   cleanup()
   act(() => $shellChoice.set(null))
-  Reflect.deleteProperty(window, 'hermesDesktop')
+  Reflect.deleteProperty(window, 'lobotomyDesktop')
   vi.clearAllMocks()
 })
 

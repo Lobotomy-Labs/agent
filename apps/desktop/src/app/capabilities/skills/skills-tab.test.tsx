@@ -6,12 +6,12 @@ import { MemoryRouter } from 'react-router'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import type { CodeEditorApi } from '@/components/chat/code-editor'
-import type * as HermesApi from '@/hermes'
+import type * as Lobotomy LabsApi from '@/lobotomy'
 import { TRANSLATIONS } from '@/i18n'
 import { queryClient } from '@/lib/query-client'
 import type * as HubActions from '@/store/hub-actions'
 import { $paneHeightOverride, setPaneHeightOverride } from '@/store/panes'
-import type { SkillInfo } from '@/types/hermes'
+import type { SkillInfo } from '@/types/lobotomy'
 
 import { $catalogCardView } from '../catalog/store'
 
@@ -24,12 +24,12 @@ const setSkillLocked = vi.fn()
 const setSkillEnabled = vi.fn()
 const getLearningNode = vi.fn()
 const editLearningNode = vi.fn()
-const getHermesConfigRecord = vi.fn()
+const getLobotomy LabsConfigRecord = vi.fn()
 
-vi.mock('@/hermes', async importOriginal => ({
-  ...(await importOriginal<typeof HermesApi>()),
+vi.mock('@/lobotomy', async importOriginal => ({
+  ...(await importOriginal<typeof Lobotomy LabsApi>()),
   editLearningNode: (id: string, content: string, profile?: unknown) => editLearningNode(id, content, profile),
-  getHermesConfigRecord: (profile?: unknown) => getHermesConfigRecord(profile),
+  getLobotomy LabsConfigRecord: (profile?: unknown) => getLobotomy LabsConfigRecord(profile),
   getLearningNode: (id: string, profile?: unknown) => getLearningNode(id, profile),
   getOfficialSkills: (profile?: unknown) => getOfficialSkills(profile),
   getProfiles: () => getProfiles(),
@@ -158,7 +158,7 @@ beforeEach(() => {
   getToolsets.mockResolvedValue([])
   getProfiles.mockResolvedValue({ profiles: [{ is_default: true, name: 'default' }] })
   getOfficialSkills.mockResolvedValue({ skills: [] })
-  getHermesConfigRecord.mockResolvedValue({})
+  getLobotomy LabsConfigRecord.mockResolvedValue({})
   getSkillContent.mockImplementation(async (name: string) => ({
     content: name === 'path-simulation' ? LONG_SKILL_MD : `---\nname: ${name}\n---\n\n# ${name}\n`,
     name,
@@ -186,8 +186,8 @@ afterEach(() => {
   queryClient.clear()
 })
 
-describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility', { timeout: 60_000 }, () => {
-  it('offers a real lock/unlock toggle in Hermes Market without an inert header lock glyph', async () => {
+describe('HADESK-420: Lobotomy Labs Market skill detail lock toggle and Edit visibility', { timeout: 60_000 }, () => {
+  it('offers a real lock/unlock toggle in Lobotomy Labs Market without an inert header lock glyph', async () => {
     await renderMarketSkills()
 
     const card = (await screen.findByRole('button', { name: 'path-simulation' })).closest('article')!
@@ -224,7 +224,7 @@ describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility
     await waitFor(() => expect(card.querySelector('[data-slot="skill-locked-indicator"]')).toBeNull())
   })
 
-  it('offers the working lock toggle for bundled skills on Hermes Market too', async () => {
+  it('offers the working lock toggle for bundled skills on Lobotomy Labs Market too', async () => {
     await renderMarketSkills()
 
     fireEvent.click(await screen.findByRole('button', { name: 'arxiv' }))
@@ -417,7 +417,7 @@ describe('HADESK-420: Hermes Market skill detail lock toggle and Edit visibility
     expect(screen.getByRole<HTMLTextAreaElement>('textbox', { name: 'SKILL.md editor' }).value).toBe(unsaved)
   })
 
-  it('leaves a collapsed Classic DetailPane height intact when editing inline inside Hermes Market', async () => {
+  it('leaves a collapsed Classic DetailPane height intact when editing inline inside Lobotomy Labs Market', async () => {
     setPaneHeightOverride('skill-editor', 0)
     await renderMarketSkills()
 

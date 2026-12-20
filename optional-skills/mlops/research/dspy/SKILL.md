@@ -7,7 +7,7 @@ license: MIT
 dependencies: [dspy, openai, anthropic]
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Prompt Engineering, DSPy, Declarative Programming, RAG, Agents, Prompt Optimization, LM Programming, Stanford NLP, Automatic Optimization, Modular AI]
 
 ---
@@ -36,8 +36,8 @@ pip install dspy
 pip install git+https://github.com/stanfordnlp/dspy.git
 
 # With specific LM providers
-pip install dspy[openai]        # OpenAI
-pip install dspy[anthropic]     # Anthropic Claude
+pip install dspy[openai]        # model provider
+pip install dspy[anthropic]     # model provider
 pip install dspy[all]           # All providers
 ```
 
@@ -49,7 +49,7 @@ pip install dspy[all]           # All providers
 import dspy
 
 # Configure your language model
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.model(model="claude-sonnet-4-5-20250929")
 dspy.settings.configure(lm=lm)
 
 # Define a signature (input → output)
@@ -71,7 +71,7 @@ print(response.answer)  # "Paris"
 ```python
 import dspy
 
-lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+lm = dspy.model(model="claude-sonnet-4-5-20250929")
 dspy.settings.configure(lm=lm)
 
 # Use ChainOfThought for better reasoning
@@ -286,12 +286,12 @@ optimized_rag = optimizer.compile(rag, trainset=trainset)
 
 ## LM Provider Configuration
 
-### Anthropic Claude
+### model provider
 
 ```python
 import dspy
 
-lm = dspy.Claude(
+lm = dspy.model(
     model="claude-sonnet-4-5-20250929",
     api_key="your-api-key",  # Or set ANTHROPIC_API_KEY env var
     max_tokens=1000,
@@ -300,10 +300,10 @@ lm = dspy.Claude(
 dspy.settings.configure(lm=lm)
 ```
 
-### OpenAI
+### model provider
 
 ```python
-lm = dspy.OpenAI(
+lm = dspy.model provider(
     model="gpt-4",
     api_key="your-api-key",
     max_tokens=1000
@@ -325,8 +325,8 @@ dspy.settings.configure(lm=lm)
 
 ```python
 # Different models for different tasks
-cheap_lm = dspy.OpenAI(model="gpt-3.5-turbo")
-strong_lm = dspy.Claude(model="claude-sonnet-4-5-20250929")
+cheap_lm = dspy.model provider(model="gpt-3.5-turbo")
+strong_lm = dspy.model(model="claude-sonnet-4-5-20250929")
 
 # Use cheap model for retrieval, strong model for reasoning
 with dspy.settings.context(lm=cheap_lm):

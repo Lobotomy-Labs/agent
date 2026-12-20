@@ -1,6 +1,6 @@
 """Provider error bodies observed in real sessions, through the real SDK exception types.
 
-Every row is a body Hermes actually received (relay traces + agent.log, scrubbed of request ids
+Every row is a body Lobotomy Labs actually received (relay traces + agent.log, scrubbed of request ids
 and account data), raised as the exception class the OpenAI SDK / httpx raises for it, so a
 classifier change is checked against what providers really send rather than hand-written
 strings. Add a row whenever a new production body shows up in a bug report or trace.
@@ -43,11 +43,11 @@ OBSERVED = [
     ("request-timeout", "nous", openai.APITimeoutError(request=_REQUEST), FailoverReason.timeout, True, False),
     ("nous-404-no-credits", "nous", _status(openai.NotFoundError, 404, {"status": 404, "message": (
         "Model 'anthropic/claude-opus-5' requires available credits. Your account balance is too low to use paid "
-        "models — add credits at https://portal.nousresearch.com or pick a free model.")}),
+        "models — add credits at https://portal.github.com/Lobotomy-Labs or pick a free model.")}),
      FailoverReason.billing, False, True),
     ("nous-401-invalid-key", "nous", _status(openai.AuthenticationError, 401, {"status": 401, "message": (
         "Your API key is invalid, blocked or out of funds. Please go visit the portal to sort that out: "
-        "https://portal.nousresearch.com ")}),
+        "https://portal.github.com/Lobotomy-Labs ")}),
      FailoverReason.auth, False, True),
     ("cloudflare-502", "nous", _status(openai.InternalServerError, 502, {
         "type": "https://developers.cloudflare.com/support/troubleshooting/http-status-codes/cloudflare-5xx-errors/"

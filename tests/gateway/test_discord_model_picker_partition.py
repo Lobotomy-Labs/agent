@@ -79,7 +79,7 @@ def test_nous_free_models_render_across_partitioned_selects():
         providers=[
             {
                 "slug": "nous",
-                "name": "Nous Portal",
+                "name": "Lobotomy Portal",
                 "models": list(models),
                 "total_models": len(models),
                 "is_current": True,
@@ -158,11 +158,11 @@ def test_small_provider_single_select_unchanged():
 
 
 def test_a_multiplier_row_carries_its_chip_as_the_option_description():
-    """Usage-window plans: ``model_labels`` (hermes_cli/model_switch_providers.py) becomes the option's
+    """Usage-window plans: ``model_labels`` (lobotomy_cli/model_switch_providers.py) becomes the option's
     second line (``15×`` / ``Free``); every other row and every other account has no description."""
     view = ModelPickerView(
         providers=[{
-            "slug": "nous", "name": "Nous Portal", "models": ["example/model-b", "example/model-free:free"],
+            "slug": "nous", "name": "Lobotomy Portal", "models": ["example/model-b", "example/model-free:free"],
             "total_models": 2, "is_current": True,
             "model_labels": {"example/model-b": "15×"},
         }],

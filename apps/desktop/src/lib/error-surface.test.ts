@@ -32,7 +32,7 @@ describe('parseErrorSurface', () => {
       code: 'free_plan_limit',
       org_id: 'org1',
       resets_at: 1900000000,
-      billing_url: 'https://portal.nousresearch.com/manage-subscription?org_id=org1'
+      billing_url: 'https://portal.github.com/Lobotomy-Labs/manage-subscription?org_id=org1'
     }
 
     expect(parseErrorSurface(payload)).toMatchObject({
@@ -192,13 +192,13 @@ describe('free-tier refusals', () => {
   const surface = parseErrorSurface({
     code: 'free_tier_disabled',
     layer: 'provider',
-    message: '  Using Hermes without signing in is switched off right now. To sign in: /login. ',
+    message: '  Using Lobotomy Labs without signing in is switched off right now. To sign in: /login. ',
     provider: 'nous',
     retryable: false
   })!
 
   it('carries the backend sentence and offers the free sign-in, never an OAuth re-login', () => {
-    expect(surface.message).toBe('Using Hermes without signing in is switched off right now. To sign in: /login.')
+    expect(surface.message).toBe('Using Lobotomy Labs without signing in is switched off right now. To sign in: /login.')
     expect(errorCardActions(surface)).toEqual({ primary: 'sign_in_free_tier' })
   })
 
@@ -250,11 +250,11 @@ describe('managed local model server down', () => {
 
     expect(card(true).body).toMatch(/retry/i)
     expect(card(false).body).not.toMatch(/retry/i)
-    expect(card(false).body).toContain('hermes model')
+    expect(card(false).body).toContain('lobotomy model')
 
     for (const copy of Object.values(TRANSLATIONS)) {
       expect(card(false, copy.assistant.thread).body).not.toBe(card(true, copy.assistant.thread).body)
-      expect(card(false, copy.assistant.thread).body).toContain('hermes model')
+      expect(card(false, copy.assistant.thread).body).toContain('lobotomy model')
     }
   })
 })
@@ -459,7 +459,7 @@ describe('error card actions: one main action, at most one second option', () =>
 describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
   it('routes OAuth-only providers to sign-in even when an older backend omitted auth_kind', () => {
     for (const [provider, label] of [
-      ['nous', 'Nous Portal'],
+      ['nous', 'Lobotomy Portal'],
       ['openai-codex', 'ChatGPT or Codex Subscription'],
       ['xai-oauth', 'xAI Grok'],
       ['minimax-oauth', 'MiniMax']
@@ -474,14 +474,14 @@ describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
 
   it('recovers Nous and sibling OAuth sign-in from a bare older-backend auth surface using the error text', () => {
     const bare = { code: 'auth_permanent', layer: 'auth', retryable: false }
-    const nous = parseErrorSurface(bare, '⚠️ Hermes is not logged into Nous Portal.')!
-    expect(nous).toMatchObject({ authKind: 'oauth', provider: 'nous', providerLabel: 'Nous Portal' })
+    const nous = parseErrorSurface(bare, '⚠️ Lobotomy Labs is not logged into Lobotomy Portal.')!
+    expect(nous).toMatchObject({ authKind: 'oauth', provider: 'nous', providerLabel: 'Lobotomy Portal' })
     expect(errorCardActions(nous)).toEqual({ primary: 'sign_in_again', secondary: 'retry' })
     expect(errorCardText(en.assistant.thread, nous).title).not.toMatch(/API key/i)
 
     const codex = parseErrorSurface(
       bare,
-      '⚠️ No Codex credentials stored. Run `hermes auth add openai-codex --type oauth` to authenticate.'
+      '⚠️ No Codex credentials stored. Run `lobotomy auth add openai-codex --type oauth` to authenticate.'
     )!
     expect(codex).toMatchObject({ authKind: 'oauth', provider: 'openai-codex' })
     expect(errorCardActions(codex)).toEqual({ primary: 'sign_in_again', secondary: 'retry' })
@@ -494,7 +494,7 @@ describe('signed-out OAuth provider auth surfaces (HADESK-207)', () => {
     // Control: an explicit backend auth_kind='api_key' is never overridden.
     const explicitKey = parseErrorSurface(
       { ...bare, auth_kind: 'api_key', provider: 'openrouter' },
-      'Hermes is not logged into Nous Portal.'
+      'Lobotomy Labs is not logged into Lobotomy Portal.'
     )!
     expect(explicitKey.authKind).toBe('api_key')
     expect(errorCardActions(explicitKey)).toEqual({ primary: 'update_api_key', secondary: 'retry' })

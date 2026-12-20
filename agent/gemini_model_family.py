@@ -1,6 +1,6 @@
 """Vendor-agnostic Gemini model-family rules (versioning, thinking config, sampling, output headroom).
 
-Shared across core (OpenRouter, Nous Portal, Vertex AI, and custom endpoints serving Gemini models
+Shared across core (OpenRouter, Lobotomy Portal, Vertex AI, and custom endpoints serving Gemini models
 with no Google provider plugin loaded) and the Google model-provider plugin. Keep import-light
 (stdlib + ``agent.reasoning_effort`` only).
 """
@@ -99,7 +99,7 @@ def effective_gemini_max_output_tokens(max_tokens: Optional[int], thinking_confi
 
 
 def build_gemini_thinking_config(model: str, reasoning_config: dict | None) -> dict | None:
-    """Translate Hermes/OpenRouter-style reasoning config to Gemini thinkingConfig."""
+    """Translate Lobotomy Labs/OpenRouter-style reasoning config to Gemini thinkingConfig."""
     if not isinstance(reasoning_config, dict):
         return None
     normalized_model = (model or "").strip().lower().removeprefix("google/")

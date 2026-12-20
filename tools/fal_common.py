@@ -89,12 +89,12 @@ def direct_fal_client(fal_client: Any) -> Any:
     Entra clients and rebuilt when that profile's key (or the ``fal_client`` module, which tests
     replace) changes, so its ``httpx.Client`` is not leaked per call. A replaced client is not
     closed: a result wait that started before a key rotation still polls through it."""
-    from hermes_constants import hermes_home_key
+    from lobotomy_constants import lobotomy_home_key
     from tools.tool_backend_helpers import fal_key
     key = fal_key()
     if not key:
         raise ValueError("FAL_KEY is not set")
-    home = hermes_home_key()
+    home = lobotomy_home_key()
     with _direct_clients_lock:
         cached = _direct_clients.get(home)
         if cached is None or cached[0] is not fal_client or cached[1] != key:
@@ -141,10 +141,10 @@ def _managed_fal_billing_error(exc: BaseException, what: str) -> Optional[str]:
     raw_upstream = details.get("upstreamPayload")
     upstream: dict[str, Any] = raw_upstream if isinstance(raw_upstream, dict) else {}
     code = upstream.get("code") or details.get("chargeIntentErrorCode") or "billing_error"
-    detail = upstream.get("error") or "Nous Portal rejected the charge authorization"
+    detail = upstream.get("error") or "Lobotomy Portal rejected the charge authorization"
     return (
         f"{error.get('message') or 'Charge authorization failed'} (BILLING_ERROR; {code}: {detail}). "
-        "This is a Nous Portal billing configuration issue, not a missing local API key. "
+        "This is a Lobotomy Portal billing configuration issue, not a missing local API key. "
         f"The managed route cannot run this {what} until Nous enables its billing meter; "
         "a direct FAL_KEY is an optional bypass."
     )

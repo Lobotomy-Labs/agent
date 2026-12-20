@@ -1,7 +1,7 @@
 # Design System: Ollama
 
 
-> **Hermes Agent — Implementation Notes**
+> **Lobotomy Labs Agent — Implementation Notes**
 >
 > The original site uses proprietary fonts. For self-contained HTML output, use these CDN substitutes:
 > - **Primary:** `Inter` | **Mono:** `JetBrains Mono`
@@ -159,7 +159,7 @@ What makes Ollama distinctive is the combination of SF Pro Rounded (Apple's roun
 - Copy button integrated
 
 **Integration Grid**
-- Grid of integration logos (Codex, Claude Code, OpenCode, LangChain, etc.)
+- Grid of integration logos (Codex, coding-agent CLI, OpenCode, LangChain, etc.)
 - Each in a bordered pill or card with icon + name
 - Tabbed by category (Coding, Documents & RAG, Automation, Chat)
 

@@ -873,13 +873,13 @@ describe('useComposerSubmit while the reply is paused for an automatic continuat
 describe('useComposerSubmit keyboard after send', () => {
   beforeEach(() => {
     // Touch handling is the browser-hosted Desktop's.
-    window.document.documentElement.dataset.hermesDesktopHost = 'browser'
+    window.document.documentElement.dataset.lobotomyDesktopHost = 'browser'
   })
 
   afterEach(() => {
     cleanup()
     window.document.body.replaceChildren()
-    delete window.document.documentElement.dataset.hermesDesktopHost
+    delete window.document.documentElement.dataset.lobotomyDesktopHost
     vi.unstubAllGlobals()
   })
 

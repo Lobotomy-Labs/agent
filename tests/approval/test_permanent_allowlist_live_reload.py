@@ -9,8 +9,8 @@ import threading
 
 import pytest
 
-import hermes_cli.config as config_module
-from hermes_cli.config import get_config_path
+import lobotomy_cli.config as config_module
+from lobotomy_cli.config import get_config_path
 from approval import gate as approval
 from approval.floors import _command_matches_permanent_allowlist
 

@@ -1,15 +1,15 @@
-import { fileUrlToNativePath } from '@hermes/shared'
+import { fileUrlToNativePath } from '@lobotomy/shared'
 
-import type { HermesApiRequest, HermesReadFileTextResult } from '@/global'
+import type { Lobotomy LabsApiRequest, Lobotomy LabsReadFileTextResult } from '@/global'
 import { createBrowserPluginWsUrl } from '@/lib/browser-plugin-ws'
 
 type DesktopPreviewWatchBridge = Pick<
-  Window['hermesDesktop'],
+  Window['lobotomyDesktop'],
   'onPreviewFileChanged' | 'stopPreviewFileWatch' | 'watchPreviewFile'
 >
 
 type DesktopPluginsBridge = Pick<
-  Window['hermesDesktop'],
+  Window['lobotomyDesktop'],
   | 'adoptDesktopHalf'
   | 'desktopPluginsRoot'
   | 'getPluginWsUrl'
@@ -22,15 +22,15 @@ type DesktopPluginsBridge = Pick<
   Partial<DesktopPreviewWatchBridge>
 
 interface BrowserDesktopPluginsOptions {
-  api: <T>(request: HermesApiRequest) => Promise<T>
+  api: <T>(request: Lobotomy LabsApiRequest) => Promise<T>
   /** The page's /api/fs readers, kept for every path outside the plugins folder. */
-  files: Pick<Window['hermesDesktop'], 'readDir' | 'readFileText'>
+  files: Pick<Window['lobotomyDesktop'], 'readDir' | 'readFileText'>
   /** The page's /api/fs/stat preview watcher, kept for every path outside the plugins folder. */
   previews?: DesktopPreviewWatchBridge
 }
 
 /** The runtime loader's disk door, answered by the server that serves this page: its app-level
- *  desktop-plugins folder (hermes_cli/web_routers/desktop_plugins.py). /api/fs is the wrong
+ *  desktop-plugins folder (lobotomy_cli/web_routers/desktop_plugins.py). /api/fs is the wrong
  *  reader there: it follows the profile's SSH workspace and truncates at the preview cap. */
 export function createBrowserDesktopPluginsBridge({
   api,
@@ -61,7 +61,7 @@ export function createBrowserDesktopPluginsBridge({
     return false
   }
 
-  const readFile = (path: string) => get<HermesReadFileTextResult>('read', path)
+  const readFile = (path: string) => get<Lobotomy LabsReadFileTextResult>('read', path)
 
   const reconcile = () =>
     api<{ refused?: { name: string; reason: string }[]; touched: string[] }>({

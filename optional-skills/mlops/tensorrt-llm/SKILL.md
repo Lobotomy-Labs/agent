@@ -7,7 +7,7 @@ license: MIT
 dependencies: [tensorrt-llm, torch]
 platforms: [linux]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Inference Serving, TensorRT-LLM, NVIDIA, Inference Optimization, High Throughput, Low Latency, Production, FP8, INT4, In-Flight Batching, Multi-GPU]
 
 ---
@@ -172,7 +172,7 @@ outputs = llm.generate(
 ## Supported models
 
 - **LLaMA family**: Llama 2, Llama 3, CodeLlama
-- **GPT family**: GPT-2, GPT-J, GPT-NeoX
+- **model family**: model-2, model-J, model-NeoX
 - **Qwen**: Qwen, Qwen2, QwQ
 - **DeepSeek**: DeepSeek-V2, DeepSeek-V3
 - **Mixtral**: Mixtral-8x7B, Mixtral-8x22B

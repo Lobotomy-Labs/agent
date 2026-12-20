@@ -1,5 +1,5 @@
 """The provider call for the conversation turn's retry loop: ``nous_rate_limit_guard`` (skip
-the attempt while another session's Nous Portal rate limit is active), ``perform_api_call``
+the attempt while another session's Lobotomy Portal rate limit is active), ``perform_api_call``
 (streaming decision, MoA prepared-request handshake, LLM execution middleware wrapper, the
 redirect ``_model_request_active`` bracket and the response-vs-redirect crossing check) and
 ``handle_api_interrupt`` (``InterruptedError`` mid-call). Nothing here imports
@@ -53,7 +53,7 @@ def _should_stream(agent: Any) -> bool:
     if _base.startswith(("acp://", "acp+tcp://")):
         return False
     from providers import get_provider_profile
-    from hermes_cli.runtime_provider_backends import _is_external_process_provider
+    from lobotomy_cli.runtime_provider_backends import _is_external_process_provider
 
     profile = get_provider_profile(agent.provider)
     streaming = getattr(profile, "supports_streaming", None)
@@ -123,7 +123,7 @@ def perform_api_call(
             defer_logical_completion=True,
         )
 
-    from hermes_cli.middleware import run_llm_execution_middleware
+    from lobotomy_cli.middleware import run_llm_execution_middleware
 
     # The ``_model_request_active`` bracket is taken under the redirect lock when one exists,
     # so redirect() can't observe a half-toggled flag.
@@ -232,7 +232,7 @@ def nous_rate_limit_guard(
     agent: Any, *, _retry: Any, api_messages: Any, messages: Any, conversation_history: Any,
     active_system_prompt: Any, retry_count: Any, compression_attempts: Any, api_call_count: Any,
 ) -> NousRateGuardVerdict:
-    """Skip the call if another session recorded a Nous Portal rate limit: every attempt (incl.
+    """Skip the call if another session recorded a Lobotomy Portal rate limit: every attempt (incl.
     SDK retries) counts against RPH. Never lets the guard itself break the agent loop."""
     from agent.conversation_loop import _arm_fallback_restart
 
@@ -246,7 +246,7 @@ def nous_rate_limit_guard(
         # A gateway ``x-nous-model-switch`` recorded on the previous response moves this session
         # (and the config default, when it still names the free tier's model) before the next call.
         try:
-            from hermes_cli.anon_auth import apply_model_switch
+            from lobotomy_cli.anon_auth import apply_model_switch
             apply_model_switch(agent)
         except Exception:
             pass
@@ -254,7 +254,7 @@ def nous_rate_limit_guard(
             from agent.nous_rate_guard import (
                 active_nous_cooldown, format_remaining as _fmt_nous_remaining
             )
-            from hermes_cli import anon_auth
+            from lobotomy_cli import anon_auth
             _anonymous = anon_auth.is_anonymous_agent(agent)
             cooldown = active_nous_cooldown(anonymous=_anonymous)
             if cooldown is not None:

@@ -1,13 +1,13 @@
 # API Evaluation
 
-Guide to evaluating OpenAI, Anthropic, and other API-based language models.
+Guide to evaluating model provider, model provider, and other API-based language models.
 
 ## Overview
 
 The lm-evaluation-harness supports evaluating API-based models through a unified `TemplateAPI` interface. This allows benchmarking of:
-- OpenAI models (GPT-4, GPT-3.5, etc.)
-- Anthropic models (Claude 3, Claude 2, etc.)
-- Local OpenAI-compatible APIs
+- model provider models (model-4, model-3.5, etc.)
+- model provider models (model 3, model 2, etc.)
+- Local provider-compatible APIs
 - Custom API endpoints
 
 **Why evaluate API models**:
@@ -20,15 +20,15 @@ The lm-evaluation-harness supports evaluating API-based models through a unified
 
 | Provider | Model Type | Request Types | Logprobs |
 |----------|------------|---------------|----------|
-| OpenAI (completions) | `openai-completions` | All | ✅ Yes |
-| OpenAI (chat) | `openai-chat-completions` | `generate_until` only | ❌ No |
-| Anthropic (completions) | `anthropic-completions` | All | ❌ No |
-| Anthropic (chat) | `anthropic-chat` | `generate_until` only | ❌ No |
-| Local (OpenAI-compatible) | `local-completions` | Depends on server | Varies |
+| model provider (completions) | `openai-completions` | All | ✅ Yes |
+| model provider (chat) | `openai-chat-completions` | `generate_until` only | ❌ No |
+| model provider (completions) | `anthropic-completions` | All | ❌ No |
+| model provider (chat) | `anthropic-chat` | `generate_until` only | ❌ No |
+| Local (provider-compatible) | `local-completions` | Depends on server | Varies |
 
 **Note**: Models without logprobs can only be evaluated on generation tasks, not perplexity or loglikelihood tasks.
 
-## OpenAI Models
+## model provider Models
 
 ### Setup
 
@@ -86,7 +86,7 @@ lm_eval --model openai-chat-completions \
 
 **Parameters**:
 - `model`: Model identifier (required)
-- `base_url`: API endpoint (default: OpenAI)
+- `base_url`: API endpoint (default: model provider)
 - `num_concurrent`: Concurrent requests (default: 5)
 - `max_retries`: Retry failed requests (default: 3)
 - `timeout`: Request timeout in seconds (default: 60)
@@ -95,13 +95,13 @@ lm_eval --model openai-chat-completions \
 
 ### Cost Management
 
-OpenAI charges per token. Estimate costs before running:
+model provider charges per token. Estimate costs before running:
 
 ```python
 # Rough estimate
 num_samples = 1000
 avg_tokens_per_sample = 500  # input + output
-cost_per_1k_tokens = 0.01  # GPT-3.5 Turbo
+cost_per_1k_tokens = 0.01  # model-3.5 Turbo
 
 total_cost = (num_samples * avg_tokens_per_sample / 1000) * cost_per_1k_tokens
 print(f"Estimated cost: ${total_cost:.2f}")
@@ -113,7 +113,7 @@ print(f"Estimated cost: ${total_cost:.2f}")
 - Set `max_gen_toks` to minimum needed
 - Use `num_fewshot=0` for zero-shot when possible
 
-## Anthropic Models
+## model provider Models
 
 ### Setup
 
@@ -158,10 +158,10 @@ lm_eval --model anthropic-chat \
 
 ### Cost Management
 
-Anthropic pricing (as of 2024):
-- Claude 3.5 Sonnet: $3.00 / 1M input, $15.00 / 1M output
-- Claude 3 Opus: $15.00 / 1M input, $75.00 / 1M output
-- Claude 3 Haiku: $0.25 / 1M input, $1.25 / 1M output
+model provider pricing (as of 2024):
+- model 3.5 Sonnet: $3.00 / 1M input, $15.00 / 1M output
+- model 3 Opus: $15.00 / 1M input, $75.00 / 1M output
+- model 3 Haiku: $0.25 / 1M input, $1.25 / 1M output
 
 **Budget-friendly strategy**:
 ```bash
@@ -178,9 +178,9 @@ lm_eval --model anthropic-chat \
   --num_fewshot 5
 ```
 
-## Local OpenAI-Compatible APIs
+## Local model provider-Compatible APIs
 
-Many local inference servers expose OpenAI-compatible APIs (vLLM, Text Generation Inference, llama.cpp, Ollama).
+Many local inference servers expose provider-compatible APIs (vLLM, Text Generation Inference, llama.cpp, Ollama).
 
 ### vLLM Local Server
 
@@ -315,7 +315,7 @@ results = evaluator.simple_evaluate(
 ### Side-by-Side Evaluation
 
 ```bash
-# Evaluate OpenAI GPT-4
+# Evaluate model provider model-4
 lm_eval --model openai-chat-completions \
   --model_args model=gpt-4-turbo \
   --tasks mmlu,gsm8k,hellaswag \
@@ -339,9 +339,9 @@ python scripts/compare_results.py \
 
 | Model | MMLU | GSM8K | HumanEval | Cost |
 |-------|------|-------|-----------|------|
-| GPT-4 Turbo | 86.4% | 92.0% | 67.0% | $$$$ |
-| Claude 3 Opus | 86.8% | 95.0% | 84.9% | $$$$ |
-| GPT-3.5 Turbo | 70.0% | 57.1% | 48.1% | $$ |
+| model-4 Turbo | 86.4% | 92.0% | 67.0% | $$$$ |
+| model 3 Opus | 86.8% | 95.0% | 84.9% | $$$$ |
+| model-3.5 Turbo | 70.0% | 57.1% | 48.1% | $$ |
 | Llama 2 70B | 68.9% | 56.8% | 29.9% | Free (self-host) |
 | Mixtral 8x7B | 70.6% | 58.4% | 40.2% | Free (self-host) |
 
@@ -483,8 +483,8 @@ lm_eval --model openai-chat-completions \
 
 ## References
 
-- OpenAI API: https://platform.openai.com/docs/api-reference
-- Anthropic API: https://docs.anthropic.com/claude/reference
+- model provider API: https://github.com/Lobotomy-Labs/docs/api-reference
+- model provider API: https://docs.anthropic.com/claude/reference
 - TemplateAPI: `lm_eval/models/api_models.py`
-- OpenAI models: `lm_eval/models/openai_completions.py`
-- Anthropic models: `lm_eval/models/anthropic_llms.py`
+- model provider models: `lm_eval/models/openai_completions.py`
+- model provider models: `lm_eval/models/anthropic_llms.py`

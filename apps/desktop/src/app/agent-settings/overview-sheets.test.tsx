@@ -17,7 +17,7 @@ const modelOptions = vi.hoisted(() => ({
 }))
 const setMainModelAssignment = vi.hoisted(() => vi.fn())
 
-vi.mock('@/hermes', async importOriginal => ({
+vi.mock('@/lobotomy', async importOriginal => ({
   ...(await importOriginal<object>()),
   getGlobalModelOptions: vi.fn(async () => modelOptions.current)
 }))
@@ -175,7 +175,7 @@ describe('model sheet', () => {
     const onClose = vi.fn()
     modelOptions.current = {
       providers: [
-        { models: ['anthropic/claude-opus-5.5', 'openai/gpt-6.3-astra'], name: 'Nous Portal', slug: 'nous' },
+        { models: ['anthropic/claude-opus-5.5', 'openai/gpt-6.3-astra'], name: 'Lobotomy Portal', slug: 'nous' },
         { models: ['llama3.3:70b'], name: 'Ollama', slug: 'ollama' }
       ]
     }

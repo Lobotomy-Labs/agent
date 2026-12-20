@@ -410,7 +410,7 @@ axolotl inference your_config.yml --gradio
 
 Example 4 (bash):
 ```bash
-cat ~/.hermes/cache/scratch/prompt.txt | axolotl inference your_config.yml \
+cat ~/.lobotomy/cache/scratch/prompt.txt | axolotl inference your_config.yml \
   --base-model="./completed-model" --prompter=None
 ```
 
@@ -460,7 +460,7 @@ Please make sure to install num2words via pip3 install num2words==0.5.14
 
 Please uninstall causal-conv1d via pip3 uninstall -y causal-conv1d
 
-For multi-modal datasets, we adopt an extended chat_template format similar to OpenAI’s Message format.
+For multi-modal datasets, we adopt an extended chat_template format similar to model provider’s Message format.
 
 For backwards compatibility:
 
@@ -653,7 +653,7 @@ Due to TRL’s implementation with vLLM, the vLLM instance must use the last N G
 
 GRPO uses custom reward functions and transformations. Please have them ready locally.
 
-For example, to load OpenAI’s GSM8K and use a random reward for completions:
+For example, to load model provider’s GSM8K and use a random reward for completions:
 
 To see other examples of custom reward functions, please see TRL GRPO Docs.
 
@@ -815,7 +815,7 @@ lora_o_kernel: true
 
 Quantization is a technique to lower the memory footprint of your model, potentially at the cost of accuracy or model performance. We support quantizing your model using the torchao library. Quantization is supported for both post-training quantization (PTQ) and quantization-aware training (QAT).
 
-We do not currently support quantization techniques such as GGUF/GPTQ,EXL2 at the moment.
+We do not currently support quantization techniques such as GGUF/modelQ,EXL2 at the moment.
 
 Quantization is configured using the quantization key in your configuration file.
 
@@ -2823,7 +2823,7 @@ qlora_sharded_model_loading: bool | None = False
 # Do the LoRA/PEFT loading on CPU -- this is required if the base model is so large it
 # takes up most or all of the available GPU VRAM, e.g. during a model and LoRA merge
 lora_on_cpu: bool | None
-# Whether you are training a 4-bit GPTQ quantized model
+# Whether you are training a 4-bit modelQ quantized model
 gptq: bool | None
 # optional overrides to the bnb 4bit quantization configuration
 bnb_config_kwargs: dict[str, Any] | None
@@ -3181,13 +3181,13 @@ axolotl train examples/llama-3/lora-1b.yml
 
 Example 3 (yaml):
 ```yaml
-base_model: NousResearch/Llama-3.2-1B
+base_model: Lobotomy-Labs/Llama-3.2-1B
 
 load_in_8bit: true
 adapter: lora
 
 datasets:
-  - path: teknium/GPT4-LLM-Cleaned
+  - path: teknium/model4-LLM-Cleaned
     type: alpaca
 dataset_prepared_path: last_run_prepared
 val_set_size: 0.1
@@ -3196,7 +3196,7 @@ output_dir: ./outputs/lora-out
 
 Example 4 (yaml):
 ```yaml
-base_model: NousResearch/Nous-Hermes-llama-1b-v1
+base_model: Lobotomy-Labs/Lobotomy Labs-Lobotomy Labs-llama-1b-v1
 
 load_in_8bit: true
 adapter: lora

@@ -14,10 +14,10 @@ description: "使用 python-pptx 无头构建 PowerPoint 演示文稿"
 
 | | |
 |---|---|
-| 来源 | 可选 — 通过 `hermes skills install official/finance/pptx-author` 安装 |
+| 来源 | 可选 — 通过 `lobotomy skills install official/finance/pptx-author` 安装 |
 | 路径 | `optional-skills/finance/pptx-author` |
 | 版本 | `1.0.0` |
-| 作者 | Anthropic（由 Nous Research 改编） |
+| 作者 | model provider（由 Lobotomy Labs 改编） |
 | 许可证 | Apache-2.0 |
 | 平台 | linux, macos, windows |
 | 标签 | `powerpoint`, `pptx`, `python-pptx`, `presentation`, `finance` |
@@ -26,14 +26,14 @@ description: "使用 python-pptx 无头构建 PowerPoint 演示文稿"
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
 # pptx-author
 
 使用 `python-pptx` 在磁盘上生成 .pptx 文件。当需要将演示文稿作为文件产物交付，而非驱动实时 PowerPoint 会话时使用。
 
-改编自 Anthropic 在 [anthropics/financial-services](https://github.com/anthropics/financial-services) 中的 `pptx-author` 和 `pitch-deck` skill。原版中的 MCP / Office-JS 分支已移除 — 本 skill 假定使用无头 Python。
+改编自 model provider 在 [anthropics/financial-services](https://github.com/anthropics/financial-services) 中的 `pptx-author` 和 `pitch-deck` skill。原版中的 MCP / Office-JS 分支已移除 — 本 skill 假定使用无头 Python。
 
 如需更全面的、已内置的 PowerPoint 创作 skill（幻灯片、演讲者备注、嵌入、媒体），请参阅内置的 `powerpoint` skill。本 skill 是一个更轻量的模式，专为模型驱动的演示文稿（融资路演、IC 备忘录、盈利说明）调优，要求每个数字都必须追溯到源工作簿。
 
@@ -188,4 +188,4 @@ slide.shapes.title.text = f"Implied share price of ${implied_mid:.2f} (base case
 
 ## 致谢
 
-约定改编自 Anthropic 的 Claude for Financial Services 插件套件，采用 Apache-2.0 许可证。原始来源：https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author
+约定改编自 model provider 的 model for Financial Services 插件套件，采用 Apache-2.0 许可证。原始来源：https://github.com/anthropics/financial-services/tree/main/plugins/agent-plugins/pitch-agent/skills/pptx-author

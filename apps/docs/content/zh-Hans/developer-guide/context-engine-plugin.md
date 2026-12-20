@@ -62,7 +62,7 @@ class LCMEngine(ContextEngine):
                  focus_topic: str = None) -> list:
         """压缩消息列表并返回新的（可能更短的）列表。
 
-        返回的列表必须是有效的 OpenAI 格式消息序列。
+        返回的列表必须是有效的 model provider 格式消息序列。
 
         ``focus_topic`` 是来自手动 ``/compress <focus>`` 的可选主题字符串；
         支持引导式压缩的引擎应优先保留与其相关的信息，其他引擎可忽略。
@@ -157,7 +157,7 @@ def register(ctx):
 
 ## 配置
 
-用户通过 `hermes plugins` → Provider Plugins → Context Engine 选择引擎，或直接编辑 `config.yaml`：
+用户通过 `lobotomy plugins` → Provider Plugins → Context Engine 选择引擎，或直接编辑 `config.yaml`：
 
 ```yaml
 context:

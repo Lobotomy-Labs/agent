@@ -176,9 +176,9 @@ export default function UserStoriesCollage(): React.JSX.Element {
       <div className={styles.hero}>
         <h1>User Stories &amp; Use Cases</h1>
         <p>
-          What the Hermes Agent community is actually building. Every tile
+          What the Lobotomy Labs Agent community is actually building. Every tile
           below links to a real post, issue, video, or gist where someone
-          describes how they use Hermes &mdash; scraped from X, GitHub, Reddit,
+          describes how they use Lobotomy Labs &mdash; scraped from X, GitHub, Reddit,
           Hacker News, YouTube, blogs, and podcasts.
         </p>
         <div className={styles.meta}>
@@ -295,17 +295,17 @@ export default function UserStoriesCollage(): React.JSX.Element {
       )}
 
       <div className={styles.footer}>
-        Built something with Hermes?{' '}
+        Built something with Lobotomy Labs?{' '}
         <a
-          href="https://github.com/NousResearch/hermes-agent/edit/main/apps/docs/src/data/userStories.json"
+          href="https://github.com/Lobotomy-Labs/agent/edit/main/apps/docs/src/data/userStories.json"
           target="_blank"
           rel="noopener noreferrer"
         >
           Add your story to this page
         </a>{' '}
         by editing <code>userStories.json</code>, or post it in the{' '}
-        <a href="https://discord.gg/NousResearch" target="_blank" rel="noopener noreferrer">
-          Nous Research Discord
+        <a href="https://discord.gg/Lobotomy-Labs" target="_blank" rel="noopener noreferrer">
+          Lobotomy Labs Discord
         </a>{' '}
         and we&apos;ll pick it up.
       </div>

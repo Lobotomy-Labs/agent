@@ -7,7 +7,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { ConfirmHost } from '@/components/confirm-host'
 import { $confirmRequest } from '@/store/confirm'
 import { $shellChoice } from '@/store/shell-variant'
-import type { EnvVarInfo, OAuthProvider, ProfileInfo } from '@/types/hermes'
+import type { EnvVarInfo, OAuthProvider, ProfileInfo } from '@/types/lobotomy'
 
 const listOAuthProviders = vi.fn()
 const listCliLoginAccounts = vi.fn()
@@ -27,7 +27,7 @@ vi.mock(import('@/store/profile'), async importOriginal => ({
   refreshProfiles: async () => []
 }))
 
-vi.mock(import('@/hermes'), async importOriginal => ({
+vi.mock(import('@/lobotomy'), async importOriginal => ({
   ...(await importOriginal()),
   setApiRequestProfile: vi.fn(),
   getProfiles: async () => ({ profiles: (await import('@/store/profile')).$profiles.get() }),
@@ -62,12 +62,12 @@ const { $activeGatewayProfile, $profiles } = await import('@/store/profile')
 
 function provider(id: string, loggedIn: boolean, patch: Partial<OAuthProvider> = {}): OAuthProvider {
   return {
-    cli_command: `hermes auth add ${id}`,
+    cli_command: `lobotomy auth add ${id}`,
     disconnectable: true,
     docs_url: '',
     flow: 'device_code',
     id,
-    name: id === 'nous' ? 'Nous Portal' : 'MiniMax',
+    name: id === 'nous' ? 'Lobotomy Portal' : 'MiniMax',
     status: {
       logged_in: loggedIn
     },
@@ -207,9 +207,9 @@ describe('ProvidersSettings', () => {
       await renderProvidersSettings()
       expect(getEnvVars).toHaveBeenCalledWith('beta')
       expect(listOAuthProviders).toHaveBeenCalledWith('beta')
-      fireEvent.click(await screen.findByText('Nous Portal'))
+      fireEvent.click(await screen.findByText('Lobotomy Portal'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove Lobotomy Portal' }))
       fireEvent.click(await screen.findByRole('button', { name: 'Disconnect' }))
       await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', 'beta'))
     } finally {
@@ -293,7 +293,7 @@ describe('ProvidersSettings', () => {
     )
 
     rerender(<ProvidersSettings onClose={vi.fn()} onViewChange={vi.fn()} view="accounts" />)
-    expect(await screen.findByText('Nous Portal')).toBeTruthy()
+    expect(await screen.findByText('Lobotomy Portal')).toBeTruthy()
     expect(screen.queryByText('nous@example.com')).toBeNull()
   })
 
@@ -313,12 +313,12 @@ describe('ProvidersSettings', () => {
     expect(getEnvVars).toHaveBeenCalledWith(owner)
     expect(listOAuthProviders).toHaveBeenCalledWith(owner)
 
-    fireEvent.click(await screen.findByText('Nous Portal'))
+    fireEvent.click(await screen.findByText('Lobotomy Portal'))
     expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', owner)
     // The agent page draws the same account rows on the redesign's card as global Settings.
-    expect(screen.getByText('Nous Portal').closest('.global-settings-card')).toBeTruthy()
+    expect(screen.getByText('Lobotomy Portal').closest('.global-settings-card')).toBeTruthy()
 
-    fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+    fireEvent.click(await screen.findByRole('button', { name: 'Remove Lobotomy Portal' }))
     fireEvent.click(within(await screen.findByRole('dialog')).getByRole('button', { name: 'Disconnect' }))
     await waitFor(() => expect(disconnectOAuthProvider).toHaveBeenCalledWith('nous', owner))
   })
@@ -373,9 +373,9 @@ describe('ProvidersSettings', () => {
 
       expect((await screen.findAllByText(hint)).length).toBeGreaterThan(0)
       // The default profile owns that login: no destructive action may be offered here.
-      expect(screen.queryByRole('button', { name: 'Remove Nous Portal' })).toBeNull()
+      expect(screen.queryByRole('button', { name: 'Remove Lobotomy Portal' })).toBeNull()
 
-      fireEvent.click(screen.getByText('Nous Portal'))
+      fireEvent.click(screen.getByText('Lobotomy Portal'))
       expect(startManualProviderOAuth).toHaveBeenCalledWith('nous', 'beta')
     } finally {
       $settingsScopeOverride.set(null)
@@ -392,9 +392,9 @@ describe('ProvidersSettings', () => {
         render(<ProvidersSettings onClose={vi.fn()} onViewChange={onViewChange} showViewSwitcher view="accounts" />)
       )
 
-      expect(await screen.findByText('Nous Portal')).toBeTruthy()
+      expect(await screen.findByText('Lobotomy Portal')).toBeTruthy()
       const card = container.querySelector('.global-settings-card')!
-      expect(card.textContent).toContain('Nous Portal')
+      expect(card.textContent).toContain('Lobotomy Portal')
 
       const tabs = screen.getAllByRole('tab').map(tab => tab.textContent)
       expect(tabs).toEqual(['Accounts', 'API keys', 'Custom Endpoints', 'Local Models'])
@@ -453,7 +453,7 @@ describe('ProvidersSettings', () => {
   it('disconnects a connected provider account and refreshes the accounts list', async () => {
     await renderProvidersSettings()
 
-    const remove = await screen.findByRole('button', { name: 'Remove Nous Portal' })
+    const remove = await screen.findByRole('button', { name: 'Remove Lobotomy Portal' })
     await act(async () => {
       fireEvent.click(remove)
     })
@@ -474,7 +474,7 @@ describe('ProvidersSettings', () => {
     await renderProvidersSettings()
 
     await act(async () => {
-      fireEvent.click(await screen.findByRole('button', { name: 'Remove Nous Portal' }))
+      fireEvent.click(await screen.findByRole('button', { name: 'Remove Lobotomy Portal' }))
     })
 
     await act(async () => {
@@ -488,7 +488,7 @@ describe('ProvidersSettings', () => {
     listOAuthProviders.mockResolvedValue({
       providers: [
         provider('qwen-oauth', true, {
-          cli_command: 'hermes model',
+          cli_command: 'lobotomy model',
           disconnect_hint: "Managed by that provider's CLI; remove it there.",
           disconnectable: false,
           flow: 'external',

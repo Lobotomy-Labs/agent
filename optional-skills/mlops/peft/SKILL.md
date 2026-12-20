@@ -7,7 +7,7 @@ license: MIT
 dependencies: [peft>=0.13.0, transformers>=4.45.0, torch>=2.0.0, bitsandbytes>=0.43.0]
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Fine-Tuning, PEFT, LoRA, QLoRA, Parameter-Efficient, Adapters, Low-Rank, Memory Optimization, Multi-Adapter]
 
 ---
@@ -178,7 +178,7 @@ LoraConfig(r=16, lora_alpha=64)  # Aggressive (higher learning rate effect)
 # Llama / Mistral / Qwen
 target_modules = ["q_proj", "v_proj", "k_proj", "o_proj", "gate_proj", "up_proj", "down_proj"]
 
-# GPT-2 / GPT-Neo
+# model-2 / model-Neo
 target_modules = ["c_attn", "c_proj", "c_fc"]
 
 # Falcon

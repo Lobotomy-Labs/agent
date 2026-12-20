@@ -1,31 +1,31 @@
 ---
 sidebar_position: 10
 title: "Voice Mode"
-description: "Real-time voice conversations with Hermes Agent — CLI, Telegram, Discord (DMs, text channels, and voice channels)"
+description: "Real-time voice conversations with Lobotomy Labs Agent — CLI, Telegram, Discord (DMs, text channels, and voice channels)"
 ---
 
 # Voice Mode
 
-Hermes Agent supports full voice interaction across CLI and messaging platforms. Talk to the agent using your microphone, hear spoken replies, and have live voice conversations in Discord voice channels.
+Lobotomy Labs Agent supports full voice interaction across CLI and messaging platforms. Talk to the agent using your microphone, hear spoken replies, and have live voice conversations in Discord voice channels.
 
-If you want a practical setup walkthrough with recommended configurations and real usage patterns, see [Use Voice Mode with Hermes](../../guides/use-voice-mode-with-hermes.md).
+If you want a practical setup walkthrough with recommended configurations and real usage patterns, see [Use Voice Mode with Lobotomy Labs](../../guides/use-voice-mode-with-lobotomy.md).
 
-For hands-free session start — saying "hey hermes" (or any phrase) to open a fresh voice session on the CLI, TUI, or desktop app — see [Wake Word](./wake-word.md).
+For hands-free session start — saying "hey lobotomy" (or any phrase) to open a fresh voice session on the CLI, TUI, or desktop app — see [Wake Word](./wake-word.md).
 
 ## Prerequisites
 
 Before using voice features, make sure you have:
 
-1. **Hermes Agent installed** — via the install script (see [Installation](../../getting-started/installation.md))
-2. **An LLM provider configured** — run `hermes model` or set your preferred provider credentials in `~/.hermes/.env`
-3. **A working base setup** — run `hermes` to verify the agent responds to text before enabling voice
+1. **Lobotomy Labs Agent installed** — via the install script (see [Installation](../../getting-started/installation.md))
+2. **An LLM provider configured** — run `lobotomy model` or set your preferred provider credentials in `~/.lobotomy/.env`
+3. **A working base setup** — run `lobotomy` to verify the agent responds to text before enabling voice
 
 :::tip
-The `~/.hermes/` directory and default `config.yaml` are created automatically the first time you run `hermes`. You only need to create `~/.hermes/.env` manually for API keys.
+The `~/.lobotomy/` directory and default `config.yaml` are created automatically the first time you run `lobotomy`. You only need to create `~/.lobotomy/.env` manually for API keys.
 :::
 
-:::tip[Nous Portal covers both]
-A paid [Nous Portal](./tool-gateway.mdx) subscription supplies the LLM (step 2) **and** OpenAI TTS via the Tool Gateway — no separate OpenAI key needed. On a fresh install, `hermes setup --portal` wires both up at once.
+:::tip[Lobotomy Portal covers both]
+A paid [Lobotomy Portal](./tool-gateway.mdx) subscription supplies the LLM (step 2) **and** model provider TTS via the Tool Gateway — no separate model provider key needed. On a fresh install, `lobotomy setup --portal` wires both up at once.
 :::
 
 ## Overview
@@ -40,9 +40,9 @@ A paid [Nous Portal](./tool-gateway.mdx) subscription supplies the LLM (step 2) 
 
 ### Python Packages
 
-Use `hermes tools` to configure voice providers. Missing built-in feature
+Use `lobotomy tools` to configure voice providers. Missing built-in feature
 requirements go through PM, subject to `security.allow_lazy_installs` and the
-target's dependency support. Restart Hermes if the selected dependency
+target's dependency support. Restart Lobotomy Labs if the selected dependency
 environment changes.
 
 A bundled app includes its supported engine dependencies. Docker includes a
@@ -90,44 +90,44 @@ sudo apt install espeak-ng   # for NeuTTS
 
 ### API Keys
 
-Add to `~/.hermes/.env`:
+Add to `~/.lobotomy/.env`:
 
 ```bash
 # Speech-to-Text — local provider needs NO key at all
 # PM prepares local Faster-Whisper on supported targets; no STT API key is needed.
 GROQ_API_KEY=your-key                 # Groq Whisper — fast, free tier (cloud)
-VOICE_TOOLS_OPENAI_KEY=your-key       # OpenAI Whisper — paid (cloud)
+VOICE_TOOLS_OPENAI_KEY=your-key       # model provider Whisper — paid (cloud)
 
 # Text-to-Speech (optional — Edge TTS and NeuTTS work without any key)
 ELEVENLABS_API_KEY=***           # ElevenLabs — premium quality
-# VOICE_TOOLS_OPENAI_KEY above also enables OpenAI TTS
+# VOICE_TOOLS_OPENAI_KEY above also enables model provider TTS
 ```
 
 :::tip
 If `faster-whisper` is installed, voice mode works with **zero API keys** for STT. The model (~150 MB for `base`) downloads automatically on first use.
 :::
 
-The first download normally comes from `huggingface.co`. If that host is unavailable on your network, export an accessible mirror in the shell or service that starts Hermes:
+The first download normally comes from `huggingface.co`. If that host is unavailable on your network, export an accessible mirror in the shell or service that starts Lobotomy Labs:
 
 ```bash
 HF_ENDPOINT=https://your-hugging-face-mirror.example
 HF_HUB_DISABLE_XET=1
 ```
 
-Disabling Xet avoids authentication failures from Xet's separate CAS hosts when a mirror is in use. After the model is cached, Hermes loads that snapshot without an online revision check.
+Disabling Xet avoids authentication failures from Xet's separate CAS hosts when a mirror is in use. After the model is cached, Lobotomy Labs loads that snapshot without an online revision check.
 
 ---
 
 ## CLI Voice Mode
 
-Voice mode is available in both the **classic CLI** (`hermes chat`) and the **TUI** (`hermes --tui`). Behavior is identical across both — same slash commands, same VAD silence detection, same hallucination filter. A TUI attached to the shared gateway reads a reply aloud once it has finished (the classic CLI starts speaking on its first sentence); `/voice on` turns that on when `voice.auto_tts` is set, `/voice tts` toggles it, and the record key cuts a reply being read. The TUI additionally forwards crash-forensic logs to `~/.hermes/logs/` so push-to-talk failures on exotic audio backends can be reported with a full stack trace rather than disappearing silently.
+Voice mode is available in both the **classic CLI** (`lobotomy chat`) and the **TUI** (`lobotomy --tui`). Behavior is identical across both — same slash commands, same VAD silence detection, same hallucination filter. A TUI attached to the shared gateway reads a reply aloud once it has finished (the classic CLI starts speaking on its first sentence); `/voice on` turns that on when `voice.auto_tts` is set, `/voice tts` toggles it, and the record key cuts a reply being read. The TUI additionally forwards crash-forensic logs to `~/.lobotomy/logs/` so push-to-talk failures on exotic audio backends can be reported with a full stack trace rather than disappearing silently.
 
 ### Quick Start
 
 Start the CLI and enable voice mode:
 
 ```bash
-hermes                # Start the interactive CLI
+lobotomy                # Start the interactive CLI
 ```
 
 Then use these commands inside the CLI:
@@ -142,7 +142,7 @@ Then use these commands inside the CLI:
 
 ### How It Works
 
-1. Start the CLI with `hermes` and enable voice mode with `/voice on`
+1. Start the CLI with `lobotomy` and enable voice mode with `/voice on`
 2. **Press Ctrl+B** — a beep plays (880Hz), recording starts
 3. **Speak** — a live audio level bar shows your input: `● [▁▂▃▅▇▇▅▂] ❯`
 4. **Stop speaking** — after 3 seconds of silence, recording auto-stops
@@ -154,12 +154,12 @@ Then use these commands inside the CLI:
 This loop continues until you press **Ctrl+B** during recording (exits continuous mode) or 3 consecutive recordings detect no speech.
 
 :::tip
-The record key is configurable via `voice.record_key` in `~/.hermes/config.yaml` (default: `ctrl+b`).
+The record key is configurable via `voice.record_key` in `~/.lobotomy/config.yaml` (default: `ctrl+b`).
 :::
 
 ### Choosing the microphone and speaker
 
-By default voice mode uses the system default input and output devices. To pick others, run `/voice status`: it shows the devices in use and lists every audio device by number. Then set either device in `~/.hermes/config.yaml`:
+By default voice mode uses the system default input and output devices. To pick others, run `/voice status`: it shows the devices in use and lists every audio device by number. Then set either device in `~/.lobotomy/config.yaml`:
 
 ```yaml
 voice:
@@ -167,11 +167,11 @@ voice:
   output_device: 3                 # used for beeps, the thinking sound and spoken replies
 ```
 
-The setting covers push-to-talk recording, barge-in listening and the full-duplex listener, in the classic CLI and the TUI. Each one records at the device's own sample rate, so a microphone that refuses 16 kHz still works. If a configured name matches no device, `/voice status` shows `NOT FOUND` with the reason. The wake word has its own `wake_word.input_device`. On macOS, Hermes plays sound through `afplay` (PortAudio output raises a media-library permission prompt there), so `output_device` applies to recording only; elsewhere an MP3/OGG reply is decoded with ffmpeg so it plays on the chosen speaker too.
+The setting covers push-to-talk recording, barge-in listening and the full-duplex listener, in the classic CLI and the TUI. Each one records at the device's own sample rate, so a microphone that refuses 16 kHz still works. If a configured name matches no device, `/voice status` shows `NOT FOUND` with the reason. The wake word has its own `wake_word.input_device`. On macOS, Lobotomy Labs plays sound through `afplay` (PortAudio output raises a media-library permission prompt there), so `output_device` applies to recording only; elsewhere an MP3/OGG reply is decoded with ffmpeg so it plays on the chosen speaker too.
 
 ### Grok Voice in the CLI
 
-With `voice.voice_chat_mode: grok-live`, `/voice on` in the classic CLI (`hermes chat`) opens a live call with xAI's Grok Voice instead of push-to-talk: the same engine, persona and hand-off tools as the [Desktop live engines](#desktop-live-voice-engines-gpt-live-grok-voice-gemini-live-elevenlabs-realtime). Grok keeps the conversation itself (greetings, thanks, "are you there?", how a running task is going); every question or request becomes a normal Hermes turn in the open session (with its tools, approvals and memory), and Hermes' answer is spoken word for word. Your words (`🎙`) and what the voice says (`🔊`) are printed as they happen.
+With `voice.voice_chat_mode: grok-live`, `/voice on` in the classic CLI (`lobotomy chat`) opens a live call with xAI's Grok Voice instead of push-to-talk: the same engine, persona and hand-off tools as the [Desktop live engines](#desktop-live-voice-engines-gpt-live-grok-voice-gemini-live-elevenlabs-realtime). Grok keeps the conversation itself (greetings, thanks, "are you there?", how a running task is going); every question or request becomes a normal Lobotomy Labs turn in the open session (with its tools, approvals and memory), and Lobotomy Labs' answer is spoken word for word. Your words (`🎙`) and what the voice says (`🔊`) are printed as they happen.
 
 ```yaml
 voice:
@@ -182,11 +182,11 @@ voice:
     idle_pause_seconds: 120    # pause listening after this much silence (0 = never)
 ```
 
-It needs an xAI credential (`XAI_API_KEY`, `hermes auth add xai`, or `voice.grok_live.api_key`) and the `voice` extra (sounddevice, numpy, websockets). Listening is continuous: **Ctrl+B** pauses and resumes it (and cuts the voice off mid-sentence), Ctrl+C on an idle call ends it, and saying a stop phrase ends the voice chat. A call that cannot connect (no credential, a refused key) says why and falls back to push-to-talk. `auto` keeps the CLI on push-to-talk so an upgrade never starts a metered live call; the TUI (`hermes --tui`) keeps push-to-talk.
+It needs an xAI credential (`XAI_API_KEY`, `lobotomy auth add xai`, or `voice.grok_live.api_key`) and the `voice` extra (sounddevice, numpy, websockets). Listening is continuous: **Ctrl+B** pauses and resumes it (and cuts the voice off mid-sentence), Ctrl+C on an idle call ends it, and saying a stop phrase ends the voice chat. A call that cannot connect (no credential, a refused key) says why and falls back to push-to-talk. `auto` keeps the CLI on push-to-talk so an upgrade never starts a metered live call; the TUI (`lobotomy --tui`) keeps push-to-talk.
 
 ### Response guidance
 
-When your reply will be heard rather than read, Hermes adds a short note to that one message telling the model to answer the way it would out loud: one to three short sentences, no markdown, lists, tables or code blocks, each number said once in one unit system, no URLs read aloud ("the details are in the chat" for long content), no announcement of what it is about to do (the spoken acknowledgement already covers the wait), and a reply that starts with the answer. It applies to:
+When your reply will be heard rather than read, Lobotomy Labs adds a short note to that one message telling the model to answer the way it would out loud: one to three short sentences, no markdown, lists, tables or code blocks, each number said once in one unit system, no URLs read aloud ("the details are in the chat" for long content), no announcement of what it is about to do (the spoken acknowledgement already covers the wait), and a reply that starts with the answer. It applies to:
 
 - a spoken turn in the CLI, the TUI or a Desktop voice conversation;
 - a messaging chat whose reply goes out as audio (`/voice tts`, `/voice on` for a voice message, or `voice.auto_tts` when the chat has no `/voice` mode).
@@ -200,11 +200,11 @@ voice:
 
 This does not change speech recognition, language hints, editable transcription, TTS, tool use, the `auxiliary.voice_chat` model route, or conversation history.
 
-In a Desktop voice conversation, if the model goes quiet before saying anything (a tool starts, or about 0.7 seconds pass), Hermes says one short line itself ("Checking that now.", "Working on it." or "One moment.") so you know it heard you. The lines are synthesized with your TTS voice when the conversation starts (and again after a TTS provider or voice change), so the line plays the moment it is due instead of waiting on synthesis. It does this at most once per turn and never after the model has started talking. After that line, a tool that keeps running for more than 4 seconds with no reply yet gets a short progress line for what it is doing ("Searching the web.", "Reading that page.", "Running a command.", "Still working on it."), at most one every 10 seconds; talking over it cuts it like any reply. A long answer is not read out whole: Voice Chat speaks about the first 60 words (of a list, the intro and the first item; of a table or code, the intro) and then says "The full answer is in the chat."; the live engines do the same and let the voice close it in a sentence or two ("there are three more; the full comparison is in the chat"). Speaking while a turn is still running does not throw that work away: a side question ("what's twelve squared?") or "how's it going?" is handed to the running turn as a note, and the agent answers it in one short sentence and carries on. Only a cancel ("stop", "cancel that", "never mind") interrupts the turn. The agent runtime's own status lines ("Operation interrupted: …") are never read aloud. When speech fails (for example the TTS provider rejects your key), the voice strip says so ("Can't speak replies: ElevenLabs rejected the key.") and the reply stays in the chat as text.
+In a Desktop voice conversation, if the model goes quiet before saying anything (a tool starts, or about 0.7 seconds pass), Lobotomy Labs says one short line itself ("Checking that now.", "Working on it." or "One moment.") so you know it heard you. The lines are synthesized with your TTS voice when the conversation starts (and again after a TTS provider or voice change), so the line plays the moment it is due instead of waiting on synthesis. It does this at most once per turn and never after the model has started talking. After that line, a tool that keeps running for more than 4 seconds with no reply yet gets a short progress line for what it is doing ("Searching the web.", "Reading that page.", "Running a command.", "Still working on it."), at most one every 10 seconds; talking over it cuts it like any reply. A long answer is not read out whole: Voice Chat speaks about the first 60 words (of a list, the intro and the first item; of a table or code, the intro) and then says "The full answer is in the chat."; the live engines do the same and let the voice close it in a sentence or two ("there are three more; the full comparison is in the chat"). Speaking while a turn is still running does not throw that work away: a side question ("what's twelve squared?") or "how's it going?" is handed to the running turn as a note, and the agent answers it in one short sentence and carries on. Only a cancel ("stop", "cancel that", "never mind") interrupts the turn. The agent runtime's own status lines ("Operation interrupted: …") are never read aloud. When speech fails (for example the TTS provider rejects your key), the voice strip says so ("Can't speak replies: ElevenLabs rejected the key.") and the reply stays in the chat as text.
 
 ### Voice instructions
 
-Tell Hermes how to talk with you in every voice conversation, in your own words. They go with each spoken turn (after the response guidance above, so they win where they differ) and are added to the live persona of every live engine (GPT-Live, Grok Voice, Gemini Live, ElevenLabs Realtime). Typed messages never see them.
+Tell Lobotomy Labs how to talk with you in every voice conversation, in your own words. They go with each spoken turn (after the response guidance above, so they win where they differ) and are added to the live persona of every live engine (model-Live, Grok Voice, Gemini Live, ElevenLabs Realtime). Typed messages never see them.
 
 ```yaml
 voice:
@@ -226,7 +226,7 @@ Both `silence_threshold` and `silence_duration` are configurable in `config.yaml
 
 ### Ending a voice chat by voice
 
-Say **"stop"** — and nothing else — to end the voice conversation hands-free. The match is deliberately strict: the whole utterance (case-insensitive, surrounding punctuation ignored) must equal a configured phrase, so "stop doing that and try X instead" still reaches the agent normally. Customize the phrase list with `voice.stop_phrases` in `config.yaml` (e.g. `["stop", "goodbye hermes"]`), or set it to `[]` to disable. Phrases can be in any language (e.g. `["отбой", "стоп"]` with `stt.language: ru`). The desktop app honours the same list; while `voice.stop_phrases` is left at its default it also accepts a few English extras ("goodbye", "never mind", "cancel", …), and a customised list replaces them. A voice chat also ends on its own after three consecutive silent cycles (no speech detected).
+Say **"stop"** — and nothing else — to end the voice conversation hands-free. The match is deliberately strict: the whole utterance (case-insensitive, surrounding punctuation ignored) must equal a configured phrase, so "stop doing that and try X instead" still reaches the agent normally. Customize the phrase list with `voice.stop_phrases` in `config.yaml` (e.g. `["stop", "goodbye lobotomy"]`), or set it to `[]` to disable. Phrases can be in any language (e.g. `["отбой", "стоп"]` with `stt.language: ru`). The desktop app honours the same list; while `voice.stop_phrases` is left at its default it also accepts a few English extras ("goodbye", "never mind", "cancel", …), and a customised list replaces them. A voice chat also ends on its own after three consecutive silent cycles (no speech detected).
 
 **Typing** a bare stop phrase while a voice chat is active works the same way on every surface (CLI, TUI, desktop): the message ends the voice chat instead of being sent to the agent. Outside a voice chat, typed "stop" is an ordinary message.
 
@@ -239,21 +239,21 @@ stt:
   provider: openai        # or xai, elevenlabs
   streaming: true
   openai:
-    streaming_model: gpt-live-transcribe   # the default; the one OpenAI model that streams text mid-utterance
+    streaming_model: gpt-live-transcribe   # the default; the one model provider model that streams text mid-utterance
 ```
 
 | Provider | Live endpoint | Notes |
 |---|---|---|
-| `openai` | Realtime transcription session | Needs your own `OPENAI_API_KEY`; the Nous-managed audio gateway serves file transcription only |
+| `openai` | Realtime transcription session | Needs your own `OPENAI_API_KEY`; the Lobotomy Labs-managed audio gateway serves file transcription only |
 | `xai` | `wss://api.x.ai/v1/stt` | Needs `XAI_API_KEY` (the Grok OAuth login is not used for live STT) |
 | `elevenlabs` | Scribe v2 realtime | `ELEVENLABS_API_KEY` |
 | plugin | `TranscriptionProvider.streaming_capable` | Plugins opt in with `open_stream_session()` |
 
-Live transcription covers CLI and TUI voice mode and Desktop dictation. Local whisper, Groq, Mistral, DeepInfra and Gemini keep using the file path. If a live session can't open, or fails mid-recording, Hermes transcribes the recording as usual, so turning this on never loses a take.
+Live transcription covers CLI and TUI voice mode and Desktop dictation. Local whisper, Groq, Mistral, DeepInfra and Gemini keep using the file path. If a live session can't open, or fails mid-recording, Lobotomy Labs transcribes the recording as usual, so turning this on never loses a take.
 
 **Desktop Voice Chat** streams on its own, without `stt.streaming`: `voice.streaming_stt` (default `auto`) streams each spoken turn whenever the STT provider above has a live wire and credentials, so the transcript is ready about when you stop talking. `on` also streams dictation; `off` sends Voice Chat back to the recorded-clip path. While streaming, the end-of-turn hold follows the live transcript: `voice.endpoint_ms` (default `600`) once what you said reads as finished (sentence punctuation, a question or a command), up to `voice.endpoint_max_ms` (default `1400`) while it trails off ("and", "um", "the", or a bare "stop"). A `voice.silence_duration` you changed still sets a fixed hold. A spoken stop phrase ends the chat only when nothing follows it: "Stop. Actually, what time is it in Tokyo?" interrupts the reply and asks the new question.
 
-**Live words while you speak (Desktop).** Voice Chat, live calls and dictation show what you are saying as you say it, in muted italics above the voice controls, next to a small waveform of your microphone. The words are display only: the transcript that reaches the agent is the same one as without them, and they disappear the moment your message (or the call's "You said" line) appears in the chat. Where they come from: a live engine's own transcription (GPT-Live and Grok while you speak; Gemini Live sends its transcript only once you stop, so it shows the waveform while you talk), the STT wire above for Voice Chat and streamed dictation, and, for a provider with no live wire, the host re-transcribing what you have said so far about every 0.7 s. That re-transcription is on for local Whisper (`local`, `local_command`; it costs CPU only, roughly 4–8× the final transcription's CPU for a 7–13 s sentence) unless `voice.streaming_stt` is `off`. A paid batch API re-bills the audio on every pass (about 2–4× the final transcription's minutes), so it only runs there after you opt into streaming (`voice.streaming_stt: on`, or `stt.streaming: true` for dictation).
+**Live words while you speak (Desktop).** Voice Chat, live calls and dictation show what you are saying as you say it, in muted italics above the voice controls, next to a small waveform of your microphone. The words are display only: the transcript that reaches the agent is the same one as without them, and they disappear the moment your message (or the call's "You said" line) appears in the chat. Where they come from: a live engine's own transcription (model-Live and Grok while you speak; Gemini Live sends its transcript only once you stop, so it shows the waveform while you talk), the STT wire above for Voice Chat and streamed dictation, and, for a provider with no live wire, the host re-transcribing what you have said so far about every 0.7 s. That re-transcription is on for local Whisper (`local`, `local_command`; it costs CPU only, roughly 4–8× the final transcription's CPU for a 7–13 s sentence) unless `voice.streaming_stt` is `off`. A paid batch API re-bills the audio on every pass (about 2–4× the final transcription's minutes), so it only runs there after you opt into streaming (`voice.streaming_stt: on`, or `stt.streaming: true` for dictation).
 
 ### Streaming TTS
 
@@ -261,46 +261,46 @@ When TTS is enabled, the agent speaks its reply **sentence-by-sentence** as it g
 
 1. Buffers text deltas into complete sentences (min 20 chars)
 2. Strips markdown formatting, emoji, and `<think>` blocks
-3. Plays audio per sentence in real-time — providers with a chunked PCM API (ElevenLabs, OpenAI) stream raw audio for the lowest time-to-first-word; every other provider (including the default Edge) synthesizes and plays each sentence as it completes
+3. Plays audio per sentence in real-time — providers with a chunked PCM API (ElevenLabs, model provider) stream raw audio for the lowest time-to-first-word; every other provider (including the default Edge) synthesizes and plays each sentence as it completes
 
 The same pipeline runs in the classic CLI, the TUI, and the desktop app. In a desktop voice conversation the reply text is fed **live** into a per-reply speech WebSocket as the model generates it, so speech overlaps generation — one socket and one audio clock per reply, no per-sentence connection gaps.
 
 ### Desktop remote: client-direct voice (lowest-hop path)
 
-When Hermes Desktop is connected to a **remote machine**, audio does not need to be relayed through the machine at all. At voice-session start the desktop fetches the active agent's resolved STT/TTS settings (provider, model, language/voice, and credential) from the machine over the authenticated REST channel (`GET /api/audio/voice-config`) and then calls the providers **directly**:
+When Lobotomy Labs Desktop is connected to a **remote machine**, audio does not need to be relayed through the machine at all. At voice-session start the desktop fetches the active agent's resolved STT/TTS settings (provider, model, language/voice, and credential) from the machine over the authenticated REST channel (`GET /api/audio/voice-config`) and then calls the providers **directly**:
 
 - **Dictation / voice input:** the mic recording goes straight from your desktop to the agent's STT provider; only the resulting *text* is sent to the machine as the prompt.
 - **Spoken replies:** the reply text is already streaming to the desktop over the chat socket, so the desktop synthesizes it locally with the agent's TTS provider and plays it — the connection to the machine never carries audio.
 
 There is nothing to configure on the client: the agent you're talking to is the single source of truth for providers and keys, exactly as if the machine had done the work itself. Keys are held in the desktop's memory for the session only — never written to disk on the client.
 
-Providers that can only run on the machine (local whisper, `edge` TTS, command providers, plugins) automatically fall back to the relay path (`/api/audio/transcribe` and the speech WebSocket), as does any older backend without the endpoint. The Webapp (the desktop UI in a browser) always relays: a browser tab cannot call a provider that does not allow cross-origin requests (such as Nous-managed audio), and its keys stay on the host. To force the relay for every provider, turn off **Settings → Voice → Conversation → Call Voice Providers Directly**, or set:
+Providers that can only run on the machine (local whisper, `edge` TTS, command providers, plugins) automatically fall back to the relay path (`/api/audio/transcribe` and the speech WebSocket), as does any older backend without the endpoint. The Webapp (the desktop UI in a browser) always relays: a browser tab cannot call a provider that does not allow cross-origin requests (such as Lobotomy Labs-managed audio), and its keys stay on the host. To force the relay for every provider, turn off **Settings → Voice → Conversation → Call Voice Providers Directly**, or set:
 
 ```yaml
 voice:
   client_direct: false
 ```
 
-Client-direct wire support: OpenAI (incl. Nous-managed audio), Groq, Mistral, and DeepInfra via the OpenAI-compatible shapes, xAI Grok STT, and ElevenLabs STT + TTS. xAI configured through OAuth stays on the relay (the OAuth bearer refreshes server-side).
+Client-direct wire support: model provider (incl. Lobotomy Labs-managed audio), Groq, Mistral, and DeepInfra via the provider-compatible shapes, xAI Grok STT, and ElevenLabs STT + TTS. xAI configured through OAuth stays on the relay (the OAuth bearer refreshes server-side).
 
-### Desktop: live voice engines (GPT-Live, Grok Voice, Gemini Live, ElevenLabs Realtime)
+### Desktop: live voice engines (model-Live, Grok Voice, Gemini Live, ElevenLabs Realtime)
 
-The chained loop above is one way to wire the desktop voice chat. The others replace the whole STT → turn → TTS chain with **one full-duplex speech-to-speech model** — the "mouth" — while Hermes stays the "brain". The live model listens while it speaks, handles interruptions and background noise itself, stays quiet while you talk (no "mm-hmm"s, and a pause mid-sentence is not the end of your request), and keeps only the conversation itself: greetings, thanks and "are you there?", "how far along are you?" (from the task's progress, without starting another task), and asking which request you mean. Every question or request (facts, arithmetic, follow-ups about what was already said, anything that needs tools, your files, accounts, apps or memory, current information, or starting and steering work) is *delegated* to Hermes, so one brain answers with its memory and tools; an instant acknowledgement covers the wait. Hermes answers as usual — with whatever model and provider the session has selected, the full toolset, memory and approvals.
+The chained loop above is one way to wire the desktop voice chat. The others replace the whole STT → turn → TTS chain with **one full-duplex speech-to-speech model** — the "mouth" — while Lobotomy Labs stays the "brain". The live model listens while it speaks, handles interruptions and background noise itself, stays quiet while you talk (no "mm-hmm"s, and a pause mid-sentence is not the end of your request), and keeps only the conversation itself: greetings, thanks and "are you there?", "how far along are you?" (from the task's progress, without starting another task), and asking which request you mean. Every question or request (facts, arithmetic, follow-ups about what was already said, anything that needs tools, your files, accounts, apps or memory, current information, or starting and steering work) is *delegated* to Lobotomy Labs, so one brain answers with its memory and tools; an instant acknowledgement covers the wait. Lobotomy Labs answers as usual — with whatever model and provider the session has selected, the full toolset, memory and approvals.
 
-| Engine | `voice_chat_mode` | Needs | How Hermes' answer is spoken |
+| Engine | `voice_chat_mode` | Needs | How Lobotomy Labs' answer is spoken |
 |---|---|---|---|
-| OpenAI GPT-Live (`gpt-live-1.1`, WebRTC) | `gpt-live` | a ChatGPT sign-in (`hermes auth add openai-codex`) and/or an OpenAI API key (`OPENAI_API_KEY` / `VOICE_TOOLS_OPENAI_KEY` / `voice.gpt_live.api_key`), or a paid Nous account | said by the voice, which is told to keep Hermes' wording, names and numbers; the plan's voice allowance on ChatGPT, $0.05 per minute on a key, per second from Nous credits |
-| xAI Grok Voice (`wss://api.x.ai/v1/realtime`) | `grok-live` | a SuperGrok / X Premium+ sign-in (`hermes auth add xai-oauth`), `XAI_API_KEY`, or `voice.grok_live.api_key` | spoken word for word as it streams |
+| model provider model-Live (`gpt-live-1.1`, WebRTC) | `gpt-live` | a Chatmodel sign-in (`lobotomy auth add openai-codex`) and/or an model provider API key (`OPENAI_API_KEY` / `VOICE_TOOLS_OPENAI_KEY` / `voice.gpt_live.api_key`), or a paid Lobotomy Labs account | said by the voice, which is told to keep Lobotomy Labs' wording, names and numbers; the plan's voice allowance on Chatmodel, $0.05 per minute on a key, per second from Lobotomy Labs credits |
+| xAI Grok Voice (`wss://api.x.ai/v1/realtime`) | `grok-live` | a SuperGrok / X Premium+ sign-in (`lobotomy auth add xai-oauth`), `XAI_API_KEY`, or `voice.grok_live.api_key` | spoken word for word as it streams |
 | Google Gemini Live (constrained WebSocket) | `gemini-live` | `GEMINI_API_KEY` / `GOOGLE_API_KEY` / `voice.gemini_live.api_key` | said by the voice, which is told to say it word for word |
-| ElevenLabs Realtime (`wss://api.elevenlabs.io/v1/convai/realtime`, OpenAI Realtime protocol) | `elevenlabs-live` | `ELEVENLABS_API_KEY` (the key ElevenLabs TTS/STT use) or `voice.elevenlabs_live.api_key` | the voice is asked to say each sentence word for word; $0.08 per minute plus model tokens, paid from the ElevenLabs plan's credits; a call ends at ElevenLabs' 10-minute session cap and the notice offers **Call again** |
+| ElevenLabs Realtime (`wss://api.elevenlabs.io/v1/convai/realtime`, model provider Realtime protocol) | `elevenlabs-live` | `ELEVENLABS_API_KEY` (the key ElevenLabs TTS/STT use) or `voice.elevenlabs_live.api_key` | the voice is asked to say each sentence word for word; $0.08 per minute plus model tokens, paid from the ElevenLabs plan's credits; a call ends at ElevenLabs' 10-minute session cap and the notice offers **Call again** |
 
 ```yaml
 voice:
   voice_chat_mode: auto         # auto (new installs) | chained | gpt-live | grok-live | gemini-live | elevenlabs-live
   greeting: true                # the voice says "Hey, what can I do?" when a call connects
   gpt_live:
-    auth: auto                  # auto (ChatGPT sign-in, then the API key, then a paid Nous account last) | subscription | api_key | nous
-    model: gpt-live-1.1         # on a ChatGPT sign-in the call runs as gpt-live-1.1-codex; gpt-live-1 pins the deprecated model
+    auth: auto                  # auto (Chatmodel sign-in, then the API key, then a paid Lobotomy Labs account last) | subscription | api_key | nous
+    model: gpt-live-1.1         # on a Chatmodel sign-in the call runs as gpt-live-1.1-codex; gpt-live-1 pins the deprecated model
     voice: cedar                # cedar, marin, quartz, ripple, vesper, willow, stone, gleam, meridian, …
     instructions: ""            # optional extra persona sentences (tone, pace, language)
   grok_live:
@@ -312,7 +312,7 @@ voice:
     model: gemini-3.8-live      # any bidiGenerateContent model your key lists
     voice: Kore                 # Kore, Laomedeia, Puck, Charon, Aoede, …
     instructions: ""
-    google_search: false        # let Gemini ground answers itself instead of asking Hermes
+    google_search: false        # let Gemini ground answers itself instead of asking Lobotomy Labs
     turn_detection: balanced    # patient | balanced | snappy
   elevenlabs_live:
     model: eleven_realtime_v1_mini  # eleven_realtime_v1_mini (fastest) | eleven_realtime_v1_max (reasons first)
@@ -320,42 +320,42 @@ voice:
     instructions: ""
 ```
 
-`auto` mounts the first engine whose key resolves **for the profile you are talking to**, in the order GPT-Live, Grok Voice, Gemini Live, and falls back to chained when none does. Signing in to a Nous account with paid access makes GPT-Live ready, so `auto` mounts it on your Nous credits when you have no ChatGPT sign-in or OpenAI key (or they cannot take the call), the same way signing in to Nous makes Nous the speech-to-text and text-to-speech default. ElevenLabs Realtime is never picked by `auto` (many profiles hold an ElevenLabs key for speech alone); select it explicitly. New installs default to `auto`; an existing config that never picked an engine is pinned to `chained` on upgrade, so nothing starts billing a live voice model unasked. The composer's voice menu lists every engine with the one `auto` would pick, and greys out the ones without a key; Settings → Voice → *Voice Chat Mode* is the same switch. An engine selected explicitly without its key falls back to chained with a notice. A key being present is not proof the vendor accepts it: when `auto`'s engine refuses the session (a rejected key, an account without access, a vendor outage), that call moves on to the next engine with a key, then to chained, and one notice says which engine it used and why. An engine you chose explicitly is never swapped: its failure is reported with the vendor's reason.
+`auto` mounts the first engine whose key resolves **for the profile you are talking to**, in the order model-Live, Grok Voice, Gemini Live, and falls back to chained when none does. Signing in to a Lobotomy Labs account with paid access makes model-Live ready, so `auto` mounts it on your Lobotomy Labs credits when you have no Chatmodel sign-in or model provider key (or they cannot take the call), the same way signing in to Lobotomy Labs makes Lobotomy Labs the speech-to-text and text-to-speech default. ElevenLabs Realtime is never picked by `auto` (many profiles hold an ElevenLabs key for speech alone); select it explicitly. New installs default to `auto`; an existing config that never picked an engine is pinned to `chained` on upgrade, so nothing starts billing a live voice model unasked. The composer's voice menu lists every engine with the one `auto` would pick, and greys out the ones without a key; Settings → Voice → *Voice Chat Mode* is the same switch. An engine selected explicitly without its key falls back to chained with a notice. A key being present is not proof the vendor accepts it: when `auto`'s engine refuses the session (a rejected key, an account without access, a vendor outage), that call moves on to the next engine with a key, then to chained, and one notice says which engine it used and why. An engine you chose explicitly is never swapped: its failure is reported with the vendor's reason.
 
-Grok Voice, Gemini Live and ElevenLabs Realtime run on your own xAI, Google or ElevenLabs account. GPT-Live runs on your own ChatGPT sign-in or OpenAI key, or on a paid Nous account's credits (see [GPT-Live on Nous credits](#gpt-live-on-nous-credits)). The chained loop works with Nous alone (Nous-managed speech-to-text and text-to-speech). In the voice menu, an engine without a credential has a row that opens **Settings → Providers → API keys** on that vendor's key, and GPT-Live and Grok Voice also get a sign-in row.
+Grok Voice, Gemini Live and ElevenLabs Realtime run on your own xAI, Google or ElevenLabs account. model-Live runs on your own Chatmodel sign-in or model provider key, or on a paid Lobotomy Labs account's credits (see [model-Live on Lobotomy Labs credits](#gpt-live-on-nous-credits)). The chained loop works with Lobotomy Labs alone (Lobotomy Labs-managed speech-to-text and text-to-speech). In the voice menu, an engine without a credential has a row that opens **Settings → Providers → API keys** on that vendor's key, and model-Live and Grok Voice also get a sign-in row.
 
 #### Subscription or API key
 
-GPT-Live and Grok Voice run on either a consumer subscription sign-in (ChatGPT for GPT-Live; SuperGrok / X Premium+ through `hermes auth add xai-oauth` for Grok Voice) or your own API key. `voice.gpt_live.auth` and `voice.grok_live.auth` choose, per engine:
+model-Live and Grok Voice run on either a consumer subscription sign-in (Chatmodel for model-Live; SuperGrok / X Premium+ through `lobotomy auth add xai-oauth` for Grok Voice) or your own API key. `voice.gpt_live.auth` and `voice.grok_live.auth` choose, per engine:
 
 | `auth` | Uses | When a credential cannot take the call (refused, allowance used up, rejected key, server error, no connection) |
 |---|---|---|
-| `auto` (default) | the sign-in first, then the API key; on GPT-Live a paid Nous account last | the call moves to the next credential (the API key, billed per minute; on GPT-Live then your Nous credits, billed per second) and a notice says so |
+| `auto` (default) | the sign-in first, then the API key; on model-Live a paid Lobotomy Labs account last | the call moves to the next credential (the API key, billed per minute; on model-Live then your Lobotomy Labs credits, billed per second) and a notice says so |
 | `subscription` | the sign-in only | the call does not start; the notice offers **Use <vendor> API key**, which switches the engine to `api_key` |
 | `api_key` | the API key only (`voice.<engine>.api_key`, else the env/Keys-page key) | the vendor's error |
-| `nous` (GPT-Live only) | your Nous credits only | the gateway's reason (see below) |
+| `nous` (model-Live only) | your Lobotomy Labs credits only | the gateway's reason (see below) |
 
-With `auth: auto` (the default), GPT-Live runs on your own credentials first, your ChatGPT sign-in then your OpenAI key, and on your Nous account (paid access) last. When an earlier credential cannot take the call (ChatGPT refuses it or the voice allowance is spent, OpenAI rejects the key or is out of quota, a server error, or no connection), the call moves on to the next one with a notice that names both and the reason, so a ChatGPT-plan or key user whose own credential fails keeps talking on Nous credits (billed per second). When Nous, the last credential, cannot take the call either, the call fails with the gateway's reason. An explicit pick never moves: `auth: subscription`, `api_key` or `nous` fails with the reason, and a rejected OpenAI key under `api_key` is reported, never replaced.
+With `auth: auto` (the default), model-Live runs on your own credentials first, your Chatmodel sign-in then your model provider key, and on your Lobotomy Labs account (paid access) last. When an earlier credential cannot take the call (Chatmodel refuses it or the voice allowance is spent, model provider rejects the key or is out of quota, a server error, or no connection), the call moves on to the next one with a notice that names both and the reason, so a Chatmodel-plan or key user whose own credential fails keeps talking on Lobotomy Labs credits (billed per second). When Lobotomy Labs, the last credential, cannot take the call either, the call fails with the gateway's reason. An explicit pick never moves: `auth: subscription`, `api_key` or `nous` fails with the reason, and a rejected model provider key under `api_key` is reported, never replaced.
 
 In the Desktop app, **Settings → Voice → Conversation** shows, under the engine picker, each live engine's sign-in and key (connected or not, with **Sign in** and **Add API key** buttons), the choice above, and which credential the next call will use. The status route reports the same per engine (`auth`, `credentials.subscription`, `credentials.api_key`, `source`), never the credentials. Gemini Live has no subscription option: no Google plan covers the Live API (the Google AI plan in other apps is a text-models-only pilot), so it always needs a Gemini API key. ElevenLabs Realtime likewise runs only on an ElevenLabs API key, billed to that plan's credits.
 
-**Update Desktop and Hermes together.** The voice engines, the per-engine sign-in and key rows and the `auth` choice are served by the Hermes backend the app talks to, local or remote. A backend older than the app shows no account rows under the engine picker and cannot start an engine it does not know yet (such as ElevenLabs Realtime); run `hermes update` on that machine.
+**Update Desktop and Lobotomy Labs together.** The voice engines, the per-engine sign-in and key rows and the `auth` choice are served by the Lobotomy Labs backend the app talks to, local or remote. A backend older than the app shows no account rows under the engine picker and cannot start an engine it does not know yet (such as ElevenLabs Realtime); run `lobotomy update` on that machine.
 
-How it works: the vendor key never leaves the machine. For GPT-Live the machine exchanges the desktop's WebRTC offer for the session (`POST /api/audio/voice-live/session`); for Grok Voice, Gemini Live and ElevenLabs Realtime it mints a short-lived token with the persona and the hand-off tools (`ask_hermes`, `steer_hermes`, `cancel_hermes`) locked in, and the desktop dials the vendor with that token. The token fetch is prewarmed when you hover the voice button, so a call starts without waiting on it. Each delegation becomes a normal turn on the open chat (the bubble shows what you said; the recent spoken exchange rides the model input as a per-turn note, never the system prompt, so the reply is speakable prose); `steer_hermes` redirects the turn already running. The voice acknowledges a hand-off by restating it in a few words ("I'll grab the top three stories from Hacker News.") and stays conversational while Hermes works: it keeps up small talk itself, and a side question goes to Hermes without stopping or restarting that task (the voice only acknowledges it): GPT-Live's joins the running task as a note, and Grok Voice, Gemini Live and ElevenLabs Realtime ask it right after the task's result, and confirms a change or a cancel out loud. Tool activity is fed to the voice as quiet context so it can tell you what is happening if you ask; a task that runs 12 seconds with nobody speaking gets one short spoken progress line from that context, then at most one every 20 seconds, never while you talk. The answer is streamed back sentence by sentence, but never over you: while you are talking, or the voice is answering something you just asked, the rest of the answer waits for a quiet moment (and is dropped if you have since asked for something new). Hanging up does not stop a delegated turn: it finishes in the chat. When the turn stops to ask you something (a clarify question) or for permission (a command, folder or site approval), every Desktop voice chat, live or chained, asks it out loud once ("Which table should I book? Your options: 1, 7 pm; 2, 8 pm." / "Hermes wants to run …. Should it go ahead? Say yes or no.") and your next words answer it: a choice by name or position ("the second one", "option 3", "the last"), or "yes / go ahead" and "no / don't" for an approval. The card on screen keeps working as usual. Saying the stop phrase ends the conversation.
+How it works: the vendor key never leaves the machine. For model-Live the machine exchanges the desktop's WebRTC offer for the session (`POST /api/audio/voice-live/session`); for Grok Voice, Gemini Live and ElevenLabs Realtime it mints a short-lived token with the persona and the hand-off tools (`ask_lobotomy`, `steer_lobotomy`, `cancel_lobotomy`) locked in, and the desktop dials the vendor with that token. The token fetch is prewarmed when you hover the voice button, so a call starts without waiting on it. Each delegation becomes a normal turn on the open chat (the bubble shows what you said; the recent spoken exchange rides the model input as a per-turn note, never the system prompt, so the reply is speakable prose); `steer_lobotomy` redirects the turn already running. The voice acknowledges a hand-off by restating it in a few words ("I'll grab the top three stories from Hacker News.") and stays conversational while Lobotomy Labs works: it keeps up small talk itself, and a side question goes to Lobotomy Labs without stopping or restarting that task (the voice only acknowledges it): model-Live's joins the running task as a note, and Grok Voice, Gemini Live and ElevenLabs Realtime ask it right after the task's result, and confirms a change or a cancel out loud. Tool activity is fed to the voice as quiet context so it can tell you what is happening if you ask; a task that runs 12 seconds with nobody speaking gets one short spoken progress line from that context, then at most one every 20 seconds, never while you talk. The answer is streamed back sentence by sentence, but never over you: while you are talking, or the voice is answering something you just asked, the rest of the answer waits for a quiet moment (and is dropped if you have since asked for something new). Hanging up does not stop a delegated turn: it finishes in the chat. When the turn stops to ask you something (a clarify question) or for permission (a command, folder or site approval), every Desktop voice chat, live or chained, asks it out loud once ("Which table should I book? Your options: 1, 7 pm; 2, 8 pm." / "Lobotomy Labs wants to run …. Should it go ahead? Say yes or no.") and your next words answer it: a choice by name or position ("the second one", "option 3", "the last"), or "yes / go ahead" and "no / don't" for an approval. The card on screen keeps working as usual. Saying the stop phrase ends the conversation.
 
-GPT-Live on a ChatGPT subscription: with no OpenAI key, GPT-Live runs on the profile's ChatGPT sign-in (the same one ChatGPT models use) as `gpt-live-1.1-codex` (the id the Codex app sends), dialed through ChatGPT's own voice-call endpoint, and the voice menu's "Sign in with ChatGPT" row starts that sign-in. With `auth: auto` the sign-in is used even when an OpenAI key exists; the key (then, on a paid Nous account, your Nous credits) takes over when ChatGPT cannot take the call: it refuses it, the plan's weekly voice allowance is spent (ChatGPT answers 429 "Voice is unavailable until usage resets…"), or it errors or cannot be reached. That endpoint has its own voice catalog (`sol`, `arbor`, `breeze`, `cove`, `ember`, `juniper`, `maple`, `spruce`, `vale`); an API-only `voice.gpt_live.voice` such as `cedar` is left out and ChatGPT's default voice speaks. The status route reports which credential is in use (`source`: `voice.gpt_live.api_key`, `OpenAI API key`, `ChatGPT subscription` or `Nous subscription`).
+model-Live on a Chatmodel subscription: with no model provider key, model-Live runs on the profile's Chatmodel sign-in (the same one Chatmodel models use) as `gpt-live-1.1-codex` (the id the Codex app sends), dialed through Chatmodel's own voice-call endpoint, and the voice menu's "Sign in with Chatmodel" row starts that sign-in. With `auth: auto` the sign-in is used even when an model provider key exists; the key (then, on a paid Lobotomy Labs account, your Lobotomy Labs credits) takes over when Chatmodel cannot take the call: it refuses it, the plan's weekly voice allowance is spent (Chatmodel answers 429 "Voice is unavailable until usage resets…"), or it errors or cannot be reached. That endpoint has its own voice catalog (`sol`, `arbor`, `breeze`, `cove`, `ember`, `juniper`, `maple`, `spruce`, `vale`); an API-only `voice.gpt_live.voice` such as `cedar` is left out and Chatmodel's default voice speaks. The status route reports which credential is in use (`source`: `voice.gpt_live.api_key`, `model provider API key`, `Chatmodel subscription` or `Lobotomy Labs subscription`).
 
-#### GPT-Live on Nous credits
+#### model-Live on Lobotomy Labs credits
 
-Signed in to a Nous account with paid access (a subscription or purchased credits), GPT-Live runs through the Nous tool gateway (`tool-gateway.<your tool gateway domain>/api/passthrough/openai-live`), billed per second to your Nous credits, with no ChatGPT sign-in or OpenAI key needed. With `voice_chat_mode: auto` and `voice.gpt_live.auth: auto` (both the defaults), the call button starts GPT-Live on Nous as soon as you sign in when you hold no ChatGPT sign-in or OpenAI key, and Settings → Voice shows GPT-Live as *Ready: signed in to Nous*; with either of those, they go first and Nous takes the call when they cannot. A choice you made stays: a config pinned to `chained`, another engine, or `auth: subscription`/`api_key` is never changed by signing in. Free Nous accounts cannot use it; their call button keeps Voice Chat (Nous speech-to-text and text-to-speech). The session is the same API session a key opens (`gpt-live-1.1`, the API voices such as `cedar` and `marin`, the same `session.*` data-channel events, client delegation); your Nous login stays on the machine, as a key would. Hanging up stops your microphone and the voice at once, tells the session to close, and asks the gateway once to end it, with the Nous login that opened the call (so switching Nous accounts mid-call still closes it). A close the gateway does not confirm is not retried: the gateway settles unclosed sessions itself within about five minutes, so a missed close costs at most a few minutes of billing. An expired Nous login is shown as one that refreshes when a call starts (status never refreshes it); the call refreshes it and, if the account turns out to have no paid access, says so. There is no fixed session cap while your credits last, but OpenAI ends any single session after 2 hours.
+Signed in to a Lobotomy Labs account with paid access (a subscription or purchased credits), model-Live runs through the Lobotomy Labs tool gateway (`tool-gateway.<your tool gateway domain>/api/passthrough/openai-live`), billed per second to your Lobotomy Labs credits, with no Chatmodel sign-in or model provider key needed. With `voice_chat_mode: auto` and `voice.gpt_live.auth: auto` (both the defaults), the call button starts model-Live on Lobotomy Labs as soon as you sign in when you hold no Chatmodel sign-in or model provider key, and Settings → Voice shows model-Live as *Ready: signed in to Lobotomy Labs*; with either of those, they go first and Lobotomy Labs takes the call when they cannot. A choice you made stays: a config pinned to `chained`, another engine, or `auth: subscription`/`api_key` is never changed by signing in. Free Lobotomy Labs accounts cannot use it; their call button keeps Voice Chat (Lobotomy Labs speech-to-text and text-to-speech). The session is the same API session a key opens (`gpt-live-1.1`, the API voices such as `cedar` and `marin`, the same `session.*` data-channel events, client delegation); your Lobotomy Labs login stays on the machine, as a key would. Hanging up stops your microphone and the voice at once, tells the session to close, and asks the gateway once to end it, with the Lobotomy Labs login that opened the call (so switching Lobotomy Labs accounts mid-call still closes it). A close the gateway does not confirm is not retried: the gateway settles unclosed sessions itself within about five minutes, so a missed close costs at most a few minutes of billing. An expired Lobotomy Labs login is shown as one that refreshes when a call starts (status never refreshes it); the call refreshes it and, if the account turns out to have no paid access, says so. There is no fixed session cap while your credits last, but model provider ends any single session after 2 hours.
 
-When the gateway refuses the call, the notice says why: **402**, you are out of Nous credits (top up, or add an OpenAI key); **403**, the account has no paid access (free accounts cannot use it); **429**, too many live calls are open on your account. The status route reports `credentials.nous` (a paid Nous account can run GPT-Live) and `source: "Nous subscription"` when the next call would use it, never the token.
+When the gateway refuses the call, the notice says why: **402**, you are out of Lobotomy Labs credits (top up, or add an model provider key); **403**, the account has no paid access (free accounts cannot use it); **429**, too many live calls are open on your account. The status route reports `credentials.nous` (a paid Lobotomy Labs account can run model-Live) and `source: "Lobotomy Labs subscription"` when the next call would use it, never the token.
 
-Not supported in these modes: the Nous-managed audio proxy for speech-to-text and text-to-speech (GPT-Live on Nous credits uses its own gateway route), the CLI/TUI (`/voice` keeps the chained loop), and the `tts` tool (it keeps using `tts.provider`).
+Not supported in these modes: the Lobotomy Labs-managed audio proxy for speech-to-text and text-to-speech (model-Live on Lobotomy Labs credits uses its own gateway route), the CLI/TUI (`/voice` keeps the chained loop), and the `tts` tool (it keeps using `tts.provider`).
 
 ### Voice chat model
 
-Spoken turns can run on a different (usually faster) model than the one you type to. Set the `voice_chat` auxiliary slot, in Settings → Models → Auxiliary models on Desktop, in `hermes model` → Auxiliary models, or in config.yaml:
+Spoken turns can run on a different (usually faster) model than the one you type to. Set the `voice_chat` auxiliary slot, in Settings → Models → Auxiliary models on Desktop, in `lobotomy model` → Auxiliary models, or in config.yaml:
 
 ```yaml
 auxiliary:
@@ -365,9 +365,9 @@ auxiliary:
     reasoning_effort: none        # default: reasoning off on voice turns ("" = the session's)
 ```
 
-Reasoning is off on voice turns by default, also when the slot is left on `auto` and the session's model answers: a fast spoken reply matters more than a thought-through one. A model that cannot switch reasoning off (gpt-6-astra, mandatory-thinking Claude, routes whose catalog marks it mandatory) gets its lowest accepted level instead, and a route that rejects the disable at runtime is remembered for the next voice turn. When GPT-Live, Grok Voice or Gemini Live hands a task to Hermes, that delegation runs with the same effort on the session's own model (never the voice chat model). The next typed turn sends the session's effort again.
+Reasoning is off on voice turns by default, also when the slot is left on `auto` and the session's model answers: a fast spoken reply matters more than a thought-through one. A model that cannot switch reasoning off (gpt-6-astra, mandatory-thinking model, routes whose catalog marks it mandatory) gets its lowest accepted level instead, and a route that rejects the disable at runtime is remembered for the next voice turn. When model-Live, Grok Voice or Gemini Live hands a task to Lobotomy Labs, that delegation runs with the same effort on the session's own model (never the voice chat model). The next typed turn sends the session's effort again.
 
-The cost: on native Anthropic, voice and typed turns with different thinking settings use different message-cache namespaces, so each switch rewrites the conversation prefix. Set any level, or `""` to inherit the session's thinking on voice turns and delegations (one cache namespace, slower replies).
+The cost: on native model provider, voice and typed turns with different thinking settings use different message-cache namespaces, so each switch rewrites the conversation prefix. Set any level, or `""` to inherit the session's thinking on voice turns and delegations (one cache namespace, slower replies).
 
 It applies to every chained voice turn: CLI and TUI voice mode, the Desktop voice conversation, and voice notes on messaging platforms. The voice turn has the full toolset; only the model answering it changes. The next typed message goes back to the session's model, and so do memory and skill reviews after the turn. Usage is recorded under the `voice_chat` task, so the session keeps the model you picked as its own.
 
@@ -382,7 +382,7 @@ You can interrupt the agent at ANY point in its turn — the microphone stays li
 - **Type or press the record key** — sending a new message or hitting the push-to-talk key stops playback instantly on every surface.
 - **Say "stop"** — the stop phrase works in both phases: mid-generation it interrupts the turn AND ends the voice chat; mid-playback it cuts the speech and ends the chat.
 
-Tuning (config.yaml): `voice.barge_in: false` disables it; `voice.barge_in_threshold_multiplier` (default `3.0`) scales the speech trigger over the quiet-room floor — lower is more sensitive; the desktop app also scales its playback-phase trigger by it, so a quiet Bluetooth headset that can't interrupt a reply can use e.g. `1.5`; `voice.barge_in_grace_seconds` (default `0.5`) suppresses trips right after playback starts. Set `HERMES_VOICE_DEBUG=1` to stream per-block VAD diagnostics (calibrated floor, RMS, trip decisions) to stderr for live tuning.
+Tuning (config.yaml): `voice.barge_in: false` disables it; `voice.barge_in_threshold_multiplier` (default `3.0`) scales the speech trigger over the quiet-room floor — lower is more sensitive; the desktop app also scales its playback-phase trigger by it, so a quiet Bluetooth headset that can't interrupt a reply can use e.g. `1.5`; `voice.barge_in_grace_seconds` (default `0.5`) suppresses trips right after playback starts. Set `LOBOTOMY_VOICE_DEBUG=1` to stream per-block VAD diagnostics (calibrated floor, RMS, trip decisions) to stderr for live tuning.
 
 The agent **knows** it was interrupted: the next message carries a short note telling the model its spoken reply was cut off, so it can react naturally ("rude!") or pick up where it left off instead of being oblivious.
 
@@ -401,8 +401,8 @@ If you haven't set up your messaging bots yet, see the platform-specific guides:
 Start the gateway to connect to your messaging platforms:
 
 ```bash
-hermes gateway        # Start the gateway (connects to configured platforms)
-hermes gateway setup  # Interactive setup wizard for first-time configuration
+lobotomy gateway        # Start the gateway (connects to configured platforms)
+lobotomy gateway setup  # Interactive setup wizard for first-time configuration
 ```
 
 ### Discord: Channels vs DMs
@@ -416,10 +416,10 @@ The bot supports two interaction modes on Discord:
 
 **DM (recommended for personal use):** Just open a DM with the bot and type — no @mention needed. Voice replies and all commands work the same as in channels.
 
-**Server channels:** The bot only responds when you @mention it (e.g. `@hermesbyt4 hello`). Make sure you select the **bot user** from the mention popup, not the role with the same name.
+**Server channels:** The bot only responds when you @mention it (e.g. `@lobotomybyt4 hello`). Make sure you select the **bot user** from the mention popup, not the role with the same name.
 
 :::tip
-To disable the mention requirement in server channels, add to `~/.hermes/.env`:
+To disable the mention requirement in server channels, add to `~/.lobotomy/.env`:
 ```bash
 DISCORD_REQUIRE_MENTION=false
 ```
@@ -530,7 +530,7 @@ The bot auto-loads the codec from:
 #### 4. Environment Variables
 
 ```bash
-# ~/.hermes/.env
+# ~/.lobotomy/.env
 
 # Discord bot (already configured for text)
 DISCORD_BOT_TOKEN=your-bot-token
@@ -541,13 +541,13 @@ DISCORD_ALLOWED_USERS=your-user-id
 
 # TTS — optional. Edge TTS and NeuTTS need no key.
 # ELEVENLABS_API_KEY=***      # Premium quality
-# VOICE_TOOLS_OPENAI_KEY=***  # OpenAI TTS / Whisper
+# VOICE_TOOLS_OPENAI_KEY=***  # model provider TTS / Whisper
 ```
 
 ### Start the Gateway
 
 ```bash
-hermes gateway        # Start with existing configuration
+lobotomy gateway        # Start with existing configuration
 ```
 
 The bot should come online in Discord within a few seconds.
@@ -573,24 +573,24 @@ When the bot joins a voice channel, it:
 
 1. **Listens** to each user's audio stream independently
 2. **Detects silence** — 1.5s of silence after at least 0.5s of speech triggers processing
-3. **Transcribes** the audio via Whisper STT (local, Groq, or OpenAI)
+3. **Transcribes** the audio via Whisper STT (local, Groq, or model provider)
 4. **Processes** through the full agent pipeline (session, tools, memory)
 5. **Speaks** the reply back in the voice channel via TTS
 
 ### Grok Voice in voice channels
 
-With `voice.grok_live.discord: true`, `/voice join` puts Grok Voice in the call instead of the record → STT → agent → TTS loop: it converses in the channel and hands real work to Hermes as turns in the bound text channel's session, then says Hermes' answer. The join reply names the pipeline that engaged, and a call that loses Grok Voice for good falls back to classic transcription with a note in the text channel.
+With `voice.grok_live.discord: true`, `/voice join` puts Grok Voice in the call instead of the record → STT → agent → TTS loop: it converses in the channel and hands real work to Lobotomy Labs as turns in the bound text channel's session, then says Lobotomy Labs' answer. The join reply names the pipeline that engaged, and a call that loses Grok Voice for good falls back to classic transcription with a note in the text channel.
 
 ```yaml
 voice:
   grok_live:
     discord: true
     require_wake_name: auto      # auto: with 2+ people in the call, start or end with a wake name
-    wake_names: []               # extra names; the bot's own name and "Hermes" always count
-    discord_text_mirror: false   # true: also post Hermes' answers to the text channel
+    wake_names: []               # extra names; the bot's own name and "Lobotomy Labs" always count
+    discord_text_mirror: false   # true: also post Lobotomy Labs' answers to the text channel
 ```
 
-With two or more people in the channel, only an utterance that starts or ends with a wake name ("Hermes, check the build") can start work, so a side conversation never does. Hand-offs are voice-only by default (no `[Voice]` echo, no tool-progress bubbles in the text channel); the session history keeps the full text either way. The voice needs the voice mixer, which is installed for the call automatically, and an xAI credential on the gateway host.
+With two or more people in the channel, only an utterance that starts or ends with a wake name ("Lobotomy Labs, check the build") can start work, so a side conversation never does. Hand-offs are voice-only by default (no `[Voice]` echo, no tool-progress bubbles in the text channel); the session history keeps the full text either way. The voice needs the voice mixer, which is installed for the call automatically, and an xAI credential on the gateway host.
 
 ### Text Channel Integration
 
@@ -610,7 +610,7 @@ The bot automatically pauses its audio listener while playing TTS replies, preve
 Only users allowed by `DISCORD_ALLOWED_USERS` or `DISCORD_ALLOWED_ROLES` can interact via voice; a role is checked for the speaker each time they talk. Other users' audio is silently ignored.
 
 ```bash
-# ~/.hermes/.env
+# ~/.lobotomy/.env
 DISCORD_ALLOWED_USERS=284102345871466496
 ```
 
@@ -654,9 +654,9 @@ stt:
   language: "en"                     # global hint for every provider; set "" to auto-detect
   local:
     model: "base"                    # tiny, base, small, medium, large-v3, turbo
-    language: ""                     # optional ISO-639-1 hint; blank = stt.language, then HERMES_LOCAL_STT_LANGUAGE, then auto-detect
+    language: ""                     # optional ISO-639-1 hint; blank = stt.language, then LOBOTOMY_LOCAL_STT_LANGUAGE, then auto-detect
   groq:
-    language: ""                     # optional ISO-639-1 hint; blank = stt.language, then HERMES_LOCAL_STT_LANGUAGE, then auto-detect
+    language: ""                     # optional ISO-639-1 hint; blank = stt.language, then LOBOTOMY_LOCAL_STT_LANGUAGE, then auto-detect
   elevenlabs:
     model_id: "scribe_v2"            # scribe_v2 | scribe_v1
     language_code: ""                # ISO-639-3 hint ("eng", "spa"); blank = stt.language
@@ -674,14 +674,14 @@ tts:
     model_id: "eleven_multilingual_v2"   # or eleven_v3, eleven_flash_v2_5, ... (Desktop Settings → Voice accepts any model id)
   openai:
     model: "gpt-4o-mini-tts"
-    voice: ""                      # unset: marin (gpt-*-tts on OpenAI / Nous), alloy (tts-1, custom base_url)
+    voice: ""                      # unset: marin (gpt-*-tts on model provider / Lobotomy Labs), alloy (tts-1, custom base_url)
     instructions: "Speak warmly and conversationally, at a natural, relaxed pace."  # gpt-*-tts models only
-    base_url: "https://api.openai.com/v1"  # optional: override for self-hosted or OpenAI-compatible endpoints
+    base_url: "https://api.openai.com/v1"  # optional: override for self-hosted or provider-compatible endpoints
     # The `text_to_speech` tool accepts an optional per-call `instructions`
     # argument (tone, emotion, pacing, accent, whispering) that is forwarded
-    # to `gpt-4o-mini-tts` and to OpenAI-compatible voice-design servers
-    # (e.g. Qwen3-TTS-VoiceDesign via oMLX). See OpenAI's voice-design guide:
-    # https://platform.openai.com/docs/guides/text-to-speech
+    # to `gpt-4o-mini-tts` and to provider-compatible voice-design servers
+    # (e.g. Qwen3-TTS-VoiceDesign via oMLX). See model provider's voice-design guide:
+    # https://github.com/Lobotomy-Labs/docs/guides/text-to-speech
   neutts:
     ref_audio: ''
     ref_text: ''
@@ -700,17 +700,17 @@ Blank provider language settings inherit the global `stt.language` value (defaul
 # Speech-to-Text providers (local needs no key)
 # PM prepares local Faster-Whisper on supported targets; no STT API key is needed.
 GROQ_API_KEY=...                    # Groq Whisper (fast, free tier)
-VOICE_TOOLS_OPENAI_KEY=...         # OpenAI Whisper (paid)
+VOICE_TOOLS_OPENAI_KEY=...         # model provider Whisper (paid)
 
 # STT advanced overrides (optional)
 STT_GROQ_MODEL=whisper-large-v3-turbo    # Override default Groq STT model
-STT_OPENAI_MODEL=whisper-1               # Override default OpenAI STT model
+STT_OPENAI_MODEL=whisper-1               # Override default model provider STT model
 GROQ_BASE_URL=https://api.groq.com/openai/v1     # Custom Groq endpoint
-STT_OPENAI_BASE_URL=https://api.openai.com/v1    # Custom OpenAI STT endpoint
+STT_OPENAI_BASE_URL=https://api.openai.com/v1    # Custom model provider STT endpoint
 
 # Text-to-Speech providers (Edge TTS and NeuTTS need no key)
 ELEVENLABS_API_KEY=***             # ElevenLabs (premium quality)
-# VOICE_TOOLS_OPENAI_KEY above also enables OpenAI TTS
+# VOICE_TOOLS_OPENAI_KEY above also enables model provider TTS
 
 # Discord voice channel
 DISCORD_BOT_TOKEN=...
@@ -726,9 +726,9 @@ DISCORD_ALLOWED_USERS=...
 | **Local** | `large-v3` | Slow | Best | Free | No |
 | **Groq** | `whisper-large-v3-turbo` | Very fast (~0.5s) | Good | Free tier | Yes |
 | **Groq** | `whisper-large-v3` | Fast (~1s) | Better | Free tier | Yes |
-| **OpenAI** | `whisper-1` | Fast (~1s) | Good | Paid | Yes |
-| **OpenAI** | `gpt-4o-transcribe` | Medium (~2s) | Best | Paid | Yes |
-| **OpenAI** | `gpt-transcribe` | Fast | Best | Paid ($0.0045/min) | Yes |
+| **model provider** | `whisper-1` | Fast (~1s) | Good | Paid | Yes |
+| **model provider** | `gpt-4o-transcribe` | Medium (~2s) | Best | Paid | Yes |
+| **model provider** | `gpt-transcribe` | Fast | Best | Paid ($0.0045/min) | Yes |
 | **Mistral** | `voxtral-mini-latest` | Fast | Good | Paid | Yes |
 | **xAI** | `grok-voice-transcribe-2.0` | Fast | Best | Paid ($0.10/hr batch) | Yes |
 
@@ -736,7 +736,7 @@ Provider priority (automatic fallback): **local** > **groq** > **openai**
 
 ### Long recordings and upload limits
 
-Cloud providers cap a single request: OpenAI and Groq accept 25 MB, Mistral 500 MB (60 minutes), xAI 500 MB, Gemini 70 MB and ElevenLabs just under 5 GB. Some OpenAI models also have a practical length limit per request: about 7.5 minutes for `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` (their 2,000-token output ceiling) and 10 minutes for `whisper-1` (so each request finishes inside the default 60 s timeout). When a voice note, audio attachment or voice-mode recording is over the active provider's limit, Hermes first re-encodes it to compact 16 kHz mono AAC, which fits most recordings into one request. If it is still too large, Hermes splits it at pauses, transcribes the pieces in order and joins the text. Local providers have no upload limit and are never split. ffmpeg is required for both steps.
+Cloud providers cap a single request: model provider and Groq accept 25 MB, Mistral 500 MB (60 minutes), xAI 500 MB, Gemini 70 MB and ElevenLabs just under 5 GB. Some model provider models also have a practical length limit per request: about 7.5 minutes for `gpt-4o-transcribe` and `gpt-4o-mini-transcribe` (their 2,000-token output ceiling) and 10 minutes for `whisper-1` (so each request finishes inside the default 60 s timeout). When a voice note, audio attachment or voice-mode recording is over the active provider's limit, Lobotomy Labs first re-encodes it to compact 16 kHz mono AAC, which fits most recordings into one request. If it is still too large, Lobotomy Labs splits it at pauses, transcribes the pieces in order and joins the text. Local providers have no upload limit and are never split. ffmpeg is required for both steps.
 
 ### TTS Provider Comparison
 
@@ -744,7 +744,7 @@ Cloud providers cap a single request: OpenAI and Groq accept 25 MB, Mistral 500 
 |----------|---------|------|---------|-------------|
 | **Edge TTS** | Good | Free | ~1s | No |
 | **ElevenLabs** | Excellent | Paid | ~2s | Yes |
-| **OpenAI TTS** | Good | Paid | ~1.5s | Yes |
+| **model provider TTS** | Good | Paid | ~1.5s | Yes |
 | **NeuTTS** | Good | Free | Depends on CPU/GPU | No |
 
 NeuTTS uses the `tts.neutts` config block above.
@@ -752,7 +752,7 @@ NeuTTS uses the `tts.neutts` config block above.
 For `openai`, the `text_to_speech` tool accepts an optional `instructions`
 argument that unlocks `gpt-4o-mini-tts`'s voice-design capability (tone,
 emotion, pacing, accent, whispering). The same field also routes to
-OpenAI-compatible voice-design servers mounted via `tts.openai.base_url`
+provider-compatible voice-design servers mounted via `tts.openai.base_url`
 (e.g. Qwen3-TTS-VoiceDesign via oMLX).
 
 ---
@@ -768,7 +768,7 @@ brew install portaudio    # macOS
 sudo apt install portaudio19-dev  # Ubuntu
 ```
 
-If you are running Hermes inside Docker on a Linux desktop, the container also needs access to your host audio socket. See the [Docker audio bridge](../docker.md#optional-linux-desktop-audio-bridge) notes for a PulseAudio/PipeWire-compatible setup.
+If you are running Lobotomy Labs inside Docker on a Linux desktop, the container also needs access to your host audio socket. See the [Docker audio bridge](../docker.md#optional-linux-desktop-audio-bridge) notes for a PulseAudio/PipeWire-compatible setup.
 
 ### Bot doesn't respond in Discord server channels
 
@@ -776,7 +776,7 @@ The bot requires an @mention by default in server channels. Make sure you:
 
 1. Type `@` and select the **bot user** (with the #discriminator), not the **role** with the same name
 2. Or use DMs instead — no mention needed
-3. Or set `DISCORD_REQUIRE_MENTION=false` in `~/.hermes/.env`
+3. Or set `DISCORD_REQUIRE_MENTION=false` in `~/.lobotomy/.env`
 
 ### Bot joins VC but doesn't hear me
 
@@ -788,7 +788,7 @@ The bot requires an @mention by default in server channels. Make sure you:
 
 - Verify STT is available: install `faster-whisper` (no key needed) or set `GROQ_API_KEY` / `VOICE_TOOLS_OPENAI_KEY`
 - Check the LLM model is configured and accessible
-- Review gateway logs: `tail -f ~/.hermes/logs/gateway.log`
+- Review gateway logs: `tail -f ~/.lobotomy/logs/gateway.log`
 
 ### Bot responds in text but not in voice channel
 

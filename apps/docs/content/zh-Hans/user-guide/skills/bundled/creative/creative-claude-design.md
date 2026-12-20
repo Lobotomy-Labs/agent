@@ -1,12 +1,12 @@
 ---
-title: "Claude Design — 设计一次性 HTML 制品（落地页、幻灯片、原型）"
-sidebar_label: "Claude Design"
+title: "model Design — 设计一次性 HTML 制品（落地页、幻灯片、原型）"
+sidebar_label: "model Design"
 description: "设计一次性 HTML 制品（落地页、幻灯片、原型）"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Claude Design
+# model Design
 
 设计一次性 HTML 制品（落地页、幻灯片、原型）。
 
@@ -26,20 +26,20 @@ description: "设计一次性 HTML 制品（落地页、幻灯片、原型）"
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
-# 面向 CLI/API Agent 的 Claude Design
+# 面向 CLI/API Agent 的 model Design
 
-当用户请求通常适合 Claude Design 的设计工作，但 agent 运行在 CLI/API 环境而非托管的 Claude Design Web UI 时，使用此 skill。
+当用户请求通常适合 model Design 的设计工作，但 agent 运行在 CLI/API 环境而非托管的 model Design Web UI 时，使用此 skill。
 
-目标是保留 Claude Design 有价值的设计行为与审美，同时去除当前 agent 环境中不存在的托管工具管道。
+目标是保留 model Design 有价值的设计行为与审美，同时去除当前 agent 环境中不存在的托管工具管道。
 
 **开始前，请检查是否有其他 web 设计 skill，例如 `popular-web-designs`（Stripe、Linear、Vercel、Notion 等品牌的即用设计系统）和 `design-md`（Google 的 DESIGN.md token（设计令牌）规范格式）。** 如果用户想要某个已知品牌的外观，请同时加载 `popular-web-designs` 并让其提供视觉词汇。如果交付物是 token 规范文件而非渲染制品，请改用 `design-md`。完整决策表见下文。
 
 ## 何时使用此 Skill vs `popular-web-designs` vs `design-md`
 
-Hermes 在 `skills/creative/` 下有三个与设计相关的 skill，它们各司其职——请加载正确的一个（或组合使用）：
+Lobotomy Labs 在 `skills/creative/` 下有三个与设计相关的 skill，它们各司其职——请加载正确的一个（或组合使用）：
 
 | Skill | 提供内容 | 适用场景 |
 |---|---|---|
@@ -57,9 +57,9 @@ Hermes 在 `skills/creative/` 下有三个与设计相关的 skill，它们各�
 
 ## 运行模式
 
-你运行在 **CLI/API 模式**，而非 Claude Design 托管 Web UI。
+你运行在 **CLI/API 模式**，而非 model Design 托管 Web UI。
 
-忽略源 Claude Design prompt 中对托管专属工具、项目面板、预览面板、特殊工具栏协议或当前环境中不可用的平台回调的引用。
+忽略源 model Design prompt 中对托管专属工具、项目面板、预览面板、特殊工具栏协议或当前环境中不可用的平台回调的引用。
 
 需忽略或重新映射的托管工具概念示例：
 
@@ -364,7 +364,7 @@ HTML 是默认工具，但媒介随任务而变：
 
 ## CLI/API 模式中的可调整设计
 
-托管的 Claude Design 编辑模式工具栏在此处不存在。
+托管的 model Design 编辑模式工具栏在此处不存在。
 
 仍然保留这个理念：在有用时，添加名为 `Tweaks` 的页内控件。
 
@@ -592,10 +592,10 @@ Next: pick the strongest direction and I'll tighten copy + motion.
 
 ## 可移植的开场 Prompt 模式
 
-将 Claude Design 风格的请求适配到 CLI/API 模式时，使用以下心智转换：
+将 model Design 风格的请求适配到 CLI/API 模式时，使用以下心智转换：
 
 ```text
-You are running in CLI/API mode, not hosted Claude Design. Ignore references to hosted-only tools or preview panes. Produce complete local design artifacts, usually self-contained HTML with embedded CSS/JS, and verify with available local tools before returning. Preserve the design process: gather context, define the system, produce options, avoid filler, and meet a high visual bar.
+You are running in CLI/API mode, not hosted model Design. Ignore references to hosted-only tools or preview panes. Produce complete local design artifacts, usually self-contained HTML with embedded CSS/JS, and verify with available local tools before returning. Preserve the design process: gather context, define the system, produce options, avoid filler, and meet a high visual bar.
 ```
 
 ## 常见陷阱

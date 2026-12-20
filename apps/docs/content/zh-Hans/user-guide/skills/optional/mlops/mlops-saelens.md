@@ -14,7 +14,7 @@ description: "提供使用 SAELens 训练和分析稀疏自编码器（SAE）的
 
 | | |
 |---|---|
-| 来源 | 可选 — 通过 `hermes skills install official/mlops/saelens` 安装 |
+| 来源 | 可选 — 通过 `lobotomy skills install official/mlops/saelens` 安装 |
 | 路径 | `optional-skills/mlops/saelens` |
 | 版本 | `1.0.0` |
 | 作者 | Orchestra Research |
@@ -26,12 +26,12 @@ description: "提供使用 SAELens 训练和分析稀疏自编码器（SAE）的
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发该 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发该 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
 # SAELens：用于机制可解释性的稀疏自编码器
 
-SAELens 是训练和分析稀疏自编码器（SAE）的主要库。SAE 是一种将多义性神经网络激活分解为稀疏、可解释特征的技术，基于 Anthropic 在单义性方面的开创性研究。
+SAELens 是训练和分析稀疏自编码器（SAE）的主要库。SAE 是一种将多义性神经网络激活分解为稀疏、可解释特征的技术，基于 model provider 在单义性方面的开创性研究。
 
 **GitHub**：[jbloomAus/SAELens](https://github.com/jbloomAus/SAELens)（1,100+ stars）
 
@@ -78,7 +78,7 @@ Input Activation → Encoder → Sparse Features → Decoder → Reconstructed A
 
 **损失函数**：`MSE(original, reconstructed) + L1_coefficient × L1(features)`
 
-### 关键验证（Anthropic 研究）
+### 关键验证（model provider 研究）
 
 在《Towards Monosemanticity》中，人工评估者发现 **70% 的 SAE 特征具有真正的可解释性**。发现的特征包括：
 - DNA 序列、法律语言、HTTP 请求
@@ -125,7 +125,7 @@ reconstruction_error = (activations - reconstructed).norm()
 
 | Release | 模型 | 层 |
 |---------|-------|--------|
-| `gpt2-small-res-jb` | GPT-2 Small | 多个残差流 |
+| `gpt2-small-res-jb` | model-2 Small | 多个残差流 |
 | `gemma-2b-res` | Gemma 2B | 残差流 |
 | HuggingFace 上的各类 SAE | 搜索标签 `saelens` | 各种 |
 
@@ -369,9 +369,9 @@ cfg = LanguageModelSAERunnerConfig(
 
 | 文件 | 内容 |
 |------|----------|
-| [references/README.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/README.md) | 概述与快速入门指南 |
-| [references/api.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/api.md) | SAE、TrainingSAE、配置的完整 API 参考 |
-| [references/tutorials.md](https://github.com/NousResearch/hermes-agent/blob/main/optional-skills/mlops/saelens/references/tutorials.md) | 训练、分析、引导的分步教程 |
+| [references/README.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/README.md) | 概述与快速入门指南 |
+| [references/api.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/api.md) | SAE、TrainingSAE、配置的完整 API 参考 |
+| [references/tutorials.md](https://github.com/Lobotomy-Labs/agent/blob/main/optional-skills/mlops/saelens/references/tutorials.md) | 训练、分析、引导的分步教程 |
 
 ## 外部资源
 
@@ -381,8 +381,8 @@ cfg = LanguageModelSAERunnerConfig(
 - [ARENA SAE 课程](https://www.lesswrong.com/posts/LnHowHgmrMbWtpkxx/intro-to-superposition-and-sparse-autoencoders-colab)
 
 ### 论文
-- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) — Anthropic（2023）
-- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) — Anthropic（2024）
+- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) — model provider（2023）
+- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) — model provider（2024）
 - [Sparse Autoencoders Find Highly Interpretable Features](https://arxiv.org/abs/2309.08600) — Cunningham et al.（ICLR 2024）
 
 ### 官方文档

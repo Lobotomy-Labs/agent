@@ -17,7 +17,7 @@ from gateway.relay.descriptor import CapabilityDescriptor
 
 
 class _Transport:
-    _identities = [('slack', 'hermes')]
+    _identities = [('slack', 'lobotomy')]
 
     def __init__(self):
         self.frames = []

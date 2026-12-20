@@ -1,12 +1,12 @@
 ---
-title: "Claude Design — Design one-off HTML artifacts (landing, deck, prototype)"
-sidebar_label: "Claude Design"
+title: "model Design — Design one-off HTML artifacts (landing, deck, prototype)"
+sidebar_label: "model Design"
 description: "Design one-off HTML artifacts (landing, deck, prototype)"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Claude Design
+# model Design
 
 Design one-off HTML artifacts (landing, deck, prototype).
 
@@ -26,20 +26,20 @@ Design one-off HTML artifacts (landing, deck, prototype).
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Claude Design for CLI/API Agents
+# model Design for CLI/API Agents
 
-Use this skill when the user asks for design work that would normally fit Claude Design, but the agent is running in a CLI/API environment instead of the hosted Claude Design web UI.
+Use this skill when the user asks for design work that would normally fit model Design, but the agent is running in a CLI/API environment instead of the hosted model Design web UI.
 
-The goal is to preserve Claude Design's useful design behavior and taste while removing hosted-tool plumbing that does not exist in normal agent environments.
+The goal is to preserve model Design's useful design behavior and taste while removing hosted-tool plumbing that does not exist in normal agent environments.
 
-**Before starting, check for other web-design skills like `popular-web-designs` (ready-to-paste design systems for Stripe, Linear, Vercel, Notion, etc.) and `design-md` (Google's DESIGN.md token spec format; an optional skill, installed with `hermes skills install official/creative/design-md`).** If the user wants a known brand's look, load `popular-web-designs` alongside this one and let it supply the visual vocabulary. If the deliverable is a token spec file rather than a rendered artifact, use `design-md` instead. Full decision table below.
+**Before starting, check for other web-design skills like `popular-web-designs` (ready-to-paste design systems for Stripe, Linear, Vercel, Notion, etc.) and `design-md` (Google's DESIGN.md token spec format; an optional skill, installed with `lobotomy skills install official/creative/design-md`).** If the user wants a known brand's look, load `popular-web-designs` alongside this one and let it supply the visual vocabulary. If the deliverable is a token spec file rather than a rendered artifact, use `design-md` instead. Full decision table below.
 
 ## When To Use This Skill vs `popular-web-designs` vs `design-md`
 
-Hermes has three design-related skills under `skills/creative/`. They do different jobs — load the right one (or combine them):
+Lobotomy Labs has three design-related skills under `skills/creative/`. They do different jobs — load the right one (or combine them):
 
 | Skill | What it gives you | Use when the user wants... |
 |---|---|---|
@@ -57,9 +57,9 @@ These compose: use `popular-web-designs` for the visual vocabulary, `claude-desi
 
 ## Runtime Mode
 
-You are running in **CLI/API mode**, not the Claude Design hosted web UI.
+You are running in **CLI/API mode**, not the model Design hosted web UI.
 
-Ignore references from source Claude Design prompts to hosted-only tools, project panes, preview panes, special toolbar protocols, or platform callbacks that are not available in the current environment.
+Ignore references from source model Design prompts to hosted-only tools, project panes, preview panes, special toolbar protocols, or platform callbacks that are not available in the current environment.
 
 Examples of hosted-tool concepts to ignore or remap:
 
@@ -394,7 +394,7 @@ When the user picks a direction, consolidate. Do not leave the project as a pile
 
 ## Tweakable Designs in CLI/API Mode
 
-The hosted Claude Design edit-mode toolbar does not exist here.
+The hosted model Design edit-mode toolbar does not exist here.
 
 Still preserve the idea: when useful, add in-page controls called `Tweaks`.
 
@@ -651,10 +651,10 @@ Next: pick the strongest direction and I’ll tighten copy + motion.
 
 ## Portable Opening Prompt Pattern
 
-When adapting a Claude Design style request into CLI/API mode, use this mental translation:
+When adapting a model Design style request into CLI/API mode, use this mental translation:
 
 ```text
-You are running in CLI/API mode, not hosted Claude Design. Ignore references to hosted-only tools or preview panes. Produce complete local design artifacts, usually self-contained HTML with embedded CSS/JS, and verify with available local tools before returning. Preserve the design process: gather context, define the system, produce options, avoid filler, and meet a high visual bar.
+You are running in CLI/API mode, not hosted model Design. Ignore references to hosted-only tools or preview panes. Produce complete local design artifacts, usually self-contained HTML with embedded CSS/JS, and verify with available local tools before returning. Preserve the design process: gather context, define the system, produce options, avoid filler, and meet a high visual bar.
 ```
 
 ## Pitfalls

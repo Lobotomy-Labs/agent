@@ -5,10 +5,10 @@ import type {
   ConnectorErrorReason,
   RpcMethods,
   ToolsChange
-} from '@hermes/shared'
-import { JsonRpcGatewayError } from '@hermes/shared'
+} from '@lobotomy/shared'
+import { JsonRpcGatewayError } from '@lobotomy/shared'
 
-import { getApiRequestConnection, type ProfileScope } from '@/hermes'
+import { getApiRequestConnection, type ProfileScope } from '@/lobotomy'
 import { requestGatewayForAgent } from '@/store/gateway'
 
 export type { ConnectorErrorReason }

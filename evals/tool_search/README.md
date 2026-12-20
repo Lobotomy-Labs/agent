@@ -1,6 +1,6 @@
 # Tool Search live test harness
 
-Runs five scenarios against a real model (Claude Haiku 4.5 via OpenRouter) to
+Runs five scenarios against a real model (model Haiku 4.5 via OpenRouter) to
 verify that the bridge tools work end-to-end. Records transcripts in
 `evals/tool_search/out/`.
 
@@ -12,7 +12,7 @@ python3 evals/tool_search/tool_search_livetest.py        # runs all 5 scenarios 
 python3 evals/tool_search/analyze_livetest.py            # side-by-side report
 ```
 
-Requires `OPENROUTER_API_KEY` set or present in `~/.hermes/.env`.
+Requires `OPENROUTER_API_KEY` set or present in `~/.lobotomy/.env`.
 
 ## What it verifies
 

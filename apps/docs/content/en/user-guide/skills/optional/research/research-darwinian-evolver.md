@@ -14,10 +14,10 @@ Evolve prompts/regex/SQL/code with Imbue's evolution loop.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/research/darwinian-evolver` |
+| Source | Optional — install with `lobotomy skills install official/research/darwinian-evolver` |
 | Path | `optional-skills/research/darwinian-evolver` |
 | Version | `0.1.0` |
-| Author | Bihruze (Asahi0x), Hermes Agent |
+| Author | Bihruze (Asahi0x), Lobotomy Labs Agent |
 | License | MIT |
 | Platforms | linux, macos |
 | Tags | `evolution`, `optimization`, `prompt-engineering`, `research` |
@@ -26,7 +26,7 @@ Evolve prompts/regex/SQL/code with Imbue's evolution loop.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # Darwinian Evolver
@@ -41,7 +41,7 @@ and drives the loop via the upstream CLI or a small custom Python driver.
 
 **License:** the upstream tool is **AGPL-3.0**. The skill ONLY ever invokes it
 via the upstream CLI or a `subprocess`/`uv run` call (mere aggregation). Do NOT
-import upstream classes into Hermes itself.
+import upstream classes into Lobotomy Labs itself.
 
 ## When to Use
 
@@ -51,7 +51,7 @@ import upstream classes into Hermes itself.
   metric) AND a starting candidate (organism). If you don't have a scorer, stop
   and define one first — that's the hard part.
 - Cost is OK: a typical run is 50–500 LLM calls. On gpt-4o-mini that's pennies;
-  on Claude Sonnet it can be a few dollars.
+  on model Sonnet it can be a few dollars.
 
 Do **not** use this when:
 - The optimization target is differentiable (use gradient descent / DSPy).
@@ -65,15 +65,15 @@ Do **not** use this when:
 - One of: `OPENROUTER_API_KEY`, `ANTHROPIC_API_KEY`, or `OPENAI_API_KEY`
 
 The skill ships a small `parrot_openrouter.py` driver that uses `OPENROUTER_API_KEY`
-via the OpenAI SDK, so any model on OpenRouter works. The upstream CLI itself
-hardcodes Anthropic and needs `ANTHROPIC_API_KEY`.
+via the model provider SDK, so any model on OpenRouter works. The upstream CLI itself
+hardcodes model provider and needs `ANTHROPIC_API_KEY`.
 
 ## Install (One-Time)
 
 Run via the `terminal` tool:
 
 ```bash
-mkdir -p ~/.hermes/cache/darwinian-evolver && cd ~/.hermes/cache/darwinian-evolver
+mkdir -p ~/.lobotomy/cache/darwinian-evolver && cd ~/.lobotomy/cache/darwinian-evolver
 [ -d darwinian_evolver ] || git clone --depth 1 https://github.com/imbue-ai/darwinian_evolver.git
 cd darwinian_evolver && uv sync
 ```
@@ -81,7 +81,7 @@ cd darwinian_evolver && uv sync
 Verify:
 
 ```bash
-cd ~/.hermes/cache/darwinian-evolver/darwinian_evolver \
+cd ~/.lobotomy/cache/darwinian-evolver/darwinian_evolver \
   && uv run darwinian_evolver --help | head -5
 ```
 
@@ -90,43 +90,43 @@ cd ~/.hermes/cache/darwinian-evolver/darwinian_evolver \
 Tiny smoke test (requires `ANTHROPIC_API_KEY`):
 
 ```bash
-cd ~/.hermes/cache/darwinian-evolver/darwinian_evolver
+cd ~/.lobotomy/cache/darwinian-evolver/darwinian_evolver
 uv run darwinian_evolver parrot \
   --num_iterations 2 \
   --num_parents_per_iteration 2 \
   --mutator_concurrency 2 --evaluator_concurrency 2 \
-  --output_dir ~/.hermes/cache/scratch/parrot_demo
+  --output_dir ~/.lobotomy/cache/scratch/parrot_demo
 ```
 
 Outputs:
-- `~/.hermes/cache/scratch/parrot_demo/snapshots/iteration_N.pkl` — pickled population per iteration
-- `~/.hermes/cache/scratch/parrot_demo/<jsonl>` — per-iteration JSON log (path printed at end)
+- `~/.lobotomy/cache/scratch/parrot_demo/snapshots/iteration_N.pkl` — pickled population per iteration
+- `~/.lobotomy/cache/scratch/parrot_demo/<jsonl>` — per-iteration JSON log (path printed at end)
 
-Open `~/.hermes/cache/darwinian-evolver/darwinian_evolver/darwinian_evolver/lineage_visualizer.html`
+Open `~/.lobotomy/cache/darwinian-evolver/darwinian_evolver/darwinian_evolver/lineage_visualizer.html`
 in a browser and load the JSON log to see the evolutionary tree.
 
-## Quick Start — OpenRouter Driver (No Anthropic Key)
+## Quick Start — OpenRouter Driver (No model provider Key)
 
 The skill ships `scripts/parrot_openrouter.py` — same parrot problem, but the
 LLM call goes through OpenRouter so any provider works.
 
 ```bash
 # From wherever the skill is installed:
-SKILL_DIR=~/.hermes/skills/research/darwinian-evolver
-DE_DIR=~/.hermes/cache/darwinian-evolver/darwinian_evolver
+SKILL_DIR=~/.lobotomy/skills/research/darwinian-evolver
+DE_DIR=~/.lobotomy/cache/darwinian-evolver/darwinian_evolver
 
 cd "$DE_DIR" && \
   EVOLVER_MODEL='openai/gpt-4o-mini' \
   uv run --with openai python "$SKILL_DIR/scripts/parrot_openrouter.py" \
     --num_iterations 3 --num_parents_per_iteration 2 \
-    --output_dir ~/.hermes/cache/scratch/parrot_or
+    --output_dir ~/.lobotomy/cache/scratch/parrot_or
 ```
 
 Inspect the result with `scripts/show_snapshot.py`:
 
 ```bash
 uv run --with openai python "$SKILL_DIR/scripts/show_snapshot.py" \
-  ~/.hermes/cache/scratch/parrot_or/snapshots/iteration_3.pkl
+  ~/.lobotomy/cache/scratch/parrot_or/snapshots/iteration_3.pkl
 ```
 
 Expected output: 7 evolved prompt templates ranked by score, with the best
@@ -189,11 +189,11 @@ shipped `scripts/parrot_openrouter.py` is the reference.
    `Organism` class importable under the same dotted path it was pickled at.
 5. **Concurrency defaults are aggressive.** 10/10 will hit rate limits on
    most providers. Start with 2/2.
-6. **CLI is hardcoded to Anthropic.** `uv run darwinian_evolver <problem>`
-   reaches for `ANTHROPIC_API_KEY` and uses Claude Sonnet. To use any other
+6. **CLI is hardcoded to model provider.** `uv run darwinian_evolver <problem>`
+   reaches for `ANTHROPIC_API_KEY` and uses model Sonnet. To use any other
    provider, write a driver like `parrot_openrouter.py`.
-7. **AGPL.** Never `from darwinian_evolver import ...` inside Hermes core.
-   Custom driver scripts under `~/.hermes/skills/...` are user-side and fine.
+7. **AGPL.** Never `from darwinian_evolver import ...` inside Lobotomy Labs core.
+   Custom driver scripts under `~/.lobotomy/skills/...` are user-side and fine.
 8. **No PyPI package.** `pip install darwinian-evolver` will pull the wrong
    thing. Always install from the GitHub repo.
 
@@ -202,7 +202,7 @@ shipped `scripts/parrot_openrouter.py` is the reference.
 After install + a parrot run, exit code 0 from this is sufficient:
 
 ```bash
-DE_DIR=~/.hermes/cache/darwinian-evolver/darwinian_evolver
+DE_DIR=~/.lobotomy/cache/darwinian-evolver/darwinian_evolver
 ls "$DE_DIR/darwinian_evolver/lineage_visualizer.html" >/dev/null && \
 cd "$DE_DIR" && uv run darwinian_evolver --help >/dev/null && \
 echo "darwinian-evolver: OK"

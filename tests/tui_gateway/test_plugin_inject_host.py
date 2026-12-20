@@ -10,19 +10,19 @@ import time
 from types import SimpleNamespace
 from unittest.mock import MagicMock
 
-import hermes_yaml as yaml
+import lobotomy_yaml as yaml
 
-from hermes_cli.plugins import PluginContext, PluginManager, PluginManifest
+from lobotomy_cli.plugins import PluginContext, PluginManager, PluginManifest
 from tui_gateway import server
 
 
 def _write_plugin_config(tmp_path, monkeypatch, entry: dict) -> None:
-    hermes_home = tmp_path / "hermes"
-    hermes_home.mkdir()
-    (hermes_home / "config.yaml").write_text(
+    lobotomy_home = tmp_path / "lobotomy"
+    lobotomy_home.mkdir()
+    (lobotomy_home / "config.yaml").write_text(
         yaml.safe_dump({"plugins": {"entries": {"notify-plugin": entry}}})
     )
-    monkeypatch.setenv("HERMES_HOME", str(hermes_home))
+    monkeypatch.setenv("LOBOTOMY_HOME", str(lobotomy_home))
 
 
 def _context() -> tuple[PluginContext, PluginManager]:

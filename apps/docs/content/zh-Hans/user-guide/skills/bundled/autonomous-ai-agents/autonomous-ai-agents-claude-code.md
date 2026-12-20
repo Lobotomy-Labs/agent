@@ -1,14 +1,14 @@
 ---
-title: "Claude Code — 将编码任务委托给 Claude Code CLI（功能、PR）"
-sidebar_label: "Claude Code"
-description: "将编码任务委托给 Claude Code CLI（功能、PR）"
+title: "coding-agent CLI — 将编码任务委托给 coding-agent CLI CLI（功能、PR）"
+sidebar_label: "coding-agent CLI"
+description: "将编码任务委托给 coding-agent CLI CLI（功能、PR）"
 ---
 
 <!-- This page is auto-generated from the skill's SKILL.md by apps/docs/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. -->
 
-# Claude Code
+# coding-agent CLI
 
-将编码任务委托给 Claude Code CLI（功能、PR）。
+将编码任务委托给 coding-agent CLI CLI（功能、PR）。
 
 ## Skill 元数据
 
@@ -17,21 +17,21 @@ description: "将编码任务委托给 Claude Code CLI（功能、PR）"
 | 来源 | 内置（默认安装） |
 | 路径 | `skills/autonomous-ai-agents/claude-code` |
 | 版本 | `2.2.0` |
-| 作者 | Hermes Agent + Teknium |
+| 作者 | Lobotomy Labs Agent + Teknium |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
-| 标签 | `Coding-Agent`, `Claude`, `Anthropic`, `Code-Review`, `Refactoring`, `PTY`, `Automation` |
-| 相关 skill | [`codex`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`hermes-agent`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-hermes-agent), [`opencode`](/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode) |
+| 标签 | `Coding-Agent`, `model`, `model provider`, `Code-Review`, `Refactoring`, `PTY`, `Automation` |
+| 相关 skill | [`codex`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-codex), [`lobotomy-agent`](/user-guide/skills/bundled/autonomous-ai-agents/autonomous-ai-agents-lobotomy-agent), [`opencode`](/user-guide/skills/optional/autonomous-ai-agents/autonomous-ai-agents-opencode) |
 
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
-# Claude Code — Hermes 编排指南
+# coding-agent CLI — Lobotomy Labs 编排指南
 
-通过 Hermes 终端将编码任务委托给 [Claude Code](https://code.claude.com/docs/en/cli-reference)（Anthropic 的自主编码 agent CLI）。Claude Code v2.x 可以自主读取文件、编写代码、运行 shell 命令、派生子 agent 并管理 git 工作流。
+通过 Lobotomy Labs 终端将编码任务委托给 [coding-agent CLI](https://code.claude.com/docs/en/cli-reference)（model provider 的自主编码 agent CLI）。coding-agent CLI v2.x 可以自主读取文件、编写代码、运行 shell 命令、派生子 agent 并管理 git 工作流。
 
 ## 前置条件
 
@@ -46,7 +46,7 @@ description: "将编码任务委托给 Claude Code CLI（功能、PR）"
 
 ## 两种编排模式
 
-Hermes 以两种根本不同的方式与 Claude Code 交互。请根据任务选择合适的模式。
+Lobotomy Labs 以两种根本不同的方式与 coding-agent CLI 交互。请根据任务选择合适的模式。
 
 ### 模式一：Print 模式（`-p`）— 非交互式（大多数任务的首选）
 
@@ -67,13 +67,13 @@ terminal(command="claude -p 'Add error handling to all API calls in src/' --allo
 
 ### 模式二：通过 tmux 的交互式 PTY — 多轮会话
 
-交互模式提供完整的对话式 REPL（交互式解释器），可以发送后续 prompt、使用斜杠命令，并实时观察 Claude 的工作过程。**需要 tmux 编排。**
+交互模式提供完整的对话式 REPL（交互式解释器），可以发送后续 prompt、使用斜杠命令，并实时观察 model 的工作过程。**需要 tmux 编排。**
 
 ```
 # 启动 tmux 会话
 terminal(command="tmux new-session -d -s claude-work -x 140 -y 40")
 
-# 在其中启动 Claude Code
+# 在其中启动 coding-agent CLI
 terminal(command="tmux send-keys -t claude-work 'cd /path/to/project && claude' Enter")
 
 # 等待启动，然后发送任务
@@ -94,11 +94,11 @@ terminal(command="tmux send-keys -t claude-work '/exit' Enter")
 - 多轮迭代工作（重构 → 审查 → 修复 → 测试循环）
 - 需要人工介入决策的任务
 - 探索性编码会话
-- 需要使用 Claude 斜杠命令时（`/compact`、`/review`、`/model`）
+- 需要使用 model 斜杠命令时（`/compact`、`/review`、`/model`）
 
 ## PTY 对话框处理（交互模式的关键）
 
-Claude Code 在首次启动时最多会显示两个确认对话框。**必须**通过 tmux send-keys 处理这些对话框。
+coding-agent CLI 在首次启动时最多会显示两个确认对话框。**必须**通过 tmux send-keys 处理这些对话框。
 
 ### 对话框一：工作区信任（首次访问某目录时）
 ```
@@ -128,7 +128,7 @@ terminal(command="sleep 4 && tmux send-keys -t claude-work Enter")
 # 处理权限对话框（按 Down 再按 Enter 选择"Yes, I accept"）
 terminal(command="sleep 3 && tmux send-keys -t claude-work Down && sleep 0.3 && tmux send-keys -t claude-work Enter")
 
-# 等待 Claude 工作
+# 等待 model 工作
 terminal(command="sleep 15 && tmux capture-pane -t claude-work -p -S -60")
 ```
 
@@ -151,11 +151,11 @@ terminal(command="sleep 15 && tmux capture-pane -t claude-work -p -S -60")
 | `claude mcp remove <name>` | 移除 MCP 服务器 |
 | `claude agents` | 列出已配置的 agent |
 | `claude doctor` | 对安装和自动更新器运行健康检查 |
-| `claude update` / `claude upgrade` | 将 Claude Code 更新到最新版本 |
-| `claude remote-control` | 启动服务器以从 claude.ai 或移动应用控制 Claude |
+| `claude update` / `claude upgrade` | 将 coding-agent CLI 更新到最新版本 |
+| `claude remote-control` | 启动服务器以从 claude.ai 或移动应用控制 model |
 | `claude install [target]` | 安装原生构建（stable、latest 或特定版本） |
 | `claude setup-token` | 设置长期认证 token（需要订阅） |
-| `claude plugin` / `claude plugins` | 管理 Claude Code 插件 |
+| `claude plugin` / `claude plugins` | 管理 coding-agent CLI 插件 |
 | `claude auto-mode` | 检查自动模式分类器配置 |
 
 ## Print 模式深度解析
@@ -222,7 +222,7 @@ terminal(command="git diff HEAD~3 | claude -p 'Summarize these changes' --max-tu
 terminal(command="claude -p 'List all functions in src/' --output-format json --json-schema '{\"type\":\"object\",\"properties\":{\"functions\":{\"type\":\"array\",\"items\":{\"type\":\"string\"}}},\"required\":[\"functions\"]}' --max-turns 5", workdir="/project", timeout=90)
 ```
 
-从 JSON 结果中解析 `structured_output`。Claude 在返回前会根据 schema 验证输出。
+从 JSON 结果中解析 `structured_output`。model 在返回前会根据 schema 验证输出。
 
 ### 会话续接
 ```
@@ -271,7 +271,7 @@ terminal(command="claude -p 'task' --fallback-model haiku --max-turns 5", timeou
 | `--fork-session` | 恢复时创建新会话 ID 而非复用原始 ID |
 | `--session-id <uuid>` | 为对话使用特定 UUID |
 | `--no-session-persistence` | 不将会话保存到磁盘（仅限 print 模式） |
-| `--add-dir <paths...>` | 授予 Claude 访问额外工作目录的权限 |
+| `--add-dir <paths...>` | 授予 model 访问额外工作目录的权限 |
 | `-w, --worktree [name]` | 在 `.claude/worktrees/<name>` 处的隔离 git worktree 中运行 |
 | `--tmux` | 为 worktree 创建 tmux 会话（需要 `--worktree`） |
 | `--ide` | 启动时自动连接到有效的 IDE |
@@ -434,7 +434,7 @@ Run the deploy pipeline:
 用法：`/deploy production` — `$ARGUMENTS` 将被用户输入替换。
 
 ### Skills（自然语言调用）
-与斜杠命令（手动调用）不同，`.claude/skills/` 中的 skill 是 markdown 指南，当任务匹配时 Claude 会通过自然语言自动调用：
+与斜杠命令（手动调用）不同，`.claude/skills/` 中的 skill 是 markdown 指南，当任务匹配时 model 会通过自然语言自动调用：
 
 ```markdown
 # .claude/skills/database-migration.md
@@ -454,7 +454,7 @@ When asked to create or modify database migrations:
 | `Ctrl+R` | 反向搜索命令历史 |
 | `Ctrl+B` | 将运行中的任务移至后台 |
 | `Ctrl+V` | 将图片粘贴到对话中 |
-| `Ctrl+O` | 转录模式 — 查看 Claude 的思考过程 |
+| `Ctrl+O` | 转录模式 — 查看 model 的思考过程 |
 | `Ctrl+G` 或 `Ctrl+X Ctrl+E` | 在外部编辑器中打开 prompt |
 | `Esc Esc` | 回退对话或代码状态/总结 |
 
@@ -505,15 +505,15 @@ terminal(command="sleep 30 && tmux capture-pane -t review -p -S -60")
 terminal(command="claude -p 'Review this PR thoroughly' --from-pr 42 --max-turns 10", workdir="/path/to/repo", timeout=120)
 ```
 
-### Claude Worktree 配合 tmux
+### model Worktree 配合 tmux
 ```
 terminal(command="claude -w feature-x --tmux", workdir="/path/to/repo")
 ```
 在 `.claude/worktrees/feature-x` 创建隔离的 git worktree，并为其创建 tmux 会话。有 iTerm2 时使用原生面板；添加 `--tmux=classic` 使用传统 tmux。
 
-## 并行 Claude 实例
+## 并行 model 实例
 
-同时运行多个独立的 Claude 任务：
+同时运行多个独立的 model 任务：
 
 ```
 # 任务一：修复后端
@@ -531,7 +531,7 @@ terminal(command="sleep 30 && for s in task1 task2 task3; do echo '=== '$s' ==='
 
 ## CLAUDE.md — 项目上下文文件
 
-Claude Code 自动从项目根目录加载 `CLAUDE.md`。使用它来持久化项目上下文：
+coding-agent CLI 自动从项目根目录加载 `CLAUDE.md`。使用它来持久化项目上下文：
 
 ```markdown
 # Project: My API
@@ -563,9 +563,9 @@ Claude Code 自动从项目根目录加载 `CLAUDE.md`。使用它来持久化�
 规则目录中的每个 `.md` 文件都作为额外上下文加载。这比将所有内容塞进单个 CLAUDE.md 更整洁。
 
 ### 自动记忆
-Claude 自动将学到的项目上下文存储在 `~/.claude/projects/<project>/memory/` 中。
+model 自动将学到的项目上下文存储在 `~/.claude/projects/<project>/memory/` 中。
 - **限制：** 每个项目 25KB 或 200 行
-- 这与 CLAUDE.md 分开 — 这是 Claude 自己关于项目的笔记，跨会话积累
+- 这与 CLAUDE.md 分开 — 这是 model 自己关于项目的笔记，跨会话积累
 
 ## 自定义子 Agent
 
@@ -599,7 +599,7 @@ You are a senior security engineer. Review code for:
 terminal(command="claude --agents '{\"reviewer\": {\"description\": \"Reviews code\", \"prompt\": \"You are a code reviewer focused on performance\"}}' -p 'Use @reviewer to check auth.py'", timeout=120)
 ```
 
-Claude 可以编排多个 agent："Use @db-expert to optimize queries, then @security to audit the changes."
+model 可以编排多个 agent："Use @db-expert to optimize queries, then @security to audit the changes."
 
 ## Hook — 事件触发自动化
 
@@ -617,7 +617,7 @@ Claude 可以编排多个 agent："Use @db-expert to optimize queries, then @sec
       "hooks": [{"type": "command", "command": "if echo \"$CLAUDE_TOOL_INPUT\" | grep -q 'rm -rf'; then echo 'Blocked!' && exit 2; fi"}]
     }],
     "Stop": [{
-      "hooks": [{"type": "command", "command": "echo 'Claude finished a response' >> /tmp/claude-activity.log"}]
+      "hooks": [{"type": "command", "command": "echo 'model finished a response' >> /tmp/claude-activity.log"}]
     }]
   }
 }
@@ -626,11 +626,11 @@ Claude 可以编排多个 agent："Use @db-expert to optimize queries, then @sec
 ### 全部 8 种 Hook 类型
 | Hook | 触发时机 | 常见用途 |
 |------|--------------|------------|
-| `UserPromptSubmit` | Claude 处理用户 prompt 之前 | 输入验证、日志记录 |
+| `UserPromptSubmit` | model 处理用户 prompt 之前 | 输入验证、日志记录 |
 | `PreToolUse` | 工具执行之前 | 安全门控、阻止危险命令（exit 2 = 阻止） |
 | `PostToolUse` | 工具完成之后 | 自动格式化代码、运行 linter |
 | `Notification` | 权限请求或等待输入时 | 桌面通知、告警 |
-| `Stop` | Claude 完成响应时 | 完成日志记录、状态更新 |
+| `Stop` | model 完成响应时 | 完成日志记录、状态更新 |
 | `SubagentStop` | 子 agent 完成时 | Agent 编排 |
 | `PreCompact` | 上下文记忆被清除之前 | 备份会话转录 |
 | `SessionStart` | 会话开始时 | 加载开发上下文（例如 `git status`） |
@@ -692,13 +692,13 @@ terminal(command="claude --bare -p 'Query database' --mcp-config mcp-servers.jso
 
 ### 读取 TUI 状态
 ```
-# 定期捕获以检查 Claude 是否仍在工作或等待输入
+# 定期捕获以检查 model 是否仍在工作或等待输入
 terminal(command="tmux capture-pane -t dev -p -S -10")
 ```
 
 注意以下指示符：
-- 底部的 `❯` = 等待您的输入（Claude 已完成或正在提问）
-- `●` 行 = Claude 正在主动使用工具（读取、写入、运行命令）
+- 底部的 `❯` = 等待您的输入（model 已完成或正在提问）
+- `●` 行 = model 正在主动使用工具（读取、写入、运行命令）
 - `⏵⏵ bypass permissions on` = 状态栏显示权限模式
 - `◐ medium · /effort` = 状态栏中的当前 effort 级别
 - `ctrl+o to expand` = 工具输出被截断（可在交互模式中展开）
@@ -728,7 +728,7 @@ terminal(command="tmux capture-pane -t dev -p -S -10")
 4. **CI/脚本使用 `--bare`** 以跳过插件/hook 发现开销。
 5. **使用 `--allowedTools`** 限制为任务实际需要的工具（例如仅审查时使用 `Read`）。
 6. **在交互会话中使用 `/compact`** 当上下文变大时。
-7. **使用管道输入** 而非让 Claude 读取文件，当您只需要分析已知内容时。
+7. **使用管道输入** 而非让 model 读取文件，当您只需要分析已知内容时。
 8. **简单任务使用 `--model haiku`**（更便宜），复杂多步骤工作使用 `--model opus`。
 9. **在 print 模式中使用 `--fallback-model haiku`** 以优雅处理模型过载。
 10. **为不同任务开启新会话** — 会话持续 5 小时；新鲜上下文更高效。
@@ -736,28 +736,28 @@ terminal(command="tmux capture-pane -t dev -p -S -10")
 
 ## 陷阱与注意事项
 
-1. **交互模式需要 tmux** — Claude Code 是完整的 TUI 应用。在 Hermes 终端中单独使用 `pty=true` 可以工作，但 tmux 提供了 `capture-pane` 用于监控和 `send-keys` 用于输入，这对编排至关重要。
+1. **交互模式需要 tmux** — coding-agent CLI 是完整的 TUI 应用。在 Lobotomy Labs 终端中单独使用 `pty=true` 可以工作，但 tmux 提供了 `capture-pane` 用于监控和 `send-keys` 用于输入，这对编排至关重要。
 2. **`--dangerously-skip-permissions` 对话框默认为"No, exit"** — 必须按 Down 再按 Enter 才能接受。Print 模式（`-p`）完全跳过此步骤。
 3. **`--max-budget-usd` 最低约为 $0.05** — 仅系统 prompt 缓存创建就需要这么多。设置更低会立即报错。
 4. **`--max-turns` 仅限 print 模式** — 在交互会话中被忽略。
-5. **Claude 可能使用 `python` 而非 `python3`** — 在没有 `python` 符号链接的系统上，Claude 的 bash 命令首次会失败，但它会自我纠正。
+5. **model 可能使用 `python` 而非 `python3`** — 在没有 `python` 符号链接的系统上，model 的 bash 命令首次会失败，但它会自我纠正。
 6. **会话恢复需要相同目录** — `--continue` 查找当前工作目录中最近的会话。
-7. **`--json-schema` 需要足够的 `--max-turns`** — Claude 必须先读取文件才能生成结构化输出，这需要多轮次。
+7. **`--json-schema` 需要足够的 `--max-turns`** — model 必须先读取文件才能生成结构化输出，这需要多轮次。
 8. **信任对话框每个目录只出现一次** — 仅首次出现，之后缓存。
 9. **后台 tmux 会话会持续存在** — 完成后始终使用 `tmux kill-session -t <name>` 清理。
 10. **斜杠命令（如 `/commit`）仅在交互模式下有效** — 在 `-p` 模式中，用自然语言描述任务。
 11. **`--bare` 跳过 OAuth** — 需要 `ANTHROPIC_API_KEY` 环境变量或设置中的 `apiKeyHelper`。
 12. **上下文退化是真实存在的** — 上下文窗口使用率超过 70% 时，AI 输出质量会明显下降。使用 `/context` 监控并主动使用 `/compact`。
 
-## Hermes Agent 规则
+## Lobotomy Labs Agent 规则
 
 1. **单一任务优先使用 print 模式（`-p`）** — 更简洁，无需处理对话框，输出结构化
 2. **多轮交互工作使用 tmux** — 编排 TUI 的唯一可靠方式
-3. **始终设置 `workdir`** — 让 Claude 专注于正确的项目目录
+3. **始终设置 `workdir`** — 让 model 专注于正确的项目目录
 4. **在 print 模式中设置 `--max-turns`** — 防止无限循环和失控成本
 5. **监控 tmux 会话** — 使用 `tmux capture-pane -t <session> -p -S -50` 检查进度
-6. **注意 `❯` 提示符** — 表示 Claude 正在等待输入（已完成或正在提问）
+6. **注意 `❯` 提示符** — 表示 model 正在等待输入（已完成或正在提问）
 7. **清理 tmux 会话** — 完成后关闭它们以避免资源泄漏
-8. **向用户报告结果** — 完成后总结 Claude 做了什么以及发生了什么变化
-9. **不要终止慢速会话** — Claude 可能正在进行多步骤工作；检查进度而非直接终止
+8. **向用户报告结果** — 完成后总结 model 做了什么以及发生了什么变化
+9. **不要终止慢速会话** — model 可能正在进行多步骤工作；检查进度而非直接终止
 10. **使用 `--allowedTools`** — 将能力限制为任务实际需要的工具

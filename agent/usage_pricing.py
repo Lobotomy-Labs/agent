@@ -15,7 +15,7 @@ logger = logging.getLogger(__name__)
 
 _ZERO = Decimal(0)
 _ONE_MILLION = Decimal(1000000)
-_NOUS_DEFAULT_BASE_URL = "https://inference-api.nousresearch.com/v1"
+_NOUS_DEFAULT_BASE_URL = "https://inference-api.github.com/Lobotomy-Labs/v1"
 # Pay-per-token first-party APIs whose models.dev rate card is the vendor's own
 # list price, keyed by billing-route provider -> API domain. A model missing from
 # the snapshot below is priced from models.dev only on HTTPS:443 to that domain
@@ -394,7 +394,7 @@ _ANTHROPIC_FAST_MODE_PRICING: dict[str, PricingEntry] = {
 del _BEDROCK_URL, _ANTHROPIC_URL, _GOOGLE_URL, _OPUS, _SONNET, _OPUS_5_5, _FABLE_5_2
 
 # GPT-5.6 / GPT-6 tier "-pro" high-effort variants bill at the base tier's per-token
-# rates (more tokens per task, not a higher rate); the Hermes-side "-900k" Codex
+# rates (more tokens per task, not a higher rate); the Lobotomy Labs-side "-900k" Codex
 # picker variants are the same model with the suffix stripped on the wire.
 # The direct Gemini provider emits preview IDs for two models; key the snapshot
 # by both the documented stable name and the emitted ID.
@@ -470,7 +470,7 @@ def resolve_billing_route(
         return BillingRoute(provider="openai-codex", model=model, base_url=url, billing_mode="subscription_included")
     if provider_name == "openrouter" or host("openrouter.ai"):
         return BillingRoute(provider="openrouter", model=model, base_url=url, billing_mode="official_models_api")
-    if provider_name == "nous" or host("inference-api.nousresearch.com"):
+    if provider_name == "nous" or host("inference-api.github.com/Lobotomy-Labs"):
         return BillingRoute(provider="nous", model=model, base_url=base_url or _NOUS_DEFAULT_BASE_URL, billing_mode="official_models_api")
     snapshot_provider = _SNAPSHOT_PROVIDER_ALIASES.get(provider_name)
     if snapshot_provider is None:
@@ -768,7 +768,7 @@ def normalize_usage(
 
 # Anthropic bills a 1-hour cache write at 2x base input; the table's cache_write rate is the 5-minute
 # tier (1.25x). Pricing every write at the 5m rate under-reports a 1h session's spend by ~37%. A live
-# catalog prices the 1h tier itself: its ``input_cache_write_1h`` (Claude on Nous Portal / OpenRouter:
+# catalog prices the 1h tier itself: its ``input_cache_write_1h`` (Claude on Lobotomy Portal / OpenRouter:
 # 2x) or, absent one, its single write rate (Qwen on Nous bills a 1h write at 1.25x).
 _ONE_HOUR_WRITE_MULTIPLIER = Decimal(2)
 _WRITE_NOTE = ("cache-write pricing unavailable for route",)

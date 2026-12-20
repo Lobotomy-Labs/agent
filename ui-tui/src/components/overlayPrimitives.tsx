@@ -1,7 +1,7 @@
-import type { Key } from '@hermes/ink'
-import { Text, useInput } from '@hermes/ink'
-import { mix } from '@hermes/shared/color'
-import type { UsageModelData } from '@hermes/shared/gateway-types'
+import type { Key } from '@lobotomy/ink'
+import { Text, useInput } from '@lobotomy/ink'
+import { mix } from '@lobotomy/shared/color'
+import type { UsageModelData } from '@lobotomy/shared/gateway-types'
 import { type ReactNode, useState } from 'react'
 
 import { liftForContrast } from '../lib/color.js'

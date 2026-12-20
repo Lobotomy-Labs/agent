@@ -20,19 +20,19 @@ import {
   DropdownMenuSubTrigger
 } from '@/components/ui/dropdown-menu'
 import { Monitor } from '@/lib/icons'
-import { ensureBotMetadata, ensureBotProfile } from '@/plugins/hermes-bots/canonical-chat'
-import { $botMeta, saveBotMeta } from '@/plugins/hermes-bots/data'
-import { openGroupChat } from '@/plugins/hermes-bots/group-chat-view'
-import { botGroups } from '@/plugins/hermes-bots/group-membership'
-import { isBotPinned } from '@/plugins/hermes-bots/hidden-bots'
-import { useBots } from '@/plugins/hermes-bots/i18n'
-import { displayName } from '@/plugins/hermes-bots/labels'
-import { botRecentSession, openBotRecentSession } from '@/plugins/hermes-bots/recent-session'
-import { $activityToasts, openRosterBot, setActivityToasts } from '@/plugins/hermes-bots/roster-actions'
-import { botRosterMeta } from '@/plugins/hermes-bots/routing'
-import { toggleBotScreenAutoOpen } from '@/plugins/hermes-bots/screen-open'
-import type { RosterRow } from '@/plugins/hermes-bots/types'
-import { $botSections, botSectionId, createBotSection, moveBotsToSection } from '@/plugins/hermes-bots/user-sections'
+import { ensureBotMetadata, ensureBotProfile } from '@/plugins/lobotomy-bots/canonical-chat'
+import { $botMeta, saveBotMeta } from '@/plugins/lobotomy-bots/data'
+import { openGroupChat } from '@/plugins/lobotomy-bots/group-chat-view'
+import { botGroups } from '@/plugins/lobotomy-bots/group-membership'
+import { isBotPinned } from '@/plugins/lobotomy-bots/hidden-bots'
+import { useBots } from '@/plugins/lobotomy-bots/i18n'
+import { displayName } from '@/plugins/lobotomy-bots/labels'
+import { botRecentSession, openBotRecentSession } from '@/plugins/lobotomy-bots/recent-session'
+import { $activityToasts, openRosterBot, setActivityToasts } from '@/plugins/lobotomy-bots/roster-actions'
+import { botRosterMeta } from '@/plugins/lobotomy-bots/routing'
+import { toggleBotScreenAutoOpen } from '@/plugins/lobotomy-bots/screen-open'
+import type { RosterRow } from '@/plugins/lobotomy-bots/types'
+import { $botSections, botSectionId, createBotSection, moveBotsToSection } from '@/plugins/lobotomy-bots/user-sections'
 import { refreshFleetRoster } from '@/store/fleet-roster'
 import { notify, notifyError } from '@/store/notifications'
 import { refreshProfiles } from '@/store/profile'
@@ -43,13 +43,13 @@ import { agentOwner, type SimplifiedAgent } from '../use-simplified-agents'
 import { openAgentScreen, useScreenBot } from './portal-agent-screen'
 
 const LazyEditProfileDialog = lazy(async () => ({
-  default: (await import('@/plugins/hermes-bots/edit-profile-dialog')).EditProfileDialog
+  default: (await import('@/plugins/lobotomy-bots/edit-profile-dialog')).EditProfileDialog
 }))
 const LazyGroupDialog = lazy(async () => ({
-  default: (await import('@/plugins/hermes-bots/create-dialog')).GroupDialog
+  default: (await import('@/plugins/lobotomy-bots/create-dialog')).GroupDialog
 }))
 const LazySectionNameDialog = lazy(async () => ({
-  default: (await import('@/plugins/hermes-bots/user-sections-ui')).SectionNameDialog
+  default: (await import('@/plugins/lobotomy-bots/user-sections-ui')).SectionNameDialog
 }))
 
 const $portalEditBot = atom<RosterRow | null>(null)
@@ -137,7 +137,7 @@ export function AgentSectionSubmenu({
 }
 
 /** Bot Mode actions inside the Redesign agent kebab & right-click menu. Mounted only while the
- *  hermes-bots plugin is loaded; keeps every verb functional and styled in the design system. */
+ *  lobotomy-bots plugin is loaded; keeps every verb functional and styled in the design system. */
 export function PortalBotAgentItems({ agent, kit }: { agent: SimplifiedAgent; kit: AgentMenuKit }) {
   const b = useBots()
   const meta = useStore($botMeta)

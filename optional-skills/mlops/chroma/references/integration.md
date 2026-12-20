@@ -6,11 +6,11 @@ Integration with LangChain, LlamaIndex, and frameworks.
 
 ```python
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 
 vectorstore = Chroma.from_documents(
     documents=docs,
-    embedding=OpenAIEmbeddings(),
+    embedding=model providerEmbeddings(),
     persist_directory="./chroma_db"
 )
 

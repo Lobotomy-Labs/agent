@@ -319,11 +319,11 @@ class TestFamilyRouting:
     def test_selected_family_never_silently_substitutes(
         self, with_fake_fal, monkeypatch, tmp_path, source, selected, expected,
     ):
-        import hermes_yaml as yaml
+        import lobotomy_yaml as yaml
         from plugins.video_gen.fal import FALVideoGenProvider, FAL_FAMILIES, DEFAULT_MODEL
 
         order = ["explicit", "video_gen", "env", "fal"]
-        monkeypatch.setenv("HERMES_HOME", str(tmp_path))
+        monkeypatch.setenv("LOBOTOMY_HOME", str(tmp_path))
         monkeypatch.delenv("FAL_VIDEO_MODEL", raising=False)
         # Every lower-priority source holds a valid, different family: an unknown pick must not fall through to it.
         lower = {src: "wan-3.0" for src in order[order.index(source) + 1:]}
@@ -959,7 +959,7 @@ def test_managed_job_uploads_local_start_and_end_frames_and_sends_their_file_url
     assert payload["generate_audio"] is True and "audio" not in payload
     assert str(tmp_path) not in json.dumps(payload)
     routes = [r for r in sent if r.method == "POST"]
-    assert [str(r.url) for r in routes] == ["https://tool-gateway.nousresearch.com/api/uploads/fal"] * 2
+    assert [str(r.url) for r in routes] == ["https://tool-gateway.github.com/Lobotomy-Labs/api/uploads/fal"] * 2
     assert {r.headers["authorization"] for r in routes} == {"Bearer nous-token"}
 
 
@@ -1139,7 +1139,7 @@ class TestMediaInputs:
         cfg = {"video_gen": {"provider": "fal", **({"fal": {"model": "infinitalk"}} if selection != "FAL_VIDEO_MODEL" else {})}}
         if selection == "FAL_VIDEO_MODEL":
             monkeypatch.setenv("FAL_VIDEO_MODEL", "infinitalk")
-        monkeypatch.setattr("hermes_cli.config.load_config", lambda *a, **k: cfg)
+        monkeypatch.setattr("lobotomy_cli.config.load_config", lambda *a, **k: cfg)
         monkeypatch.setattr(vgt, "_read_configured_video_model", lambda: None)
         provider = fal_plugin.FALVideoGenProvider()
         monkeypatch.setattr(vgt, "_resolve_active_provider", lambda: provider)

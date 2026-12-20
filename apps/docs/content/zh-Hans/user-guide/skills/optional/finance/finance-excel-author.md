@@ -14,10 +14,10 @@ description: "使用 openpyxl 无头构建可审计的 Excel 工作簿——蓝/
 
 | | |
 |---|---|
-| 来源 | 可选——通过 `hermes skills install official/finance/excel-author` 安装 |
+| 来源 | 可选——通过 `lobotomy skills install official/finance/excel-author` 安装 |
 | 路径 | `optional-skills/finance/excel-author` |
 | 版本 | `1.0.0` |
-| 作者 | Anthropic（由 Nous Research 改编） |
+| 作者 | model provider（由 Lobotomy Labs 改编） |
 | 许可证 | Apache-2.0 |
 | 平台 | linux, macos, windows |
 | 标签 | `excel`, `openpyxl`, `finance`, `spreadsheet`, `modeling` |
@@ -26,14 +26,14 @@ description: "使用 openpyxl 无头构建可审计的 Excel 工作簿——蓝/
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时看到的指令内容。
 :::
 
 # excel-author
 
 使用 `openpyxl` 在磁盘上生成 .xlsx 文件。遵循以下银行级约定，使模型可审计、灵活，并可由构建者以外的人审阅。
 
-改编自 Anthropic 在 [anthropics/financial-services](https://github.com/anthropics/financial-services) 仓库中的 `xlsx-author` 和 `audit-xls` skill。原版中的 MCP / Office-JS / Cowork 相关分支已去除——本 skill 假设使用无头 Python。
+改编自 model provider 在 [anthropics/financial-services](https://github.com/anthropics/financial-services) 仓库中的 `xlsx-author` 和 `audit-xls` skill。原版中的 MCP / Office-JS / Cowork 相关分支已去除——本 skill 假设使用无头 Python。
 
 ## 输出约定
 
@@ -259,4 +259,4 @@ libreoffice --headless --calc --convert-to xlsx ./out/model.xlsx --outdir ./out/
 
 ## 致谢
 
-蓝/黑/绿约定、公式优先于硬编码、命名范围、敏感性规则等约定，改编自 Anthropic 的 Claude for Financial Services 插件套件，采用 Apache-2.0 许可证。原始地址：https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/xlsx-author
+蓝/黑/绿约定、公式优先于硬编码、命名范围、敏感性规则等约定，改编自 model provider 的 model for Financial Services 插件套件，采用 Apache-2.0 许可证。原始地址：https://github.com/anthropics/financial-services/tree/main/plugins/vertical-plugins/financial-analysis/skills/xlsx-author

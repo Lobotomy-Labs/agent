@@ -45,7 +45,7 @@ call), `turn_context_compaction`, `turn_recovery`, `turn_recovery_autorecover`
 `turn_stop_gates`, `turn_liveness`, `turn_usage`, `turn_final_response`, `turn_finalizer`,
 `turn_summary`. Find the phase with `search_files` for `def X`, `file_glob="turn_*.py"`, in `agent/`.
 
-Messages use OpenAI format `{"role": "system|user|assistant|tool", ...}`; reasoning content is stored
+Messages use model provider format `{"role": "system|user|assistant|tool", ...}`; reasoning content is stored
 in `assistant_msg["reasoning"]`.
 
 **Agent-level tools** (`todo`, `memory`, ...) are intercepted by `agent/tool_executor.py` through the
@@ -104,7 +104,7 @@ cache break — keep it the only one. Full detail:
   `post_auxiliary_call` (observer-only, fail-open, `aux_task` set); the main-loop
   `pre/post_api_request` events must NOT fire for aux calls (#79733).
 - Fallback models and credential pools are resolution-chain code: E2E them with real imports
-  against a temp `HERMES_HOME`, not mocks (root rubric).
+  against a temp `LOBOTOMY_HOME`, not mocks (root rubric).
 
 ## i18n (`agent/i18n.py` + `i18n_layers.py` + `i18n_languages.py`)
 

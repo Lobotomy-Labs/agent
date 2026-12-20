@@ -589,7 +589,7 @@ async def test_internal_event_never_reuses_prompt_pin_from_another_privacy_polic
 # config reads are substituted), not the ``_capture`` stub above.
 # ---------------------------------------------------------------------------
 
-_WELCOME = "https://welcome-api.nousresearch.com/v1"
+_WELCOME = "https://welcome-api.github.com/Lobotomy-Labs/v1"
 
 
 class _TurnAgent:
@@ -607,7 +607,7 @@ class _TurnAgent:
         self.request_overrides = dict(kwargs.get("request_overrides") or {})
         # Mirror AIAgent.__init__: the welcome host pins its one model, and the primary
         # route is snapshotted for the post-turn fallback classifier.
-        from hermes_cli.anon_auth import pin_model_for_route
+        from lobotomy_cli.anon_auth import pin_model_for_route
         self.model = pin_model_for_route(self.provider, self.base_url, self.model)
         self._primary_runtime = {"model": self.model, "provider": self.provider, "base_url": self.base_url}
 

@@ -7,7 +7,7 @@ from pathlib import Path
 import pytest
 
 from agent.session_client_env import client_env_scope
-from hermes_cli.boot_bootstrap import _git_binary
+from lobotomy_cli.boot_bootstrap import _git_binary
 from pm import install, paths, registry
 from pm.lock import Facts, Lockfile
 from pm.packages import Git
@@ -23,7 +23,7 @@ project_python = _child_env_fixtures.project_python
 def packaged_git(child_env, monkeypatch):
     # A real store and copy on this host. The package path is data, not an OS override.
     programs = child_env.resolve() / "Program Files"
-    store = programs / "WindowsApps/Hermes_1.0.0.0_x64__publisher/payload/tools"
+    store = programs / "WindowsApps/Lobotomy Labs_1.0.0.0_x64__publisher/payload/tools"
     writable = child_env / "writable"
     monkeypatch.setattr(paths, "writable_store_root", lambda: writable)
     monkeypatch.setattr(install, "lazy_installs_allowed", lambda: True)
@@ -54,7 +54,7 @@ def packaged_git(child_env, monkeypatch):
     # Unwind these overrides before child_env restores the outer process environment.
     with monkeypatch.context() as env:
         env.setenv("ProgramFiles", str(programs))
-        env.setenv("HERMES_RUNTIME_DIR", str(store))
+        env.setenv("LOBOTOMY_RUNTIME_DIR", str(store))
         env.setenv("PATH", install.store_first_path(""))
         yield entry, writable / entry.name
 

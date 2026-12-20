@@ -44,7 +44,7 @@ llm = LLM(
     quantization="awq"
 )
 
-# INT4 with GPTQ calibration
+# INT4 with modelQ calibration
 llm = LLM(
     model="meta-llama/Meta-Llama-3-405B",
     dtype="int4_gptq",
@@ -171,7 +171,7 @@ trtllm-serve meta-llama/Meta-Llama-3-8B \
 | FP16 | 1× (baseline) | 1× | Best | High accuracy needed |
 | FP8 | 0.5× | 2× | -0.5% ppl | **H100 default** |
 | INT4 AWQ | 0.25× | 3-4× | -1.5% ppl | Memory critical |
-| INT4 GPTQ | 0.25× | 3-4× | -2% ppl | Maximum speed |
+| INT4 modelQ | 0.25× | 3-4× | -2% ppl | Maximum speed |
 
 ## Tuning Workflow
 

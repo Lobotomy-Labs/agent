@@ -16,7 +16,7 @@ The core orchestration engine is the `AIAgent` class. `run_agent.py` is now a th
 - Selecting the correct provider/API mode (chat_completions, codex_responses, anthropic_messages)
 - Making interruptible model calls with cancellation support
 - Executing tool calls (sequentially or concurrently via thread pool)
-- Maintaining conversation history in OpenAI message format
+- Maintaining conversation history in model provider message format
 - Handling compression, retries, and fallback model switching
 - Tracking iteration budgets across parent and child agents
 - Flushing persistent memory before context is lost
@@ -40,17 +40,17 @@ result = agent.run_conversation(
 
 ## API Modes
 
-Hermes supports five API execution modes, resolved from provider selection, explicit args, and base URL heuristics:
+Lobotomy Labs supports five API execution modes, resolved from provider selection, explicit args, and base URL heuristics:
 
 | API mode | Used for | Client type |
 |----------|----------|-------------|
-| `chat_completions` | OpenAI-compatible endpoints (OpenRouter, custom, most providers) | `openai.OpenAI` |
-| `codex_responses` | OpenAI Codex / Responses API | `openai.OpenAI` with Responses format |
-| `anthropic_messages` | Native Anthropic Messages API | `anthropic.Anthropic` via adapter |
+| `chat_completions` | provider-compatible endpoints (OpenRouter, custom, most providers) | `openai.model provider` |
+| `codex_responses` | model provider Codex / Responses API | `openai.model provider` with Responses format |
+| `anthropic_messages` | Native model provider Messages API | `anthropic.model provider` via adapter |
 | `bedrock_converse` | AWS Bedrock Converse API | `boto3` Bedrock runtime client via `agent/bedrock_adapter.py` |
 | `codex_app_server` | Codex app-server (JSON-RPC over stdio) | `agent/transports/codex_app_server.py` |
 
-The mode determines how messages are formatted, how tool calls are structured, how responses are parsed, and how caching/streaming works. All modes converge on the same internal message format (OpenAI-style `role`/`content`/`tool_calls` dicts) before and after API calls.
+The mode determines how messages are formatted, how tool calls are structured, how responses are parsed, and how caching/streaming works. All modes converge on the same internal message format (model provider-style `role`/`content`/`tool_calls` dicts) before and after API calls.
 
 **Mode resolution order:**
 1. Explicit `api_mode` constructor arg (highest priority)
@@ -69,11 +69,11 @@ run_conversation()
   3. Build or reuse cached system prompt (system_prompt.py + prompt_builder.py)
   4. Check if preflight compression is needed (>50% context)
   5. Build API messages from conversation history
-     - chat_completions: OpenAI format as-is
+     - chat_completions: model provider format as-is
      - codex_responses: convert to Responses API input items
      - anthropic_messages: convert via anthropic_adapter.py
   6. Inject ephemeral prompt layers (budget warnings, context pressure)
-  7. Apply prompt caching markers if on Anthropic
+  7. Apply prompt caching markers if on model provider
   8. Make interruptible API call (_interruptible_api_call)
   9. Parse response:
      - If tool_calls: execute them, append results, loop back to step 5
@@ -82,7 +82,7 @@ run_conversation()
 
 ### Message Format
 
-All messages use OpenAI-compatible format internally:
+All messages use provider-compatible format internally:
 
 ```python
 {"role": "system", "content": "..."}
@@ -219,7 +219,7 @@ The fallback system also covers auxiliary tasks independently — vision, compre
 After each turn:
 - Messages are saved to the session store (SQLite through the storage interface in `persistence/`)
 - Memory changes are flushed to `MEMORY.md` / `USER.md`
-- The session can be resumed later via `/resume` or `hermes chat --resume`
+- The session can be resumed later via `/resume` or `lobotomy chat --resume`
 
 ## Key Source Files
 
@@ -232,7 +232,7 @@ After each turn:
 | `agent/prompt_builder.py` | System prompt assembly from memory, skills, context files, personality |
 | `agent/context_engine.py` | ContextEngine ABC — pluggable context management |
 | `agent/context_compressor.py` | Default engine — lossy summarization algorithm |
-| `agent/prompt_caching.py` | Anthropic prompt caching markers and cache metrics |
+| `agent/prompt_caching.py` | model provider prompt caching markers and cache metrics |
 | `agent/auxiliary_client.py` | Auxiliary LLM client for side tasks (vision, summarization) |
 | `tools/schemas.py`, `tools/calls.py` | Tool schema collection, `handle_function_call()` dispatch |
 

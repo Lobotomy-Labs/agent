@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
-import { hermesApiAs } from '@/api/client'
-import { type ResolvedOwner, resolveOwnerNow } from '@/hermes'
+import { lobotomyApiAs } from '@/api/client'
+import { type ResolvedOwner, resolveOwnerNow } from '@/lobotomy'
 import { useI18n } from '@/i18n'
 import { readOwnerSttGate } from '@/lib/stt-gate'
 import { syncSttLease, VOICE_INPUT_LEASE } from '@/lib/stt-lease'
@@ -419,7 +419,7 @@ export function useVoiceRecorder({
  *  delay or block the take. null when the read fails (the take keeps the last known cap). */
 async function readOwnerCap(owner: ResolvedOwner): Promise<null | number> {
   try {
-    return rememberVoiceMaxRecordingSeconds(owner, await hermesApiAs<Record<string, unknown>>(owner, { path: '/api/config' }))
+    return rememberVoiceMaxRecordingSeconds(owner, await lobotomyApiAs<Record<string, unknown>>(owner, { path: '/api/config' }))
   } catch {
     return null
   }

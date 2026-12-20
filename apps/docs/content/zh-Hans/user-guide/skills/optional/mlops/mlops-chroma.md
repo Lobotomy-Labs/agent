@@ -14,7 +14,7 @@ description: "面向 AI 应用的开源 embedding 数据库"
 
 | | |
 |---|---|
-| 来源 | 可选 — 通过 `hermes skills install official/mlops/chroma` 安装 |
+| 来源 | 可选 — 通过 `lobotomy skills install official/mlops/chroma` 安装 |
 | 路径 | `optional-skills/mlops/chroma` |
 | 版本 | `1.0.0` |
 | 作者 | Orchestra Research |
@@ -26,7 +26,7 @@ description: "面向 AI 应用的开源 embedding 数据库"
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
 # Chroma - 开源 Embedding 数据库
@@ -105,7 +105,7 @@ collection = client.create_collection("my_docs")
 # With custom embedding function
 from chromadb.utils import embedding_functions
 
-openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+openai_ef = embedding_functions.model providerEmbeddingFunction(
     api_key="your-key",
     model_name="text-embedding-3-small"
 )
@@ -244,12 +244,12 @@ collection = client.create_collection("my_docs")
 # Default model: all-MiniLM-L6-v2
 ```
 
-### OpenAI
+### model provider
 
 ```python
 from chromadb.utils import embedding_functions
 
-openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+openai_ef = embedding_functions.model providerEmbeddingFunction(
     api_key="your-key",
     model_name="text-embedding-3-small"
 )
@@ -328,7 +328,7 @@ results = collection.query(
 
 ```python
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 # Split documents
@@ -338,7 +338,7 @@ docs = text_splitter.split_documents(documents)
 # Create Chroma vector store
 vectorstore = Chroma.from_documents(
     documents=docs,
-    embedding=OpenAIEmbeddings(),
+    embedding=model providerEmbeddings(),
     persist_directory="./chroma_db"
 )
 

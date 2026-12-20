@@ -14,10 +14,10 @@ description: "在 Excel 中构建可比公司分析——运营指标、估值�
 
 | | |
 |---|---|
-| 来源 | 可选——通过 `hermes skills install official/finance/comps-analysis` 安装 |
+| 来源 | 可选——通过 `lobotomy skills install official/finance/comps-analysis` 安装 |
 | 路径 | `optional-skills/finance/comps-analysis` |
 | 版本 | `1.0.0` |
-| 作者 | Anthropic（由 Nous Research 改编） |
+| 作者 | model provider（由 Lobotomy Labs 改编） |
 | 许可证 | Apache-2.0 |
 | 平台 | linux, macos, windows |
 | 标签 | `finance`, `valuation`, `comps`, `excel`, `openpyxl`, `modeling`, `investment-banking` |
@@ -26,7 +26,7 @@ description: "在 Excel 中构建可比公司分析——运营指标、估值�
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
 ## 环境
@@ -667,9 +667,9 @@ ROA = 净利润 / 总资产
 
 ## 数据来源——MCP 优先，网络作为备选
 
-以下许多段落提到"使用 S&P Kensho MCP / Daloopa MCP / FactSet MCP"。这些是原始 Cowork 插件背景下的商业金融数据 MCP。在 Hermes 中：
+以下许多段落提到"使用 S&P Kensho MCP / Daloopa MCP / FactSet MCP"。这些是原始 Cowork 插件背景下的商业金融数据 MCP。在 Lobotomy Labs 中：
 
-- **如果你配置了任何结构化金融数据 MCP**（Hermes 支持 MCP——参见 `native-mcp` skill），优先使用它获取时点可比数据、先例交易和文件。
+- **如果你配置了任何结构化金融数据 MCP**（Lobotomy Labs 支持 MCP——参见 `native-mcp` skill），优先使用它获取时点可比数据、先例交易和文件。
 - **否则**，回退到：
   - 针对 SEC EDGAR（`https://www.sec.gov/cgi-bin/browse-edgar`）使用 `web_search` / `web_extract` 获取美国文件
   - 公司投资者关系页面获取新闻稿、财报演示文稿
@@ -679,4 +679,4 @@ ROA = 净利润 / 总资产
 
 ## 归属
 
-此 skill 改编自 Anthropic 的 Claude 金融服务插件套件（Apache-2.0）。Office-JS / Cowork 实时 Excel 路径已移除；此版本通过 `excel-author` skill 的约定面向无界面 openpyxl。原始来源：https://github.com/anthropics/financial-services
+此 skill 改编自 model provider 的 model 金融服务插件套件（Apache-2.0）。Office-JS / Cowork 实时 Excel 路径已移除；此版本通过 `excel-author` skill 的约定面向无界面 openpyxl。原始来源：https://github.com/anthropics/financial-services

@@ -1,4 +1,4 @@
-import type { ModelOptionProvider } from '@hermes/shared'
+import type { ModelOptionProvider } from '@lobotomy/shared'
 import { useState } from 'react'
 
 import { findCatalogProvider } from '@/lib/model-options'

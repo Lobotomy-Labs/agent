@@ -6,7 +6,7 @@ description: "工具注册表、toolset、调度及终端环境的运行时行�
 
 # 工具运行时
 
-Hermes 工具是自注册函数，按 toolset（工具集）分组，并通过中央注册表/调度系统执行。
+Lobotomy Labs 工具是自注册函数，按 toolset（工具集）分组，并通过中央注册表/调度系统执行。
 
 主要文件：
 
@@ -43,7 +43,7 @@ registry.register(
 
 每次调用都会创建一个 `ToolEntry`，以工具名称为键存储在单例 `ToolRegistry._tools` 字典中。若不同 toolset 之间出现名称冲突，会记录警告，后注册的条目覆盖前者。
 
-`schema["description"]` 是面向模型的权威描述。独立的 `description=` 参数用于填充 `ToolEntry.description`；省略该参数时，注册表元数据会回退到 schema 中的描述。`get_definitions()` 根据 `entry.schema` 构建 OpenAI function definition，并不会在 schema 缺少 `description` 时把 `entry.description` 复制进去。因此，只提供 `description=` 不会向模型描述该工具；如果两个值不同，模型看到的是 schema 中的值。除非某个注册表消费者确实需要不同的元数据，否则应只在 schema 中定义一次描述。
+`schema["description"]` 是面向模型的权威描述。独立的 `description=` 参数用于填充 `ToolEntry.description`；省略该参数时，注册表元数据会回退到 schema 中的描述。`get_definitions()` 根据 `entry.schema` 构建 model provider function definition，并不会在 schema 缺少 `description` 时把 `entry.description` 复制进去。因此，只提供 `description=` 不会向模型描述该工具；如果两个值不同，模型看到的是 schema 中的值。除非某个注册表消费者确实需要不同的元数据，否则应只在 schema 中定义一次描述。
 
 ### 发现机制：`discover_builtin_tools()`
 
@@ -65,7 +65,7 @@ def discover_builtin_tools():
 核心工具发现完成后，还会发现 MCP 工具和插件工具：
 
 1. **MCP 工具** — `tools.mcp.client.discover_mcp_tools()` 读取 MCP 服务器配置，并注册来自外部服务器的工具。
-2. **插件工具** — `hermes_cli.plugins.discover_plugins()` 加载用户/项目/pip 插件，这些插件可能注册额外的工具。
+2. **插件工具** — `lobotomy_cli.plugins.discover_plugins()` 加载用户/项目/pip 插件，这些插件可能注册额外的工具。
 
 ## 工具可用性检查（`check_fn`）
 
@@ -95,12 +95,12 @@ if entry.check_fn:
 
 ## Toolset 解析
 
-Toolset 是工具的命名集合。Hermes 通过以下方式解析它们：
+Toolset 是工具的命名集合。Lobotomy Labs 通过以下方式解析它们：
 
 - 显式启用/禁用的 toolset 列表
-- 平台预设（`hermes-cli`、`hermes-telegram` 等）
+- 平台预设（`lobotomy-cli`、`lobotomy-telegram` 等）
 - 动态 MCP toolset
-- 精选的特殊用途集合，如 `hermes-acp`
+- 精选的特殊用途集合，如 `lobotomy-acp`
 
 ### `get_tool_definitions()` 如何过滤工具
 
@@ -112,7 +112,7 @@ Toolset 是工具的命名集合。Hermes 通过以下方式解析它们：
 
 3. **若两者均未提供** — 包含所有已知 toolset。
 
-4. **注册表过滤** — 解析后的工具名称集合传递给 `registry.get_definitions()`，后者应用 `check_fn` 过滤并返回 OpenAI 格式的 schema。
+4. **注册表过滤** — 解析后的工具名称集合传递给 `registry.get_definitions()`，后者应用 `check_fn` 过滤并返回 model provider 格式的 schema。
 
 5. **动态 schema 修补** — 过滤后，`execute_code`、`browser_cdp` 和 `delegate_task` 等工具的 schema 会被动态调整，仅引用实际通过过滤的工具（防止模型幻觉出不可用的工具）。
 

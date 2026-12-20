@@ -182,7 +182,7 @@ optimized_qa = optimizer.compile(qa, trainset=trainset)
 # You then fine-tune using your LM provider's API
 
 # After fine-tuning, load your model:
-finetuned_lm = dspy.OpenAI(model="ft:gpt-3.5-turbo:your-model-id")
+finetuned_lm = dspy.model provider(model="ft:gpt-3.5-turbo:your-model-id")
 dspy.settings.configure(lm=finetuned_lm)
 ```
 

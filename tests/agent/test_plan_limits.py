@@ -1,7 +1,7 @@
 """agent/plan_limits.py: the one rule (what a full allowance blocks), the suggestions after a usage-window
 refusal (the plan's recommended models that still work), and the copy for surfaces without buttons.
 
-Hermes never switches model on its own; these only describe the limit and what to offer.
+Lobotomy Labs never switches model on its own; these only describe the limit and what to offer.
 """
 
 from __future__ import annotations
@@ -145,7 +145,7 @@ class TestCreditsOption:
 def _agent(model: str, gauges, **state_kw):
     state = SimpleNamespace(is_usage_window=True, gauges=gauges, paused_reason=None, purchased_micros=0,
                             keep_going_on_credits=None, **state_kw)
-    return SimpleNamespace(_credits_state=state, model=model, base_url="https://inference-api.nousresearch.com/v1")
+    return SimpleNamespace(_credits_state=state, model=model, base_url="https://inference-api.github.com/Lobotomy-Labs/v1")
 
 
 class TestLimitHit:
@@ -240,7 +240,7 @@ class TestNextSteps:
 def test_free_picks_come_from_this_profiles_own_portal_entry(monkeypatch):
     """One process holds several profiles' recommended lists side by side: a limit card offers only the
     calling profile's own Portal picks, else its own disk copy; another profile's entry never answers."""
-    from hermes_cli import models as m
+    from lobotomy_cli import models as m
     portal = "https://portal.example.test"
     monkeypatch.setattr(m, "_resolve_nous_portal_url", lambda: portal)
     other = {"freeRecommendedModels": [{"modelName": "other/profile:free"}]}

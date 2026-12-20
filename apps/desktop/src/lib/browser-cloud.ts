@@ -2,17 +2,17 @@ import type {
   DesktopCloudAgentSignInResult,
   DesktopCloudDiscoverResult,
   DesktopCloudStatus,
-  HermesApiRequest
+  Lobotomy LabsApiRequest
 } from '@/global'
 import { signInSavedConnection } from '@/lib/browser-saved-connection-oauth'
 import type { BrowserSavedConnections } from '@/lib/browser-saved-connections'
 import { createCloudMachinesClient } from '@/lib/cloud-machines-client'
 
-type Api = <T>(request: HermesApiRequest) => Promise<T>
+type Api = <T>(request: Lobotomy LabsApiRequest) => Promise<T>
 
 /**
- * Hermes Cloud for the Webapp. Native Desktop lists cloud agents through its own portal browser
- * session; a browser tab has none, so the gateway serving it asks Nous Portal with its own sign-in
+ * Lobotomy Labs Cloud for the Webapp. Native Desktop lists cloud agents through its own portal browser
+ * session; a browser tab has none, so the gateway serving it asks Lobotomy Portal with its own sign-in
  * (`GET /api/cloud/agents`). Signing in to one agent is the serving gateway's saved-connection
  * OAuth, the flow Settings ▸ Gateway already runs here. `machines` is the renderer's REST client
  * over the serving gateway, which holds the Nous accounts and saves their machines.
@@ -23,7 +23,7 @@ export function createBrowserCloudBridge({
 }: {
   api: Api
   relays: BrowserSavedConnections | null
-}): Window['hermesDesktop']['cloud'] {
+}): Window['lobotomyDesktop']['cloud'] {
   const status = async (): Promise<DesktopCloudStatus> => {
     const portal = await api<{ logged_in?: boolean; portal_url?: string }>({ path: '/api/portal' })
 
@@ -33,7 +33,7 @@ export function createBrowserCloudBridge({
   return {
     machines: createCloudMachinesClient({ api }),
     status,
-    // The install signs in to Nous Portal from Settings ▸ Providers; a browser tab cannot run it here.
+    // The install signs in to Lobotomy Portal from Settings ▸ Providers; a browser tab cannot run it here.
     login: async () => ({ ...(await status()), ok: false }),
     logout: async () => ({ ...(await status()), ok: false }),
     // No browser sign-in runs from a tab, so there is none to cancel or link to.
@@ -49,7 +49,7 @@ export function createBrowserCloudBridge({
         return { baseUrl: dashboardUrl, connected: false }
       }
 
-      const label = new URL(dashboardUrl).hostname.split('.')[0] || 'Hermes Cloud'
+      const label = new URL(dashboardUrl).hostname.split('.')[0] || 'Lobotomy Labs Cloud'
       const result = await signInSavedConnection(api, relays, dashboardUrl, { kind: 'cloud', label })
 
       return { baseUrl: dashboardUrl, connected: result.connected, connectionId: result.connectionId }

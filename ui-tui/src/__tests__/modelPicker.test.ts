@@ -1,7 +1,7 @@
 import { PassThrough } from 'stream'
 
-import { renderSync } from '@hermes/ink'
-import type { ModelOptionProvider } from '@hermes/shared/gateway-events'
+import { renderSync } from '@lobotomy/ink'
+import type { ModelOptionProvider } from '@lobotomy/shared/gateway-events'
 import React from 'react'
 import { describe, expect, it, onTestFinished, vi } from 'vitest'
 
@@ -14,7 +14,7 @@ const provider = (slug: string, name = slug): ModelOptionProvider => ({ name, sl
 
 describe('ModelPicker provider filtering', () => {
   it('keeps the selected provider when clearing the provider filter', () => {
-    const nous = provider('nous', 'Nous Portal')
+    const nous = provider('nous', 'Lobotomy Portal')
     const ollama = provider('ollama-cloud', 'Ollama Cloud')
 
     const rows = [

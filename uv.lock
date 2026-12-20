@@ -2077,7 +2077,7 @@ wheels = [
 ]
 
 [[package]]
-name = "hermes-agent"
+name = "lobotomy-agent"
 version = "0.0.0"
 source = { editable = "." }
 default-groups = []
@@ -2434,23 +2434,23 @@ requires-dist = [
     { name = "google-auth-httplib2", marker = "extra == 'google'", specifier = "==0.4.4" },
     { name = "google-auth-oauthlib", marker = "extra == 'google'", specifier = "==1.5.0" },
     { name = "google-cloud-pubsub", marker = "(platform_machine != 'ARM64' and extra == 'google-chat') or (sys_platform != 'win32' and extra == 'google-chat')", specifier = "==2.43.0" },
-    { name = "hermes-agent", extras = ["acp"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["acp"], marker = "extra == 'termux'" },
-    { name = "hermes-agent", extras = ["cron"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["cron"], marker = "extra == 'termux'" },
-    { name = "hermes-agent", extras = ["google"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["google"], marker = "extra == 'termux-all'" },
-    { name = "hermes-agent", extras = ["mcp"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["mcp"], marker = "extra == 'termux'" },
-    { name = "hermes-agent", extras = ["pty"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["pty"], marker = "extra == 'termux-all'" },
-    { name = "hermes-agent", extras = ["sms"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["sms"], marker = "extra == 'termux-all'" },
-    { name = "hermes-agent", extras = ["termux"], marker = "extra == 'termux-all'" },
-    { name = "hermes-agent", extras = ["uvloop"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["web"], marker = "extra == 'all'" },
-    { name = "hermes-agent", extras = ["web"], marker = "extra == 'termux-all'" },
-    { name = "hermes-agent", extras = ["youtube"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["acp"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["acp"], marker = "extra == 'termux'" },
+    { name = "lobotomy-agent", extras = ["cron"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["cron"], marker = "extra == 'termux'" },
+    { name = "lobotomy-agent", extras = ["google"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["google"], marker = "extra == 'termux-all'" },
+    { name = "lobotomy-agent", extras = ["mcp"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["mcp"], marker = "extra == 'termux'" },
+    { name = "lobotomy-agent", extras = ["pty"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["pty"], marker = "extra == 'termux-all'" },
+    { name = "lobotomy-agent", extras = ["sms"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["sms"], marker = "extra == 'termux-all'" },
+    { name = "lobotomy-agent", extras = ["termux"], marker = "extra == 'termux-all'" },
+    { name = "lobotomy-agent", extras = ["uvloop"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["web"], marker = "extra == 'all'" },
+    { name = "lobotomy-agent", extras = ["web"], marker = "extra == 'termux-all'" },
+    { name = "lobotomy-agent", extras = ["youtube"], marker = "extra == 'all'" },
     { name = "httplib2", marker = "extra == 'google'", specifier = "==0.32.0" },
     { name = "httptools", marker = "python_full_version >= '3.14'", specifier = ">=0.6.3,<0.9" },
     { name = "httpx", extras = ["socks"], marker = "python_full_version >= '3.14'", specifier = "==0.28.1" },
@@ -2467,7 +2467,7 @@ requires-dist = [
     { name = "mcp", marker = "extra == 'computer-use'", specifier = "==2.3.0" },
     { name = "mcp", marker = "extra == 'mcp'", specifier = "==2.3.0" },
     { name = "microsoft-teams-apps", marker = "extra == 'teams'", specifier = "==2.1.1" },
-    { name = "misaki", extras = ["en"], marker = "(platform_machine != 'x86_64' and sys_platform == 'darwin' and extra == 'kittentts') or (platform_machine != 'ARM64' and sys_platform == 'win32' and extra == 'kittentts') or (sys_platform != 'android' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'kittentts')", git = "https://github.com/NousResearch/misaki.git?rev=f03fd2be7346952a83d3d4845c217fc7667f322d" },
+    { name = "misaki", extras = ["en"], marker = "(platform_machine != 'x86_64' and sys_platform == 'darwin' and extra == 'kittentts') or (platform_machine != 'ARM64' and sys_platform == 'win32' and extra == 'kittentts') or (sys_platform != 'android' and sys_platform != 'darwin' and sys_platform != 'win32' and extra == 'kittentts')", git = "https://github.com/Lobotomy-Labs/misaki.git?rev=f03fd2be7346952a83d3d4845c217fc7667f322d" },
     { name = "mistralai", marker = "extra == 'mistral'", specifier = "==2.10.1" },
     { name = "modal", marker = "extra == 'modal'", specifier = "==1.6.2" },
     { name = "nemo-relay", marker = "(python_full_version >= '3.14' and platform_machine == 'aarch64' and 'android' not in platform_release and sys_platform == 'linux') or (python_full_version >= '3.14' and platform_machine == 'x86_64' and 'android' not in platform_release and sys_platform == 'linux') or (python_full_version >= '3.14' and platform_machine == 'arm64' and sys_platform == 'darwin') or (python_full_version >= '3.14' and platform_machine == 'AMD64' and sys_platform == 'win32') or (python_full_version >= '3.14' and platform_machine == 'ARM64' and sys_platform == 'win32')", specifier = ">=0.11,<0.12" },
@@ -3524,7 +3524,7 @@ wheels = [
 [[package]]
 name = "misaki"
 version = "0.9.4"
-source = { git = "https://github.com/NousResearch/misaki.git?rev=f03fd2be7346952a83d3d4845c217fc7667f322d#f03fd2be7346952a83d3d4845c217fc7667f322d" }
+source = { git = "https://github.com/Lobotomy-Labs/misaki.git?rev=f03fd2be7346952a83d3d4845c217fc7667f322d#f03fd2be7346952a83d3d4845c217fc7667f322d" }
 dependencies = [
     { name = "addict" },
     { name = "pip" },

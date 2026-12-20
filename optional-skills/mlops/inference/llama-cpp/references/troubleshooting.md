@@ -326,14 +326,14 @@ watch -n 1 free -h     # For RAM
 
 ### API Compatibility Issues
 
-**Problem**: OpenAI client not working with server
+**Problem**: model provider client not working with server
 
 **Fix**:
 ```python
-from openai import OpenAI
+from openai import model provider
 
 # Use correct base URL format
-client = OpenAI(
+client = model provider(
     base_url="http://localhost:8080/v1",  # Include /v1
     api_key="not-needed"
 )

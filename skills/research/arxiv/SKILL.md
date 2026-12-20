@@ -2,11 +2,11 @@
 name: arxiv
 description: "Search arXiv papers by keyword, author, category, or ID."
 version: 1.0.0
-author: Hermes Agent
+author: Lobotomy Labs Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Research, Arxiv, Papers, Academic, Science, API]
     related_skills: [pdf]
 ---
@@ -75,7 +75,7 @@ for i, entry in enumerate(root.findall('a:entry', ns)):
 search_query=all:transformer+attention
 
 # OR
-search_query=all:GPT+OR+all:BERT
+search_query=all:model+OR+all:BERT
 
 # AND NOT
 search_query=all:language+model+ANDNOT+all:vision

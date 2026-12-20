@@ -78,10 +78,10 @@ const ambient = { connectionId: 'gateway-a' as null | string, profile: 'worker_a
 
 vi.mock(import('@/api/client'), async importOriginal => ({
   ...(await importOriginal()),
-  hermesApiAs: vi.fn().mockResolvedValue({})
+  lobotomyApiAs: vi.fn().mockResolvedValue({})
 }))
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/lobotomy', () => ({
   resolveOwnerNow: (owner?: { connectionId?: string; profile?: string }) => ({
     connectionId: owner?.connectionId || ambient.connectionId,
     profile: owner?.profile || ambient.profile

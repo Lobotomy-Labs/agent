@@ -20,7 +20,7 @@ Use the Hub page first, and only fall back to the generic heuristics below when 
 
 ## Quantization Overview
 
-**GGUF** (GPT-Generated Unified Format) - Standard format for llama.cpp models.
+**GGUF** (model-Generated Unified Format) - Standard format for llama.cpp models.
 
 ### Format Comparison
 

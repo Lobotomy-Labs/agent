@@ -17,7 +17,7 @@ description: "通过关键词、作者、分类或 ID 搜索 arXiv 论文"
 | 来源 | 内置（默认安装） |
 | 路径 | `skills/research/arxiv` |
 | 版本 | `1.0.0` |
-| 作者 | Hermes Agent |
+| 作者 | Lobotomy Labs Agent |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
 | 标签 | `Research`, `Arxiv`, `Papers`, `Academic`, `Science`, `API` |
@@ -26,7 +26,7 @@ description: "通过关键词、作者、分类或 ID 搜索 arXiv 论文"
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时所看到的指令内容。
 :::
 
 # arXiv 学术研究
@@ -93,7 +93,7 @@ for i, entry in enumerate(root.findall('a:entry', ns)):
 search_query=all:transformer+attention
 
 # OR
-search_query=all:GPT+OR+all:BERT
+search_query=all:model+OR+all:BERT
 
 # AND NOT
 search_query=all:language+model+ANDNOT+all:vision

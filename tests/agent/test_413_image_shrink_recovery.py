@@ -95,7 +95,7 @@ def _new_test_agent() -> AIAgent:
     ):
         a = AIAgent(
             api_key="test-key-1234567890",
-            base_url="https://inference-api.nousresearch.com/v1",
+            base_url="https://inference-api.github.com/Lobotomy-Labs/v1",
             provider="nous",
             model="google/gemini-4-neon",
             quiet_mode=True,
@@ -400,7 +400,7 @@ class TestEndToEnd413ImageShrinkRecovery:
             record_shrunk_image_replacements,
         )
 
-        agent = SimpleNamespace(provider="nous", base_url="https://inference-api.nousresearch.com/v1", model="google/gemini-4-neon")
+        agent = SimpleNamespace(provider="nous", base_url="https://inference-api.github.com/Lobotomy-Labs/v1", model="google/gemini-4-neon")
         orig = "data:image/png;base64," + "X" * 1000
         shrunk = "data:image/jpeg;base64," + "Y" * 200
         record_shrunk_image_replacements(agent, {orig: shrunk})
@@ -424,7 +424,7 @@ class TestEndToEnd413ImageShrinkRecovery:
             record_shrunk_image_replacements,
         )
 
-        agent = SimpleNamespace(provider="nous", base_url="https://inference-api.nousresearch.com/v1", model="google/gemini-4-neon")
+        agent = SimpleNamespace(provider="nous", base_url="https://inference-api.github.com/Lobotomy-Labs/v1", model="google/gemini-4-neon")
         originals = [f"data:image/png;base64,ORIG_{i:02d}_" + "A" * 200 for i in range(20)]
         pass1 = [f"data:image/jpeg;base64,P1_{i:02d}_" + "B" * 100 for i in range(20)]
         pass2 = [f"data:image/jpeg;base64,P2_{i:02d}_" + "C" * 50 for i in range(20)]

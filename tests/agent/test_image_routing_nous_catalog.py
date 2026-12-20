@@ -1,4 +1,4 @@
-"""Image routing for models served through Nous Portal.
+"""Image routing for models served through Lobotomy Portal.
 
 models.dev has no Nous catalog, so the capability lookup answered "unknown" for
 every Portal model and ``image_input_mode: auto`` described each attachment
@@ -13,9 +13,9 @@ import threading
 
 import pytest
 
-import hermes_cli.models as models_mod
+import lobotomy_cli.models as models_mod
 from agent.image_routing import _lookup_supports_vision, decide_image_input_mode
-from hermes_cli import models_reasoning_caps
+from lobotomy_cli import models_reasoning_caps
 
 
 SEES = "vendor/sees-images-0101"

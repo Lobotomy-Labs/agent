@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-libra
 import { afterEach, expect, test, vi } from 'vitest'
 
 import { ConfirmHost } from '@/components/confirm-host'
-import type { MessagingPlatformInfo } from '@/types/hermes'
+import type { MessagingPlatformInfo } from '@/types/lobotomy'
 
 import { RelayLinkSetup } from './relay-link'
 
@@ -14,7 +14,7 @@ const noAccounts = { platforms: [{ platform: 'telegram', accounts: [], bot_url: 
 const getRelayLinks = vi.fn(async (): Promise<unknown> => noAccounts)
 const unlinkRelayAccount = vi.fn(async (..._args: unknown[]) => ({ ok: true }))
 
-vi.mock('@/hermes', () => ({
+vi.mock('@/lobotomy', () => ({
   getRelayLinks: () => getRelayLinks(),
   getRelayLinkState: (code: string) => getRelayLinkState(code),
   requestRelayLink: (platform: string) => requestRelayLink(platform),
@@ -38,7 +38,7 @@ const telegram = { id: 'telegram', name: 'Telegram' } as MessagingPlatformInfo
 
 // What the Electron IPC bridge throws for a relay router refusal (real Desktop + connector readback).
 const ipcRefusal = (status: number, detail: unknown) =>
-  new Error(`Error invoking remote method 'hermes:api': Error: ${status}: ${JSON.stringify({ detail })}`)
+  new Error(`Error invoking remote method 'lobotomy:api': Error: ${status}: ${JSON.stringify({ detail })}`)
 
 test.each([
   [
@@ -56,7 +56,7 @@ test.each([
     'Start the gateway first: it holds the Team Gateway connection.'
   ],
   [
-    new Error("Error invoking remote method 'hermes:api': Error: Gateway ticket control socket missing"),
+    new Error("Error invoking remote method 'lobotomy:api': Error: Gateway ticket control socket missing"),
     'Gateway ticket control socket missing'
   ]
 ])('a refused link shows the backend sentence, not the IPC envelope', async (error, sentence) => {
@@ -73,12 +73,12 @@ test('a Portal-managed agent is sent to the Portal: no code is minted and nothin
   // A gateway-minted code on a managed agent carries no owner, so its redeem binds nothing.
   getRelayLinks.mockImplementation(async () => ({
     managed_by: 'portal',
-    portal_url: 'https://portal.nousresearch.com/agents',
+    portal_url: 'https://portal.github.com/Lobotomy-Labs/agents',
     platforms: [{ platform: 'telegram', accounts: [{ platformUserId: '7', displayName: 'Ada' }], bot_url: null }]
   }))
   render(<RelayLinkSetup platform={telegram} />)
 
-  expect(await screen.findByRole('button', { name: /Link accounts in Nous Portal/ })).toBeTruthy()
+  expect(await screen.findByRole('button', { name: /Link accounts in Lobotomy Portal/ })).toBeTruthy()
   expect(screen.getByText('Ada')).toBeTruthy()
   expect(screen.queryByRole('button', { name: /Link (another )?Telegram|Unlink/ })).toBeNull()
 })

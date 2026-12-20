@@ -2,11 +2,11 @@
 name: pr-lens
 description: "Draw code changes as animated architecture/data-flow SVGs."
 version: 1.0.0
-author: Coldtea AI (adapted by Nous Research)
+author: Coldtea AI (adapted by Lobotomy Labs)
 license: MIT
 platforms: [linux, macos]
 metadata:
-  hermes:
+  lobotomy:
     tags: [diagrams, pull-requests, code-review, svg]
     category: software-development
     related_skills: []
@@ -85,7 +85,7 @@ Run all commands with the terminal tool from the repository root.
 
    Attach the views a reviewer needs and leave the rest in `.pr-lens/`: the top architecture view first, then a data flow if the change has a sequence worth following. Two diagrams usually beat four.
 
-6. **Optional automation:** `npx @coldtea/pr-lens-cli@latest analyze --base <ref>` does steps 1–2 by asking a provider (Gemini, OpenAI, or any `/chat/completions` endpoint) with a key of your own. That is the only path here that needs one; normally you author the document yourself.
+6. **Optional automation:** `npx @coldtea/pr-lens-cli@latest analyze --base <ref>` does steps 1–2 by asking a provider (Gemini, model provider, or any `/chat/completions` endpoint) with a key of your own. That is the only path here that needs one; normally you author the document yourself.
 
 ## What makes a document worth reading
 
@@ -131,7 +131,7 @@ Validator failure codes:
 Smoke test (live-verified 2026-09-12 with `@coldtea/pr-lens-cli` via npx, node on Linux):
 
 ```bash
-cp references/example.graph.json ~/.hermes/cache/scratch/prlens-smoke/ && cd ~/.hermes/cache/scratch/prlens-smoke
+cp references/example.graph.json ~/.lobotomy/cache/scratch/prlens-smoke/ && cd ~/.lobotomy/cache/scratch/prlens-smoke
 npx -y @coldtea/pr-lens-cli@latest validate example.graph.json
 # ✓ example.graph.json — graph document · 3 lanes, 10 nodes, 13 edges, 1 flow · 6 walkthrough steps
 npx -y @coldtea/pr-lens-cli@latest render example.graph.json --theme light

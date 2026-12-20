@@ -232,7 +232,7 @@ for batch in train_dataloader:
 import torch
 from accelerate import Accelerator
 from accelerate.utils import MegatronLMPlugin
-from transformers import GPT2Config, GPT2LMHeadModel
+from transformers import model2Config, model2LMHeadModel
 
 def main():
     # Megatron configuration
@@ -250,12 +250,12 @@ def main():
     )
 
     # Model
-    config = GPT2Config(
+    config = model2Config(
         n_layer=24,
         n_head=16,
         n_embd=1024,
     )
-    model = GPT2LMHeadModel(config)
+    model = model2LMHeadModel(config)
 
     # Optimizer
     optimizer = torch.optim.AdamW(model.parameters(), lr=6e-4)

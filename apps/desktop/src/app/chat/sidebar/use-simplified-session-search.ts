@@ -1,9 +1,9 @@
 import { useStore } from '@nanostores/react'
 import { useEffect, useState } from 'react'
 
-import { capabilityScoped, getApiRequestConnection, hermesApi } from '@/api/client'
-import type { SessionInfo, SessionSearchResponse } from '@/hermes'
-import { CANONICAL_CHAT_TITLE } from '@/plugins/hermes-bots/canonical-chat'
+import { capabilityScoped, getApiRequestConnection, lobotomyApi } from '@/api/client'
+import type { SessionInfo, SessionSearchResponse } from '@/lobotomy'
+import { CANONICAL_CHAT_TITLE } from '@/plugins/lobotomy-bots/canonical-chat'
 import { $fleetRoster } from '@/store/fleet-roster'
 import { $profiles } from '@/store/profile'
 
@@ -71,7 +71,7 @@ export function useSimplifiedSessionSearch(query: string) {
     const timer = window.setTimeout(async () => {
       const results = await Promise.allSettled(
         targets.map(async scope => {
-          const response = await hermesApi<SessionSearchResponse>({
+          const response = await lobotomyApi<SessionSearchResponse>({
             ...capabilityScoped(scope),
             path: `/api/sessions/search?q=${encodeURIComponent(query)}&profile=${encodeURIComponent(scope.profile)}`
           })

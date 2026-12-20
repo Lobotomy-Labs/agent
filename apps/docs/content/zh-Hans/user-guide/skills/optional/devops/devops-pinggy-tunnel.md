@@ -14,10 +14,10 @@ description: "通过 Pinggy 实现零安装 SSH localhost 隧道"
 
 | | |
 |---|---|
-| 来源 | 可选 — 使用 `hermes skills install official/devops/pinggy-tunnel` 安装 |
+| 来源 | 可选 — 使用 `lobotomy skills install official/devops/pinggy-tunnel` 安装 |
 | 路径 | `optional-skills/devops/pinggy-tunnel` |
 | 版本 | `0.1.0` |
-| 作者 | Teknium (teknium1), Hermes Agent |
+| 作者 | Teknium (teknium1), Lobotomy Labs Agent |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
 | 标签 | `Pinggy`, `Tunnel`, `Networking`, `SSH`, `Webhook`, `Localhost` |
@@ -26,7 +26,7 @@ description: "通过 Pinggy 实现零安装 SSH localhost 隧道"
 ## 参考：完整 SKILL.md
 
 :::info
-以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
+以下是 Lobotomy Labs 在触发此 skill 时加载的完整 skill 定义。这是 skill 激活时 agent 所看到的指令内容。
 :::
 
 # Pinggy Tunnel Skill
@@ -242,7 +242,7 @@ tail -f /tmp/webhook-hits.log
 
 ### 配方 2——通过 HTTP/SSE 暴露 MCP 服务器
 
-当远程 MCP 客户端（另一台机器上的 Claude Desktop、队友的编辑器等）需要访问本地运行的 MCP 服务器时使用。仅适用于使用 HTTP transport 的 MCP 服务器——stdio 模式的服务器无法被隧道。
+当远程 MCP 客户端（另一台机器上的 model Desktop、队友的编辑器等）需要访问本地运行的 MCP 服务器时使用。仅适用于使用 HTTP transport 的 MCP 服务器——stdio 模式的服务器无法被隧道。
 
 ```bash
 # 1. 以 HTTP 模式启动 MCP 服务器（示例：端口 8765 上的 FastMCP 服务器）
@@ -263,7 +263,7 @@ echo "MCP URL: $URL"
 echo "Bearer token: $TOKEN"
 ```
 
-远程客户端使用 `Authorization: Bearer $TOKEN` 连接到 `$URL`。Hermes 原生 MCP 客户端配置：`{"transport": "http", "url": "<URL>", "headers": {"Authorization": "Bearer <TOKEN>"}}`。
+远程客户端使用 `Authorization: Bearer $TOKEN` 连接到 `$URL`。Lobotomy Labs 原生 MCP 客户端配置：`{"transport": "http", "url": "<URL>", "headers": {"Authorization": "Bearer <TOKEN>"}}`。
 
 ### 配方 3——暴露本地 LLM 端点（Ollama / vLLM / llama.cpp）
 
@@ -286,7 +286,7 @@ echo "Token:    $TOKEN"
 curl -s "$URL/api/tags" -H "Authorization: Bearer $TOKEN" | head
 ```
 
-`co` 启用 CORS，使浏览器调用方可以访问端点。纯后端调用方可去掉 `co`。对于兼容 OpenAI 的 vLLM/llama.cpp 端点，调用方使用基础 URL `$URL/v1` 加 `Authorization: Bearer $TOKEN`——但请注意 Pinggy 不会修改请求体中的任何内容，因此本地服务器实际上会看到 Pinggy 的 token；本地服务器应配置为忽略认证（它已在 `127.0.0.1` 上），让 Pinggy 负责门控。
+`co` 启用 CORS，使浏览器调用方可以访问端点。纯后端调用方可去掉 `co`。对于兼容 model provider 的 vLLM/llama.cpp 端点，调用方使用基础 URL `$URL/v1` 加 `Authorization: Bearer $TOKEN`——但请注意 Pinggy 不会修改请求体中的任何内容，因此本地服务器实际上会看到 Pinggy 的 token；本地服务器应配置为忽略认证（它已在 `127.0.0.1` 上），让 Pinggy 负责门控。
 
 ### 配方 4——用一次性密码共享开发服务器
 

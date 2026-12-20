@@ -14,7 +14,7 @@ Embedding database for RAG and semantic search.
 
 | | |
 |---|---|
-| Source | Optional — install with `hermes skills install official/mlops/chroma` |
+| Source | Optional — install with `lobotomy skills install official/mlops/chroma` |
 | Path | `optional-skills/mlops/chroma` |
 | Version | `1.0.0` |
 | Author | Orchestra Research |
@@ -26,7 +26,7 @@ Embedding database for RAG and semantic search.
 ## Reference: full SKILL.md
 
 :::info
-The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
+The following is the complete skill definition that Lobotomy Labs loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
 # Chroma - Open-Source Embedding Database
@@ -105,7 +105,7 @@ collection = client.create_collection("my_docs")
 # With custom embedding function
 from chromadb.utils import embedding_functions
 
-openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+openai_ef = embedding_functions.model providerEmbeddingFunction(
     api_key="your-key",
     model_name="text-embedding-3-small"
 )
@@ -244,12 +244,12 @@ collection = client.create_collection("my_docs")
 # Default model: all-MiniLM-L6-v2
 ```
 
-### OpenAI
+### model provider
 
 ```python
 from chromadb.utils import embedding_functions
 
-openai_ef = embedding_functions.OpenAIEmbeddingFunction(
+openai_ef = embedding_functions.model providerEmbeddingFunction(
     api_key="your-key",
     model_name="text-embedding-3-small"
 )
@@ -328,7 +328,7 @@ results = collection.query(
 
 ```python
 from langchain_chroma import Chroma
-from langchain_openai import OpenAIEmbeddings
+from langchain_openai import model providerEmbeddings
 from langchain.text_splitter import RecursiveCharacterTextSplitter
 
 # Split documents
@@ -338,7 +338,7 @@ docs = text_splitter.split_documents(documents)
 # Create Chroma vector store
 vectorstore = Chroma.from_documents(
     documents=docs,
-    embedding=OpenAIEmbeddings(),
+    embedding=model providerEmbeddings(),
     persist_directory="./chroma_db"
 )
 

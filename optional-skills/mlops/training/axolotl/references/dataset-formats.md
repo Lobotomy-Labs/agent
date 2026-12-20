@@ -143,7 +143,7 @@ By using delimiters (<|im_start|> and <|im_end|>), a prompt separates different 
 
 Older conversation datasets with the following format are colloquially called sharegpt datasets.
 
-Newer conversation datasets usually follow the OpenAI format.
+Newer conversation datasets usually follow the model provider format.
 
 Axolotl supports both as well as allowing customization of any kind of key.
 
@@ -151,7 +151,7 @@ To properly use this method, it is important to identify three things:
 
 Which chat_template would you use?
 
-What are the keys in your dataset, and what are the possible roles? For example, in OpenAI format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
+What are the keys in your dataset, and what are the possible roles? For example, in model provider format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
 
 What do you want to mask? For instance, only assistant messages, only last message, or nothing.
 
@@ -161,7 +161,7 @@ However, it is also possible to use the already configured template within the t
 
 One last but powerful approach is to bring your own template. This can be set via:
 
-We currently default to OpenAI format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
+We currently default to model provider format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
 
 If your dataset format is different, here are the keys you should check (with their defaults):
 
@@ -266,17 +266,17 @@ Most configs can be adapted as follows:
 
 We recommend checking the below examples for other usecases.
 
-(Legacy) Using the default chat template in the tokenizer_config.json on OpenAI messages format, training on only last message.
+(Legacy) Using the default chat template in the tokenizer_config.json on model provider messages format, training on only last message.
 
 If you receive an error like “chat_template choice is tokenizer_default but tokenizer’s chat_template is null.”, it means the tokenizer does not have a default chat_template. Follow the examples below instead to set a custom chat_template.
 
-Using the gemma chat template to override the tokenizer_config.json’s chat template on OpenAI messages format, training on all assistant messages.
+Using the gemma chat template to override the tokenizer_config.json’s chat template on model provider messages format, training on all assistant messages.
 
 If you want to use built-in chat_template, use chat_template: tokenizer_default (this is set by default).
 
-Using the tokenizer_config.json’s chat template or chatml as fallback if the former’s chat template does not exist, on OpenAI messages format, training on all assistant messages.
+Using the tokenizer_config.json’s chat template or chatml as fallback if the former’s chat template does not exist, on model provider messages format, training on all assistant messages.
 
-Using a custom jinja template on OpenAI messages format, training on all assistant messages.
+Using a custom jinja template on model provider messages format, training on all assistant messages.
 
 Please make sure that your tokenizer.eos_token is same as EOS (End-of-Sequence) token in template. Otherwise, set eos_token under special_tokens:.
 
@@ -312,7 +312,7 @@ For example, a content can look like:
 
 After split, it will look like:
 
-ShareGPT is deprecated!. Please see chat_template section.
+Sharemodel is deprecated!. Please see chat_template section.
 
 **Examples:**
 
@@ -611,7 +611,7 @@ By using delimiters (<|im_start|> and <|im_end|>), a prompt separates different 
 
 Older conversation datasets with the following format are colloquially called sharegpt datasets.
 
-Newer conversation datasets usually follow the OpenAI format.
+Newer conversation datasets usually follow the model provider format.
 
 Axolotl supports both as well as allowing customization of any kind of key.
 
@@ -619,7 +619,7 @@ To properly use this method, it is important to identify three things:
 
 Which chat_template would you use?
 
-What are the keys in your dataset, and what are the possible roles? For example, in OpenAI format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
+What are the keys in your dataset, and what are the possible roles? For example, in model provider format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
 
 What do you want to mask? For instance, only assistant messages, only last message, or nothing.
 
@@ -629,7 +629,7 @@ However, it is also possible to use the already configured template within the t
 
 One last but powerful approach is to bring your own template. This can be set via:
 
-We currently default to OpenAI format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
+We currently default to model provider format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
 
 If your dataset format is different, here are the keys you should check (with their defaults):
 
@@ -824,7 +824,7 @@ By using delimiters (<|im_start|> and <|im_end|>), a prompt separates different 
 
 Older conversation datasets with the following format are colloquially called sharegpt datasets.
 
-Newer conversation datasets usually follow the OpenAI format.
+Newer conversation datasets usually follow the model provider format.
 
 Axolotl supports both as well as allowing customization of any kind of key.
 
@@ -832,7 +832,7 @@ To properly use this method, it is important to identify three things:
 
 Which chat_template would you use?
 
-What are the keys in your dataset, and what are the possible roles? For example, in OpenAI format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
+What are the keys in your dataset, and what are the possible roles? For example, in model provider format, the keys would be messages, role, and content, respectively, whereas the possible roles are system, user, and assistant.
 
 What do you want to mask? For instance, only assistant messages, only last message, or nothing.
 
@@ -842,7 +842,7 @@ However, it is also possible to use the already configured template within the t
 
 One last but powerful approach is to bring your own template. This can be set via:
 
-We currently default to OpenAI format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
+We currently default to model provider format for dataset keys, so if that’s your current dataset format, there’s nothing to do here.
 
 If your dataset format is different, here are the keys you should check (with their defaults):
 

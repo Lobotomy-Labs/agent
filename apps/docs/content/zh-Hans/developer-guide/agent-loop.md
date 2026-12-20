@@ -16,7 +16,7 @@ description: "AIAgent 执行流程、API 模式、工具、回调及回退行为
 - 选择正确的 provider/API 模式（`chat_completions`、`codex_responses`、`anthropic_messages`）
 - 发起支持取消操作的可中断模型调用
 - 执行工具调用（顺序执行或通过线程池并发执行）
-- 以 OpenAI 消息格式维护对话历史
+- 以 model provider 消息格式维护对话历史
 - 处理压缩、重试和回退模型切换
 - 跨父 agent 和子 agent 追踪迭代预算
 - 在上下文丢失前将持久化内存刷写到磁盘
@@ -40,17 +40,17 @@ result = agent.run_conversation(
 
 ## API 模式
 
-Hermes 支持五种 API 执行模式，通过 provider 选择、显式参数和 base URL 启发式规则来确定：
+Lobotomy Labs 支持五种 API 执行模式，通过 provider 选择、显式参数和 base URL 启发式规则来确定：
 
 | API 模式 | 用途 | 客户端类型 |
 |----------|------|-----------|
-| `chat_completions` | 兼容 OpenAI 的端点（OpenRouter、自定义及大多数 provider） | `openai.OpenAI` |
-| `codex_responses` | OpenAI Codex / Responses API | `openai.OpenAI`（使用 Responses 格式） |
-| `anthropic_messages` | 原生 Anthropic Messages API | 通过适配器使用 `anthropic.Anthropic` |
+| `chat_completions` | 兼容 model provider 的端点（OpenRouter、自定义及大多数 provider） | `openai.model provider` |
+| `codex_responses` | model provider Codex / Responses API | `openai.model provider`（使用 Responses 格式） |
+| `anthropic_messages` | 原生 model provider Messages API | 通过适配器使用 `anthropic.model provider` |
 | `bedrock_converse` | AWS Bedrock Converse API | 通过 `agent/bedrock_adapter.py` 使用 `boto3` Bedrock runtime 客户端 |
 | `codex_app_server` | Codex app-server（基于 stdio 的 JSON-RPC） | `agent/transports/codex_app_server.py` |
 
-模式决定了消息的格式化方式、工具调用的结构、响应的解析方式，以及缓存/流式传输的工作方式。所有模式在 API 调用前后均收敛到相同的内部消息格式（OpenAI 风格的 `role`/`content`/`tool_calls` dict）。
+模式决定了消息的格式化方式、工具调用的结构、响应的解析方式，以及缓存/流式传输的工作方式。所有模式在 API 调用前后均收敛到相同的内部消息格式（model provider 风格的 `role`/`content`/`tool_calls` dict）。
 
 **模式解析顺序：**
 1. 显式 `api_mode` 构造函数参数（最高优先级）
@@ -69,11 +69,11 @@ run_conversation()
   3. 构建或复用已缓存的系统 prompt（system_prompt.py + prompt_builder.py）
   4. 检查是否需要预检压缩（上下文超过 50%）
   5. 从对话历史构建 API 消息
-     - chat_completions：直接使用 OpenAI 格式
+     - chat_completions：直接使用 model provider 格式
      - codex_responses：转换为 Responses API 输入项
      - anthropic_messages：通过 anthropic_adapter.py 转换
   6. 注入临时 prompt 层（预算警告、上下文压力提示）
-  7. 若使用 Anthropic，应用 prompt 缓存标记
+  7. 若使用 model provider，应用 prompt 缓存标记
   8. 发起可中断的 API 调用（_interruptible_api_call）
   9. 解析响应：
      - 若有 tool_calls：执行工具，追加结果，回到步骤 5
@@ -82,7 +82,7 @@ run_conversation()
 
 ### 消息格式
 
-所有消息在内部均使用兼容 OpenAI 的格式：
+所有消息在内部均使用兼容 model provider 的格式：
 
 ```python
 {"role": "system", "content": "..."}
@@ -218,7 +218,7 @@ agent 通过 `IterationBudget` 追踪迭代次数：
 每轮结束后：
 - 消息保存到 session 存储（通过 `persistence/` 存储接口使用 SQLite）
 - 内存变更刷写到 `MEMORY.md` / `USER.md`
-- 可通过 `/resume` 或 `hermes chat --resume` 恢复 session
+- 可通过 `/resume` 或 `lobotomy chat --resume` 恢复 session
 
 ## 关键源文件
 
@@ -228,7 +228,7 @@ agent 通过 `IterationBudget` 追踪迭代次数：
 | `agent/prompt_builder.py` | 从内存、技能、上下文文件和个性组装系统 prompt |
 | `agent/context_engine.py` | ContextEngine ABC——可插拔的上下文管理 |
 | `agent/context_compressor.py` | 默认引擎——有损摘要算法 |
-| `agent/prompt_caching.py` | Anthropic prompt 缓存标记和缓存指标 |
+| `agent/prompt_caching.py` | model provider prompt 缓存标记和缓存指标 |
 | `agent/auxiliary_client.py` | 用于辅助任务的辅助 LLM 客户端（视觉、摘要） |
 | `tools/schemas.py`, `tools/calls.py` | 工具 schema 集合，`handle_function_call()` 分发 |
 

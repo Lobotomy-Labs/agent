@@ -29,7 +29,7 @@ a citation dump at the end of a paragraph or document.
 
 ## Verbatim quotes ground claims
 
-WebGPT (arXiv:2112.09332) collects verbatim quotes at browse time and composes
+Webmodel (arXiv:2112.09332) collects verbatim quotes at browse time and composes
 answers from them. The practical rule for this skill: when a claim carries a
 figure, date, name, or quantity, take it from the source's own words rather
 than paraphrasing from a summary of a summary. Each summarization hop is a
@@ -50,7 +50,7 @@ to read:
   chat) are exempted by instruction, not by a separate classifier
 
 Perplexity forbids raw URLs in the answer because its UI renders source cards.
-Hermes has no such UI layer in chat or in a written file, so this skill renders
+Lobotomy Labs has no such UI layer in chat or in a written file, so this skill renders
 the id → URL list explicitly instead.
 
 ## Related in-tree implementation

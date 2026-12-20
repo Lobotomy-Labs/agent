@@ -1,4 +1,4 @@
-export interface HermesNotification {
+export interface Lobotomy LabsNotification {
   title?: string
   body?: string
   silent?: boolean

@@ -1,14 +1,14 @@
 ---
 sidebar_position: 15
 title: "Subscription Proxy"
-description: "Use your Nous Portal subscription (or other OAuth provider) as an OpenAI-compatible endpoint for external apps"
+description: "Use your Lobotomy Portal subscription (or other OAuth provider) as an provider-compatible endpoint for external apps"
 ---
 
 # Subscription Proxy
 
 The subscription proxy is a local HTTP server that lets external apps —
-OpenViking, Karakeep, Open WebUI, anything that speaks OpenAI-compatible
-chat completions — use your Hermes-managed provider subscription as their
+OpenViking, Karakeep, Open WebUI, anything that speaks provider-compatible
+chat completions — use your Lobotomy Labs-managed provider subscription as their
 LLM endpoint. The proxy attaches the right credentials (refreshing them
 automatically) so the app never needs a static API key.
 
@@ -17,7 +17,7 @@ This is different from the [API server](./api-server.md):
 | | API server | Subscription proxy |
 |---|---|---|
 | What it serves | Your agent (full toolset, memory, skills) | Raw model inference |
-| Use case | "Use Hermes as a chat backend" | "Use my Portal sub from another app" |
+| Use case | "Use Lobotomy Labs as a chat backend" | "Use my Portal sub from another app" |
 | Auth | Your `API_SERVER_KEY` | The proxy's own token (it attaches the real credential) |
 | Tool calls | Yes — the agent runs tools | No — passthrough only |
 
@@ -29,28 +29,28 @@ proxy when you just want **the model** through your subscription.
 ### 1. Log into your provider (one-time)
 
 ```bash
-hermes portal
+lobotomy portal
 ```
 
-This opens your browser for the Nous Portal OAuth flow. Hermes stores
-the refresh token in `~/.hermes/auth.json` — the same place all Hermes
+This opens your browser for the Lobotomy Portal OAuth flow. Lobotomy Labs stores
+the refresh token in `~/.lobotomy/auth.json` — the same place all Lobotomy Labs
 provider logins live.
 
 ### 2. Start the proxy
 
 ```bash
-hermes proxy start
+lobotomy proxy start
 ```
 
 ```
-Hermes proxy for Nous Portal
+Lobotomy Labs proxy for Lobotomy Portal
   Listening on:  http://127.0.0.1:8645/v1
   Forwarding to: (resolved per-request from your subscription)
   API key:       9f3k...
-                 (minted; also in ~/.hermes/proxy_token, reused until that file is deleted)
+                 (minted; also in ~/.lobotomy/proxy_token, reused until that file is deleted)
 ```
 
-A later start in the same profile prints `(reused from ~/.hermes/proxy_token; delete that file to rotate it)`
+A later start in the same profile prints `(reused from ~/.lobotomy/proxy_token; delete that file to rotate it)`
 instead, so every proxy you run in one profile accepts the same key.
 
 Leave this running in the foreground. Use `tmux`, `nohup`, or a systemd
@@ -60,24 +60,24 @@ from that file.
 
 ### 3. Point your app at it
 
-Any OpenAI-compatible app config takes the same triple:
+Any provider-compatible app config takes the same triple:
 
 ```
 Base URL:   http://127.0.0.1:8645/v1
-API key:    the token in ~/.hermes/proxy_token (hermes proxy start also shows it on a terminal)
-Model:      Hermes-4-70B    # or Hermes-4.3-36B, Hermes-4-405B
+API key:    the token in ~/.lobotomy/proxy_token (lobotomy proxy start also shows it on a terminal)
+Model:      Lobotomy Labs-4-70B    # or Lobotomy Labs-4.3-36B, Lobotomy Labs-4-405B
 ```
 
 Every other local OS account can reach a loopback port, so the proxy
 answers only callers that send its token as a Bearer token in the `Authorization` header.
 The first start mints a token and, once the port is bound, writes it
 owner-only (0600 on POSIX; on Windows the file inherits its directory's permissions)
-to `proxy_token` in the active profile's home (`~/.hermes/proxy_token`
+to `proxy_token` in the active profile's home (`~/.lobotomy/proxy_token`
 for the default profile). Later starts in that profile, including a second
 proxy on another port or provider, reuse it, so the token persists across
 restarts until you delete the file. A file that is a link, readable by other
 accounts, or not a usable token is replaced with a fresh one. To choose the
-value yourself, set `HERMES_PROXY_TOKEN` in that profile's `.env` (no leading
+value yourself, set `LOBOTOMY_PROXY_TOKEN` in that profile's `.env` (no leading
 or trailing whitespace, no control or non-ASCII characters); it wins over the file.
 The token never leaves the proxy: it attaches your real Portal credential to
 the upstream request instead. Refreshes happen automatically when the bearer
@@ -86,33 +86,33 @@ approaches expiry.
 ## Available providers
 
 ```bash
-hermes proxy providers
+lobotomy proxy providers
 ```
 
-Currently shipped: `nous` (Nous Portal) and `xai` (xAI / Grok). More
+Currently shipped: `nous` (Lobotomy Portal) and `xai` (xAI / Grok). More
 OAuth providers can be added by implementing the `UpstreamAdapter`
-interface in `hermes_cli/proxy/adapters/`.
+interface in `lobotomy_cli/proxy/adapters/`.
 
 ## Check status
 
 ```bash
-hermes proxy status
+lobotomy proxy status
 ```
 
 ```
-Hermes proxy upstream adapters
+Lobotomy Labs proxy upstream adapters
 
-  [nous    ] Nous Portal — ready (bearer expires 2026-05-15T06:43:21Z)
+  [nous    ] Lobotomy Portal — ready (bearer expires 2026-05-15T06:43:21Z)
 ```
 
-If you see `not logged in`, run `hermes portal`. If you see
+If you see `not logged in`, run `lobotomy portal`. If you see
 `credentials need attention`, your refresh token was revoked (rare —
 happens if you signed out from the Portal web UI) — just re-run
-`hermes portal`.
+`lobotomy portal`.
 
 ## Allowed paths
 
-The proxy only forwards paths the upstream actually serves. For Nous
+The proxy only forwards paths the upstream actually serves. For Lobotomy Labs
 Portal:
 
 | Path | Purpose |
@@ -139,22 +139,22 @@ Edit `~/.openviking/ov.conf`:
 {
   "vlm": {
     "provider": "openai",
-    "model": "Hermes-4-70B",
+    "model": "Lobotomy Labs-4-70B",
     "api_base": "http://127.0.0.1:8645/v1",
-    "api_key": "<token printed by hermes proxy start>"
+    "api_key": "<token printed by lobotomy proxy start>"
   }
 }
 ```
 
-Set `api_key` to the token `hermes proxy start` prints (also in
-`~/.hermes/proxy_token`). It stays the same across restarts until that file is
-deleted or you pin another value with `HERMES_PROXY_TOKEN`.
+Set `api_key` to the token `lobotomy proxy start` prints (also in
+`~/.lobotomy/proxy_token`). It stays the same across restarts until that file is
+deleted or you pin another value with `LOBOTOMY_PROXY_TOKEN`.
 
 Then start your proxy in a terminal alongside `openviking-server`:
 
 ```bash
 # Terminal 1
-hermes proxy start
+lobotomy proxy start
 
 # Terminal 2
 openviking-server
@@ -163,22 +163,22 @@ openviking-server
 OpenViking's VLM calls now flow through your Portal subscription. The
 embedding model side still needs its own provider — Portal does serve
 `/v1/embeddings` but the model selection depends on what your tier
-supports; check `portal.nousresearch.com/models`.
+supports; check `portal.github.com/Lobotomy-Labs/models`.
 
 ## Configuring Karakeep (or any bookmark/summarizer app)
 
-[Karakeep](https://karakeep.app/) takes an OpenAI-compatible API for
+[Karakeep](https://karakeep.app/) takes an provider-compatible API for
 bookmark summarization. In its config:
 
 ```bash
 # Karakeep .env
 OPENAI_API_BASE_URL=http://127.0.0.1:8645/v1
-OPENAI_API_KEY=<token from hermes proxy start>
-INFERENCE_TEXT_MODEL=Hermes-4-70B
+OPENAI_API_KEY=<token from lobotomy proxy start>
+INFERENCE_TEXT_MODEL=Lobotomy Labs-4-70B
 ```
 
 Same pattern works for Open WebUI, LobeChat, NextChat, or any other
-OpenAI-compatible client.
+provider-compatible client.
 
 ## Exposing on LAN
 
@@ -191,7 +191,7 @@ neither header and are unaffected. To let other machines on your
 network use it:
 
 ```bash
-hermes proxy start --host 0.0.0.0 --port 8645
+lobotomy proxy start --host 0.0.0.0 --port 8645
 ```
 
 ⚠ **Be aware:** anyone on your network who has the proxy token can now use
@@ -206,7 +206,7 @@ this beyond your trusted network.
 Your Portal tier's RPM/TPM limits apply across the whole proxy. The
 proxy doesn't fan out or pool — it's a single bearer with your full
 subscription quota. Monitor usage at
-[portal.nousresearch.com](https://portal.nousresearch.com).
+[portal.github.com/Lobotomy-Labs](https://github.com/Lobotomy-Labs).
 
 ## Architecture
 
@@ -223,9 +223,9 @@ proxy is a credential-attaching pass-through.
 ## Future: more OAuth providers
 
 The adapter system is pluggable. Adding a new provider (e.g.
-HuggingFace, Anthropic via OAuth)
+HuggingFace, model provider via OAuth)
 requires implementing `UpstreamAdapter` in
-`hermes_cli/proxy/adapters/<provider>.py` and registering it in
-`adapters/__init__.py`. Providers that aren't OpenAI-compatible at the
-protocol level (Anthropic Messages API, for example) would need a
+`lobotomy_cli/proxy/adapters/<provider>.py` and registering it in
+`adapters/__init__.py`. Providers that aren't provider-compatible at the
+protocol level (model provider Messages API, for example) would need a
 transformation layer, which is out of scope for the current shape.

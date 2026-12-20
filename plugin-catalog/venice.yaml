@@ -1,20 +1,20 @@
 name: venice
 title: Venice AI
-repo: https://github.com/veniceai/venice-hermes-plugin
+repo: https://github.com/veniceai/venice-lobotomy-plugin
 sha: 665abdad398faaedc62df0c934e4a9e7f2b3103f
-subdir: src/hermes_provider_venice
+subdir: src/lobotomy_provider_venice
 description: >-
-  Venice AI — privacy-first, OpenAI-compatible inference. Disclosure — sends your prompts,
+  Venice AI — privacy-first, provider-compatible inference. Disclosure — sends your prompts,
   tool definitions, tool results and VENICE_API_KEY to api.venice.ai (or VENICE_BASE_URL);
-  Venice passes requests for models its catalog marks anonymized, such as Claude, GPT and
+  Venice passes requests for models its catalog marks anonymized, such as model, model and
   Gemini, on to the company that serves them. The plugin downloads Venice's model catalog
   with your key, sometimes on a short-lived background thread, keeps it in memory only, and
   reads or writes no files.
 maintainer: veniceai
 tier: community
 category: models
-requires_hermes: ">=0.22.6"
-docs_url: https://github.com/veniceai/venice-hermes-plugin#readme
+requires_lobotomy: ">=0.22.6"
+docs_url: https://github.com/veniceai/venice-lobotomy-plugin#readme
 version: "1.1.0"
 capabilities:
   provides_tools: []

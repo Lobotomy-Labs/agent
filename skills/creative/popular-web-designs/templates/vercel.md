@@ -1,7 +1,7 @@
 # Design System: Vercel
 
 
-> **Hermes Agent — Implementation Notes**
+> **Lobotomy Labs Agent — Implementation Notes**
 >
 > The original site uses proprietary fonts. For self-contained HTML output, use these CDN substitutes:
 > - **Primary:** `Geist` | **Mono:** `Geist Mono`
@@ -181,7 +181,7 @@ What distinguishes Vercel from other monochrome design systems is its shadow-as-
 - The visual metaphor for Vercel's core value proposition
 
 **Trust Bar / Logo Grid**
-- Company logos (Perplexity, ChatGPT, Cursor, etc.) in grayscale
+- Company logos (Perplexity, Chatmodel, Cursor, etc.) in grayscale
 - Horizontal scroll or grid layout
 - Subtle `#ebebeb` border separation
 

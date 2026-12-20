@@ -15,7 +15,7 @@ from agent.error_classifier import (
     _extract_error_code,
     _classify_402,
 )
-from tests.hermes_cli.anon_portal import make_jwt
+from tests.lobotomy_cli.anon_portal import make_jwt
 
 
 # ── Helper: mock API errors ────────────────────────────────────────────
@@ -203,7 +203,7 @@ class TestClassifyApiError:
                 "status": 404,
                 "message": (
                     "Model 'gpt-5' is not available on the Free Tier. "
-                    "Upgrade at https://portal.nousresearch.com or pick a free model."
+                    "Upgrade at https://portal.github.com/Lobotomy-Labs or pick a free model."
                 ),
             },
         )
@@ -221,7 +221,7 @@ class TestClassifyApiError:
                 "message": (
                     "Model 'openai/gpt-5.5-pro' requires available credits. "
                     "Your account balance is too low to use paid models — "
-                    "add credits at https://portal.nousresearch.com or pick a free model."
+                    "add credits at https://portal.github.com/Lobotomy-Labs or pick a free model."
                 ),
             },
         )
@@ -1889,7 +1889,7 @@ class TestServerInjectedParameterRejection:
 
     The Codex backend (chatgpt.com/backend-api/codex) intermittently adds
     ``prompt_cache_retention`` to its own upstream call and then rejects it,
-    so an identical request succeeds on retry ~80% of the time.  Hermes never
+    so an identical request succeeds on retry ~80% of the time.  Lobotomy Labs never
     sends that field on this route, so the 400 is not a deterministic
     request-shape error and must stay retryable instead of aborting the turn.
     """
@@ -1988,7 +1988,7 @@ class TestServerInjectedParameterRejection:
         assert result.retryable is False
 
     def test_retention_rejection_from_meta_host_stays_non_retryable(self):
-        """Boundary: on api.meta.ai / Bedrock Mantle Hermes DOES send
+        """Boundary: on api.meta.ai / Bedrock Mantle Lobotomy Labs DOES send
         ``prompt_cache_retention`` deliberately, so a rejection there is a
         real client-side request error and must not be retried blindly."""
         e = MockAPIError(
@@ -2080,7 +2080,7 @@ class TestNousWelcomeTier:
         assert "reset_at" not in result.error_context
 
     def test_anonymous_jwt_on_the_paid_host_is_deterministic(self):
-        body = {"status": 400, "message": "Anonymous accounts must use https://welcome-api.nousresearch.com for inference."}
+        body = {"status": 400, "message": "Anonymous accounts must use https://welcome-api.github.com/Lobotomy-Labs for inference."}
         err = MockAPIError(f"Error code: 400 - {body}", status_code=400, body=body)
         result = classify_api_error(err, provider="nous", api_key=make_jwt(), model="nous/welcome")
         assert result.reason == FailoverReason.format_error
@@ -2088,7 +2088,7 @@ class TestNousWelcomeTier:
         assert result.error_context["welcome_route"] == "anon_on_paid_host"
 
     def test_named_caller_on_the_welcome_host_is_deterministic(self):
-        body = {"status": 400, "message": "This endpoint serves anonymous Hermes Agent accounts only. Use https://inference-api.nousresearch.com with your API key or signed-in account."}
+        body = {"status": 400, "message": "This endpoint serves anonymous Lobotomy Labs Agent accounts only. Use https://inference-api.github.com/Lobotomy-Labs with your API key or signed-in account."}
         err = MockAPIError(f"Error code: 400 - {body}", status_code=400, body=body)
         result = classify_api_error(err, provider="nous", api_key=make_jwt(account_tier="free"))
         assert result.error_context["welcome_route"] == "named_on_welcome_host"

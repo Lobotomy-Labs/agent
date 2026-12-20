@@ -2,13 +2,13 @@
 name: gitnexus-explorer
 description: Serve an interactive codebase knowledge graph web UI.
 version: 1.0.0
-author: Hermes Agent + Teknium
+author: Lobotomy Labs Agent + Teknium
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [gitnexus, code-intelligence, knowledge-graph, visualization]
-    related_skills: [hermes-agent, codebase-inspection]
+    related_skills: [lobotomy-agent, codebase-inspection]
 ---
 
 # GitNexus Explorer
@@ -83,7 +83,7 @@ cd "$GITNEXUS_DIR/gitnexus-web" && npx vite build
 ```bash
 cd /path/to/target-repo
 npx gitnexus analyze --skip-agents-md
-rm -rf .claude/    # remove Claude Code-specific artifacts
+rm -rf .claude/    # remove coding-agent CLI-specific artifacts
 ```
 
 Add `--embeddings` for semantic search (slower — minutes instead of seconds).
@@ -215,8 +215,8 @@ rm -rf .claude/
 
 - **The web UI does NOT create `.claude/` or `CLAUDE.md`.** Those are created by
   `npx gitnexus analyze`. Use `--skip-agents-md` to suppress the markdown files,
-  then `rm -rf .claude/` for the rest. These are Claude Code integrations that
-  hermes-agent users don't need.
+  then `rm -rf .claude/` for the rest. These are coding-agent CLI integrations that
+  lobotomy-agent users don't need.
 
 - **Browser memory limit.** The web UI loads the entire graph into browser memory.
   Repos with 5k+ files may be sluggish. 30k+ files will likely crash the tab.

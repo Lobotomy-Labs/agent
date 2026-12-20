@@ -1,4 +1,4 @@
-"""Audit: actual boto3 HTTP/EventStream parsing before Hermes normalization."""
+"""Audit: actual boto3 HTTP/EventStream parsing before Lobotomy Labs normalization."""
 
 import json
 import struct

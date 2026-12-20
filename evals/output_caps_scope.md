@@ -3,7 +3,7 @@
 Run from a checkout (Python dependencies installed):
 
 ```sh
-HERMES_HOME=$(mktemp -d) FULL_OUTPUT_CAP_SURFACES=1 \
+LOBOTOMY_HOME=$(mktemp -d) FULL_OUTPUT_CAP_SURFACES=1 \
   VERIFY_OUTPUT_CAP_REMOVAL=1 PYTHONPATH=$PWD \
   .venv/bin/python evals/output_caps_local_capture.py
 ```
@@ -12,12 +12,12 @@ The HTTP fixture returns `LOCAL_CAPTURE_ONLY`, never vendor inference. The same
 harness runs against the unchanged baseline with `VERIFY_OUTPUT_CAP_REMOVAL`
 unset, using that checkout's working directory and `PYTHONPATH`. Capture bodies,
 not the fake response length, are the oracle. The fixture exercises installed
-OpenAI, Anthropic and boto3 SDKs; the latter is a local Converse capture, **not an
-AWS call**. The PTY transcript is saved under the disposable `HERMES_HOME`.
+model provider, model provider and boto3 SDKs; the latter is a local Converse capture, **not an
+AWS call**. The PTY transcript is saved under the disposable `LOBOTOMY_HOME`.
 
 ## Boundary
 
-Removed: `HERMES_MAX_TOKENS`, `model.max_tokens`, dedicated named/custom provider
+Removed: `LOBOTOMY_MAX_TOKENS`, `model.max_tokens`, dedicated named/custom provider
 `max_output_tokens` fields, model metadata output overrides, batch CLI cap,
 MoA preset/reference/slot caps, and auxiliary compression user caps. Dedicated
 caps are no longer lifted through gateway/API/CLI, child, review or curator
@@ -26,8 +26,8 @@ scrubber is introduced.
 
 Preserved:
 
-- **Protocol fields and internal task arguments:** native Anthropic Messages
-  requires `max_tokens`; native Anthropic on Bedrock is distinct from Converse.
+- **Protocol fields and internal task arguments:** native model provider Messages
+  requires `max_tokens`; native model provider on Bedrock is distinct from Converse.
   Converse `inferenceConfig.maxTokens` is optional. Provider defaults need not
   equal a model's maximum.
 - **Provider implementation constraints:** existing NVIDIA, Qwen OAuth, Meta,
@@ -59,7 +59,7 @@ Preserved:
 | Compression `call_llm` | 47 | omitted |
 | CLI one-shot through PTY | 13 | omitted |
 | Converse through boto3 to loopback | 4096 | omitted |
-| Native Anthropic SDK | 16384 | 16384 |
+| Native model provider SDK | 16384 | 16384 |
 | Explicit internal task budget | 43 | 43 |
 
 The initial capture also covers real gateway/API/custom-provider resolvers and

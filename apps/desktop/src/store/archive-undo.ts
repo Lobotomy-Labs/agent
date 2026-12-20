@@ -1,6 +1,6 @@
 import { atom } from 'nanostores'
 
-import type { SessionInfo } from '@/hermes'
+import type { SessionInfo } from '@/lobotomy'
 
 /** Opaque, monotonic per-archive handle (see ArchiveUndoEntry.handle). */
 export type ArchiveUndoHandle = number

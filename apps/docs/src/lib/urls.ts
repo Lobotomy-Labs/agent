@@ -1,5 +1,5 @@
-export const SITE_URL = 'https://hermesagent.com';
-export const LEGACY_SITE_URL = 'https://hermes-agent.nousresearch.com';
+export const SITE_URL = 'https://lobotomyagent.com';
+export const LEGACY_SITE_URL = 'https://lobotomy-agent.github.com/Lobotomy-Labs';
 export const DOCS_BASE_PATH = '/docs';
 export const LOCALES = ['en', 'zh-Hans'] as const;
 

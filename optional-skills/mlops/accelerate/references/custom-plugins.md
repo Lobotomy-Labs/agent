@@ -230,12 +230,12 @@ accelerator = Accelerator(
 
 ```python
 from torch.distributed.fsdp.wrap import transformer_auto_wrap_policy
-from transformers.models.gpt2.modeling_gpt2 import GPT2Block
+from transformers.models.gpt2.modeling_gpt2 import model2Block
 
 # Wrap at transformer block level
 wrap_policy = functools.partial(
     transformer_auto_wrap_policy,
-    transformer_layer_cls={GPT2Block}  # Wrap GPT2Block layers
+    transformer_layer_cls={model2Block}  # Wrap model2Block layers
 )
 
 fsdp_plugin = FullyShardedDataParallelPlugin(

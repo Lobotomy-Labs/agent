@@ -4,8 +4,8 @@ import type { UninstallSectionTranslations } from './types_uninstall_section'
 export const enUninstallSection: UninstallSectionTranslations = {
   dangerZone: 'Danger zone',
   checkingInstalled: 'Checking what’s installed…',
-  uninstallHermes: 'Uninstall Hermes',
-  managedBody: 'This install is managed by your system, so Hermes cannot remove itself.',
+  uninstallLobotomy Labs: 'Uninstall Lobotomy Labs',
+  managedBody: 'This install is managed by your system, so Lobotomy Labs cannot remove itself.',
   dataKept: path => `Your config, chats, and secrets live in ${path}. Removing the app does not delete them.`,
   openAppsSettings: 'Open Apps settings',
   chooseHowMuch:
@@ -19,18 +19,18 @@ export const enUninstallSection: UninstallSectionTranslations = {
   options: {
     gui: {
       title: 'Uninstall Chat GUI only',
-      description: 'Remove this desktop app. The Hermes agent, your config, and chats all stay.',
+      description: 'Remove this desktop app. The Lobotomy Labs agent, your config, and chats all stay.',
       consequence: 'the desktop Chat GUI (this app and its data)'
     },
     lite: {
       title: 'Uninstall GUI + agent, keep my data',
-      description: 'Remove the app and the Hermes agent, but keep config, chats, and secrets for a future reinstall.',
-      consequence: 'the Chat GUI and the Hermes agent (config, chats, and secrets are kept)'
+      description: 'Remove the app and the Lobotomy Labs agent, but keep config, chats, and secrets for a future reinstall.',
+      consequence: 'the Chat GUI and the Lobotomy Labs agent (config, chats, and secrets are kept)'
     },
     full: {
       title: 'Uninstall everything',
       description: 'Remove the app, the agent, and all user data — config, chats, scheduled jobs, secrets, logs.',
-      consequence: 'EVERYTHING — the Chat GUI, the Hermes agent, and all of your config, chats, secrets, and logs'
+      consequence: 'EVERYTHING — the Chat GUI, the Lobotomy Labs agent, and all of your config, chats, secrets, and logs'
     }
   }
 }

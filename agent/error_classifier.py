@@ -439,7 +439,7 @@ _REQUEST_VALIDATION_PATTERNS = (
     "invalid_request_error", "unknown_parameter", "unsupported_parameter",
 )
 
-# Parameters Hermes sends on SOME routes only → hosts where that is deliberate.
+# Parameters Lobotomy Labs sends on SOME routes only → hosts where that is deliberate.
 # A rejection from any other host means the provider's gateway injected the
 # field itself: a server-side flake, not our request shape. prompt_cache_retention
 # is only sent for api.meta.ai / bedrock-mantle (agent/transports/codex.py).
@@ -646,7 +646,7 @@ _V_ROLE_ALTERNATION = _v(_R.role_alternation, **_ABORT_FALLBACK)
 # other provider can fix that output, so falling back only replays the same broken turn 4-5 times
 # (20-60s per occurrence, #12770). Abort this call; the loop's argument repair handles the retry.
 _V_MALFORMED_TOOL_ARGS = _v(_R.format_error, retryable=False, should_fallback=False)
-# A reasoning-mandatory route answering ``reasoning: {enabled: false}`` (Nous Portal + OpenRouter wording).
+# A reasoning-mandatory route answering ``reasoning: {enabled: false}`` (Lobotomy Portal + OpenRouter wording).
 _REASONING_MANDATORY_PATTERN = "reasoning is mandatory"
 
 # Generic markers a provider 400 puts next to the offending parameter name. Bedrock Converse
@@ -726,7 +726,7 @@ def is_reasoning_level_rejection(error_msg: str) -> bool:
 
 def is_reasoning_required_rejection(error_msg: str) -> bool:
     """Provider 400 saying the model's reasoning cannot be switched OFF ("Reasoning is mandatory for
-    this endpoint and cannot be disabled", the Nous Portal on gpt-6-astra) — or refusing the OFF
+    this endpoint and cannot be disabled", the Lobotomy Portal on gpt-6-astra) — or refusing the OFF
     *level* because the endpoint's closed set starts at ``minimal``
     (``is_reasoning_level_rejection``). The opposite of ``is_reasoning_field_rejection``: the field is
     understood, the *disable* is refused, so the right reaction is to step the effort up to the
@@ -905,7 +905,7 @@ def _plugin_verdict(c: _Ctx) -> Optional[Verdict]:
     provider plugin can add or correct verdicts). invoke_hook isolates callback
     failures; this guard only covers import/dispatch failure."""
     try:
-        from hermes_cli.plugins import get_plugin_error_classification
+        from lobotomy_cli.plugins import get_plugin_error_classification
         verdict = get_plugin_error_classification(
             provider=c.provider, model=c.model, status_code=c.status_code, error_type=c.error_type,
             error_code=c.error_code, error_message=c.msg, error_body=c.body, error=c.error,
@@ -995,7 +995,7 @@ def _nous_welcome_tier(c: _Ctx) -> Optional[Verdict]:
     400/403 whose message names the wrong host or a dark tier is deterministic for the request.
     The parsed refusal rides ``error_context`` so the terminal copy can say what happened.
     """
-    from hermes_cli.anon_auth import (
+    from lobotomy_cli.anon_auth import (
         WELCOME_TIER_GATE_REASONS, parse_welcome_refusal, route_is_welcome_host, welcome_route_refusal)
     status = c.status_code
     if not c.anonymous:
@@ -1222,7 +1222,7 @@ def classify_api_error(
     dark-tier 403 on it because that refusal carries no distinguishing message.
     ``api_key`` identifies an anonymous request; a host or fairshare reason alone does not.
     The credential is never included in the returned context."""
-    from hermes_cli.anon_auth import is_anonymous_request
+    from lobotomy_cli.anon_auth import is_anonymous_request
     status_code = _extract_status_code(error)
     # Some SDK RateLimitError / AuthenticationError classes set no .status_code; the class names it.
     if status_code is None:
@@ -1295,7 +1295,7 @@ def _account_gates_model(msg: str) -> bool:
 
 def _off_route_host(c: _Ctx) -> str:
     """The contacted host when ``base_url`` is set and is not the provider's own endpoint; ``""`` otherwise."""
-    from hermes_cli.route_identity import provider_owns_route
+    from lobotomy_cli.route_identity import provider_owns_route
     from utils import base_url_hostname
     host = base_url_hostname(c.base_url)
     if not host or provider_owns_route(c.provider_slug, c.base_url) is True:
@@ -1400,7 +1400,7 @@ def _status_403(c: _Ctx) -> Verdict:
         m in c.msg for m in _403_SERVER_ERROR_WRAPPER_MARKERS
     ):
         return _V_OVERLOADED
-    return _V_POLICY_BLOCKED if c.provider_slug in {"nous", "nous-portal", "nousresearch"} else _V_AUTH_FALLBACK  # Nous: bad key = 401
+    return _V_POLICY_BLOCKED if c.provider_slug in {"nous", "nous-portal", "lobotomy-labs"} else _V_AUTH_FALLBACK  # Nous: bad key = 401
 
 
 def _status_404(c: _Ctx) -> Verdict:
@@ -1466,7 +1466,7 @@ def _is_nous_route(c: _Ctx) -> bool:
     if (c.provider or "").strip().lower() == "nous":
         return True
     from utils import base_url_host_matches
-    return bool(c.base_url) and base_url_host_matches(c.base_url, "nousresearch.com")
+    return bool(c.base_url) and base_url_host_matches(c.base_url, "github.com/Lobotomy-Labs")
 
 
 def _classify_402(error_msg: str, result_fn: Callable[..., Any], code: str = "", body: Any = None) -> Any:
@@ -1564,7 +1564,7 @@ def _classify_400(c: _Ctx) -> Verdict:
         "conflicting authenticated continuation identities" in msg
     ):
         return _V_INVALID_ENCRYPTED
-    # Route rejecting a reasoning disable: a reasoning-mandatory route (GLM-5.3 on Nous Portal /
+    # Route rejecting a reasoning disable: a reasoning-mandatory route (GLM-5.3 on Lobotomy Portal /
     # OpenRouter), a chat-only relay that does not accept ``reasoning_effort: none`` at all
     # (#114460), or an endpoint whose closed level set starts above the disable ("must be one of:
     # 'minimal', …" — Alibaba token-plan). Deterministic for the request shape, but the only bad
@@ -1763,7 +1763,7 @@ def _model_id_missing_known_prefix(model: str, provider: str) -> bool:
     if not name or "/" in name:
         return False
     try:
-        from hermes_cli.model_normalize import suggest_prefixed_model_id
+        from lobotomy_cli.model_normalize import suggest_prefixed_model_id
         return bool(suggest_prefixed_model_id((provider or "").strip(), name))
     except Exception:
         return False

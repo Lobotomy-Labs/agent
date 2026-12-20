@@ -1,6 +1,6 @@
 # providers/
 
-Registry and ABC for every inference provider Hermes knows about.
+Registry and ABC for every inference provider Lobotomy Labs knows about.
 
 Each provider is declared once as a `ProviderProfile`. Every other layer —
 auth resolution, transport kwargs, model listing, runtime routing — reads from
@@ -19,7 +19,7 @@ providers/
 
 The **profiles themselves** live as plugins under
 `plugins/model-providers/<name>/` (bundled in this repo) and
-`$HERMES_HOME/plugins/model-providers/<name>/` (per-user overrides). The
+`$LOBOTOMY_HOME/plugins/model-providers/<name>/` (per-user overrides). The
 registry in `providers/__init__.py` lazily discovers them the first time any
 consumer calls `get_provider_profile()` or `list_providers()`. See
 `plugins/model-providers/README.md` for the plugin contract and examples.
@@ -31,18 +31,18 @@ consumer calls `get_provider_profile()` or `list_providers()`. See
 The registry is populated on first access. After that, every downstream
 layer reads from it:
 
-- `hermes_cli/auth_plugin_providers.py` mirrors every profile it sees into
+- `lobotomy_cli/auth_plugin_providers.py` mirrors every profile it sees into
   `PROVIDER_REGISTRY` under its `registry_auth_type` (default `auth_type`),
   placed after `registry_after` when set (skipping `kimi-coding`,
   `kimi-coding-cn`, `zai`, `openrouter`, `custom` — those need bespoke token
   resolution).
-- `hermes_cli/models.py` extends `CANONICAL_PROVIDERS` and calls
+- `lobotomy_cli/models.py` extends `CANONICAL_PROVIDERS` and calls
   `profile.fetch_models()` inside `provider_model_ids()`.
-- `hermes_cli/doctor.py` adds a `/models` health check for each
+- `lobotomy_cli/doctor.py` adds a `/models` health check for each
   `auth_type="api_key"` profile.
-- `hermes_cli/config.py` injects every `env_var` into
+- `lobotomy_cli/config.py` injects every `env_var` into
   `OPTIONAL_ENV_VARS` so the setup wizard knows about it.
-- `hermes_cli/runtime_provider.py` reads `profile.api_mode` as a fallback
+- `lobotomy_cli/runtime_provider.py` reads `profile.api_mode` as a fallback
   when URL detection finds nothing.
 - `agent/model_metadata.py` maps hostname → provider via
   `profile.get_hostname()`.
@@ -59,7 +59,7 @@ layer reads from it:
 ## Adding a provider
 
 See `plugins/model-providers/README.md` — drop a new directory there (or
-under `$HERMES_HOME/plugins/model-providers/` for a private plugin).
+under `$LOBOTOMY_HOME/plugins/model-providers/` for a private plugin).
 
 ---
 
@@ -72,7 +72,7 @@ under `$HERMES_HOME/plugins/model-providers/` for a private plugin).
 | `build_extra_body(**ctx)` | Provider-specific `extra_body` (OpenRouter provider prefs, Gemini `thinking_config`). |
 | `build_api_kwargs_extras(**ctx)` | `(extra_body_additions, top_level_kwargs)` — Kimi puts reasoning_effort top-level, Qwen splits `enable_thinking`/`thinking_budget`. |
 | `supported_reasoning_efforts(model)` | Declared per-model reasoning-effort vocabulary for gateways that 400 on unknown levels (Ramp Router reads its live catalog). `None` = defer to transport defaults, `()` = model takes no reasoning params, tuple = clamp target. Must be cache-only — called on the request hot path. |
-| `fetch_models(*, api_key)` | Live catalog fetch — default hits `{models_url or base_url}/models` with Bearer auth. Override for no-REST providers (Bedrock), OAuth catalogs (Anthropic), or public catalogs (OpenRouter). |
+| `fetch_models(*, api_key)` | Live catalog fetch — default hits `{models_url or base_url}/models` with Bearer auth. Override for no-REST providers (Bedrock), OAuth catalogs (model provider), or public catalogs (OpenRouter). |
 
 ---
 

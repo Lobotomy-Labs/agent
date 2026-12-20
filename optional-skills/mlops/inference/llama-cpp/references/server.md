@@ -1,6 +1,6 @@
 # Server Deployment Guide
 
-Production deployment of llama.cpp server with OpenAI-compatible API.
+Production deployment of llama.cpp server with provider-compatible API.
 
 ## Direct from Hugging Face Hub
 
@@ -45,7 +45,7 @@ Use the file-specific form when the repo has custom naming or when you already e
     -ngl 40  # Offload 40 layers to GPU
 ```
 
-## OpenAI-Compatible API
+## model provider-Compatible API
 
 ### Chat completions
 ```bash

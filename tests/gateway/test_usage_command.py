@@ -205,7 +205,7 @@ class TestUsageAccountSection:
         runner.session_store.persistence = _handle(
             session=SimpleNamespace(
                 billing_provider="nous",
-                billing_base_url="https://inference-api.nousresearch.com/v1/",
+                billing_base_url="https://inference-api.github.com/Lobotomy-Labs/v1/",
             ),
             route=SimpleNamespace(route=SimpleNamespace(
                 model="z-ai/glm-5.2",

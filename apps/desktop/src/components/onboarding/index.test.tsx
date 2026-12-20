@@ -1,13 +1,13 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, describe, expect, it, vi } from 'vitest'
 
-import type { GatewayServiceStatus, HermesConnection } from '@/global'
+import type { GatewayServiceStatus, Lobotomy LabsConnection } from '@/global'
 import { en } from '@/i18n/en'
 import { resetGatewayAutostartOffer } from '@/store/gateway-autostart'
 import { $desktopOnboarding, type DesktopOnboardingState, type OnboardingContext } from '@/store/onboarding'
 import { $connection } from '@/store/session'
 import { makeOAuthProvider } from '@/test/oauth-provider'
-import type { OAuthProvider } from '@/types/hermes'
+import type { OAuthProvider } from '@/types/lobotomy'
 
 import { ApiKeyForm, FreeTierReadyPanel, Picker } from '.'
 
@@ -52,14 +52,14 @@ afterEach(() => {
 })
 
 describe('onboarding Picker', () => {
-  it('features Nous Portal and hides other providers behind a disclosure', () => {
-    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'Nous Portal')])
+  it('features Lobotomy Portal and hides other providers behind a disclosure', () => {
+    setProviders([makeOAuthProvider('anthropic', 'Anthropic Claude'), makeOAuthProvider('nous', 'Lobotomy Portal')])
     render(<Picker ctx={ctx} />)
 
-    expect(screen.getByText('Nous Portal')).toBeTruthy()
+    expect(screen.getByText('Lobotomy Portal')).toBeTruthy()
     expect(screen.getByText('Recommended')).toBeTruthy()
     // Fireworks stays behind the disclosure with the other alternatives; only
-    // Nous Portal is visible before the user expands the list.
+    // Lobotomy Portal is visible before the user expands the list.
     expect(screen.queryByText('Fireworks AI')).toBeNull()
     expect(screen.queryByText('Anthropic Account')).toBeNull()
 
@@ -70,7 +70,7 @@ describe('onboarding Picker', () => {
     expect(screen.getByRole('button', { name: 'Collapse' })).toBeTruthy()
   })
 
-  it('shows every provider directly when Nous Portal is absent', () => {
+  it('shows every provider directly when Lobotomy Portal is absent', () => {
     setProviders([
       makeOAuthProvider('anthropic', 'Anthropic Claude'),
       makeOAuthProvider('openai-codex', 'OpenAI Codex / ChatGPT')
@@ -85,7 +85,7 @@ describe('onboarding Picker', () => {
   })
 
   it('offers "choose later" on first run and persists the skip', () => {
-    setProviders([makeOAuthProvider('nous', 'Nous Portal')])
+    setProviders([makeOAuthProvider('nous', 'Lobotomy Portal')])
     render(<Picker ctx={ctx} />)
 
     const skip = screen.getByRole('button', { name: "I'll choose a provider later" })
@@ -93,16 +93,16 @@ describe('onboarding Picker', () => {
     fireEvent.click(skip)
 
     expect($desktopOnboarding.get().firstRunSkipped).toBe(true)
-    expect(window.localStorage.getItem('hermes-onboarding-skipped-v1')).toBe('1')
+    expect(window.localStorage.getItem('lobotomy-onboarding-skipped-v1')).toBe('1')
   })
 
-  it('keeps Nous Portal on top of the key form when the provider list failed to load', () => {
+  it('keeps Lobotomy Portal on top of the key form when the provider list failed to load', () => {
     // A failed/empty OAuth list drops the picker onto the key form with no way back.
     setProviders([])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), mode: 'apikey' })
     render(<Picker ctx={ctx} />)
 
-    expect(screen.getByText('Nous Portal')).toBeTruthy()
+    expect(screen.getByText('Lobotomy Portal')).toBeTruthy()
     expect(screen.getByText('Recommended')).toBeTruthy()
     expect(screen.getByText('Fireworks AI')).toBeTruthy()
     cleanup()
@@ -110,11 +110,11 @@ describe('onboarding Picker', () => {
     // The custom-endpoint form is a deliberate destination: no Nous row there.
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), localEndpoint: true })
     render(<Picker ctx={ctx} />)
-    expect(screen.queryByText('Nous Portal')).toBeNull()
+    expect(screen.queryByText('Lobotomy Portal')).toBeNull()
   })
 
   it('hides "choose later" in manual (add-provider) mode', () => {
-    setProviders([makeOAuthProvider('nous', 'Nous Portal')])
+    setProviders([makeOAuthProvider('nous', 'Lobotomy Portal')])
     $desktopOnboarding.set({ ...$desktopOnboarding.get(), manual: true })
     render(<Picker ctx={ctx} />)
 
@@ -178,7 +178,7 @@ describe('ApiKeyForm manual local-model fallback', () => {
 })
 
 describe('FreeTierReadyPanel gateway autostart', () => {
-  const originalDesktop = window.hermesDesktop
+  const originalDesktop = window.lobotomyDesktop
   const baseStatus: GatewayServiceStatus = {
     available: true,
     backend: 'launchd',
@@ -190,13 +190,13 @@ describe('FreeTierReadyPanel gateway autostart', () => {
   }
 
   afterEach(() => {
-    window.hermesDesktop = originalDesktop
+    window.lobotomyDesktop = originalDesktop
     $connection.set(null)
     resetGatewayAutostartOffer()
   })
 
   it('installs nothing when Begin is clicked before the offer renders, even after the slow read resolves', async () => {
-    $connection.set({ connectionId: 'local', mode: 'local' } as HermesConnection)
+    $connection.set({ connectionId: 'local', mode: 'local' } as Lobotomy LabsConnection)
     let settleRead!: (status: GatewayServiceStatus) => void
     const api = {
       get: vi.fn(() => new Promise<GatewayServiceStatus>(resolve => (settleRead = resolve))),
@@ -208,7 +208,7 @@ describe('FreeTierReadyPanel gateway autostart', () => {
       })),
       onChanged: vi.fn(() => () => undefined)
     }
-    window.hermesDesktop = { ...originalDesktop, gatewayService: api }
+    window.lobotomyDesktop = { ...originalDesktop, gatewayService: api }
 
     const onDismiss = vi.fn(async (after?: () => void) => {
       after?.()
@@ -226,7 +226,7 @@ describe('FreeTierReadyPanel gateway autostart', () => {
   })
 
   it('offers the pre-checked autostart checkbox on local gateways and applies it on Begin', async () => {
-    $connection.set({ connectionId: 'local', mode: 'local' } as HermesConnection)
+    $connection.set({ connectionId: 'local', mode: 'local' } as Lobotomy LabsConnection)
     const api = {
       get: vi.fn(async () => baseStatus),
       set: vi.fn(async (enabled: boolean) => ({
@@ -237,7 +237,7 @@ describe('FreeTierReadyPanel gateway autostart', () => {
       })),
       onChanged: vi.fn(() => () => undefined)
     }
-    window.hermesDesktop = { ...originalDesktop, gatewayService: api }
+    window.lobotomyDesktop = { ...originalDesktop, gatewayService: api }
 
     const onDismiss = vi.fn(async (after?: () => void) => {
       after?.()

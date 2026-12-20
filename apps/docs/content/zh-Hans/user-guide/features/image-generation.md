@@ -1,13 +1,13 @@
 ---
 title: 文生图（Image Generation）
-description: 通过 FAL.ai 文生图；支持 8 个模型，含 FLUX 2、GPT-Image、Nano Banana Pro、Ideogram、Recraft V4 Pro 等，可用 hermes tools 切换。
+description: 通过 FAL.ai 文生图；支持 8 个模型，含 FLUX 2、model-Image、Nano Banana Pro、Ideogram、Recraft V4 Pro 等，可用 lobotomy tools 切换。
 sidebar_label: 文生图
 sidebar_position: 6
 ---
 
 # 文生图（Image Generation）
 
-Hermes Agent 通过 FAL.ai 根据文字提示生成图像。默认内置 8 个模型，在速度、画质与成本上各有取舍。当前模型可通过 `hermes tools` 配置，并持久化在 `config.yaml`。
+Lobotomy Labs Agent 通过 FAL.ai 根据文字提示生成图像。默认内置 8 个模型，在速度、画质与成本上各有取舍。当前模型可通过 `lobotomy tools` 配置，并持久化在 `config.yaml`。
 
 ## 支持的模型
 
@@ -26,8 +26,8 @@ Hermes Agent 通过 FAL.ai 根据文字提示生成图像。默认内置 8 个�
 
 ## 配置
 
-:::tip[Nous 订阅用户]
-若你持有付费 [Nous Portal](https://portal.nousresearch.com) 订阅，可通过 **[Tool Gateway](tool-gateway.md)** 使用文生图，**无需** `FAL_KEY`。模型选择在「直连 FAL」与「订阅网关」两条路径下保持一致。
+:::tip[Lobotomy Labs 订阅用户]
+若你持有付费 [Lobotomy Portal](https://github.com/Lobotomy-Labs) 订阅，可通过 **[Tool Gateway](tool-gateway.md)** 使用文生图，**无需** `FAL_KEY`。模型选择在「直连 FAL」与「订阅网关」两条路径下保持一致。
 
 若托管网关对某一模型返回 `HTTP 4xx`，通常表示该模型尚未在 Portal 侧代理——智能体会给出处理建议（例如配置 `FAL_KEY` 直连，或换用其他模型）。
 :::
@@ -42,10 +42,10 @@ Hermes Agent 通过 FAL.ai 根据文字提示生成图像。默认内置 8 个�
 执行：
 
 ```bash
-hermes tools
+lobotomy tools
 ```
 
-进入 **🎨 Image Generation**，选择后端（Nous Subscription 或 FAL.ai），随后在表格中用方向键选择模型，回车确认：
+进入 **🎨 Image Generation**，选择后端（Lobotomy Labs Subscription 或 FAL.ai），随后在表格中用方向键选择模型，回车确认：
 
 ```
   Model                          Speed    Strengths                    Price
@@ -59,13 +59,13 @@ hermes tools
 
 ```yaml
 image_gen:
-  provider: fal                 # 选 Nous Subscription 时为 `nous`
+  provider: fal                 # 选 Lobotomy Labs Subscription 时为 `nous`
   model: fal-ai/flux-2/klein/9b
 ```
 
-`image_gen.provider` 是唯一的选择键：`nous` 走托管网关，厂商名（如 `fal`）走直连。运行时始终按该选择路由——`provider: nous` 时 `.env` 里的 `FAL_KEY` 会被忽略；`provider: fal` 而缺少 `FAL_KEY` 会直接报错并提示运行 `hermes tools`，不会静默回退。（旧的 `use_gateway` 键已废弃，读取时 `true` 等同于 `nous`。）
+`image_gen.provider` 是唯一的选择键：`nous` 走托管网关，厂商名（如 `fal`）走直连。运行时始终按该选择路由——`provider: nous` 时 `.env` 里的 `FAL_KEY` 会被忽略；`provider: fal` 而缺少 `FAL_KEY` 会直接报错并提示运行 `lobotomy tools`，不会静默回退。（旧的 `use_gateway` 键已废弃，读取时 `true` 等同于 `nous`。）
 
-### GPT-Image 画质档位
+### model-Image 画质档位
 
 FAL 上的 `openai/gpt-image-2` 固定使用 `medium` 画质（1024×1024 约 $0.04–0.06/张），方便预估费用。已保存的 `fal-ai/gpt-image-1.5`（已下线）和 `fal-ai/gpt-image-2`（已更名）都会自动改用 `openai/gpt-image-2`，无需修改配置。
 
@@ -119,7 +119,7 @@ Make me a futuristic cityscape, landscape orientation
 
 1. **模型解析** — `_resolve_fal_model()` 读取 `config.yaml` 的 `image_gen.model`，否则看 `FAL_IMAGE_MODEL` 环境变量，再否则默认 `fal-ai/flux-2/klein/9b`。  
 2. **构造请求体** — `_build_fal_payload()` 将 `aspect_ratio` 转为各模型枚举或字面量，合并默认参数与调用方覆盖，并按 `supports` 白名单过滤非法字段。  
-3. **提交** — `_submit_fal_request()` 根据凭据走直连 FAL 或 Nous 托管网关。  
+3. **提交** — `_submit_fal_request()` 根据凭据走直连 FAL 或 Lobotomy Labs 托管网关。  
 4. **超分** — 仅当调用显式传入 `upscale: true` 时执行；所有模型目录默认关闭。  
 5. **交付** — 最终图像 URL 返回给智能体，并发出 `MEDIA:<url>`，由各平台适配器转为原生媒体消息。  
 
@@ -146,7 +146,7 @@ export IMAGE_TOOLS_DEBUG=true
 
 ## 限制
 
-- **需要 FAL 凭据**（直连 `FAL_KEY` 或 Nous 订阅网关）  
+- **需要 FAL 凭据**（直连 `FAL_KEY` 或 Lobotomy Labs 订阅网关）  
 - **仅文生图** — 不支持局部重绘、图生图或编辑类工作流  
 - **临时 URL** — FAL 托管链接会在数小时至数天后过期；请自行落盘保存  
 - **按模型能力裁剪** — 部分模型不支持 `seed`、`num_inference_steps` 等；`supports` 会静默丢弃不支持的参数，属预期行为  

@@ -1,1 +1,1 @@
-# Hermes plugins package
+# Lobotomy Labs plugins package

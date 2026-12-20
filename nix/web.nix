@@ -1,6 +1,6 @@
 # Dashboard compilation consumes prepared icons; no npm lifecycle preparation.
-{ hermesNpmLib, generatedIcons, ... }:
-hermesNpmLib.buildPnpmPackage {
+{ lobotomyNpmLib, generatedIcons, ... }:
+lobotomyNpmLib.buildPnpmPackage {
   dirs = [
     "web"
     "apps/shared"

@@ -7,14 +7,14 @@ license: MIT
 dependencies: [sae-lens>=6.0.0, transformer-lens>=2.0.0, torch>=2.0.0]
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Sparse Autoencoders, SAE, Mechanistic Interpretability, Feature Discovery, Superposition]
 
 ---
 
 # SAELens: Sparse Autoencoders for Mechanistic Interpretability
 
-SAELens is the primary library for training and analyzing Sparse Autoencoders (SAEs) - a technique for decomposing polysemantic neural network activations into sparse, interpretable features. Based on Anthropic's groundbreaking research on monosemanticity.
+SAELens is the primary library for training and analyzing Sparse Autoencoders (SAEs) - a technique for decomposing polysemantic neural network activations into sparse, interpretable features. Based on model provider's groundbreaking research on monosemanticity.
 
 **GitHub**: [jbloomAus/SAELens](https://github.com/jbloomAus/SAELens) (1,100+ stars)
 
@@ -61,7 +61,7 @@ Input Activation → Encoder → Sparse Features → Decoder → Reconstructed A
 
 **Loss Function**: `MSE(original, reconstructed) + L1_coefficient × L1(features)`
 
-### Key Validation (Anthropic Research)
+### Key Validation (model provider Research)
 
 In "Towards Monosemanticity", human evaluators found **70% of SAE features genuinely interpretable**. Features discovered include:
 - DNA sequences, legal language, HTTP requests
@@ -111,7 +111,7 @@ reconstruction_error = (activations - reconstructed).norm()
 
 | Release | Model | Layers |
 |---------|-------|--------|
-| `gpt2-small-res-jb` | GPT-2 Small | Multiple residual streams |
+| `gpt2-small-res-jb` | model-2 Small | Multiple residual streams |
 | `gemma-2b-res` | Gemma 2B | Residual streams |
 | Various on HuggingFace | Search tag `saelens` | Various |
 
@@ -396,8 +396,8 @@ For detailed API documentation, tutorials, and advanced usage, see the `referenc
 - [ARENA SAE Curriculum](https://www.lesswrong.com/posts/LnHowHgmrMbWtpkxx/intro-to-superposition-and-sparse-autoencoders-colab)
 
 ### Papers
-- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - Anthropic (2023)
-- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - Anthropic (2024)
+- [Towards Monosemanticity](https://transformer-circuits.pub/2023/monosemantic-features) - model provider (2023)
+- [Scaling Monosemanticity](https://transformer-circuits.pub/2024/scaling-monosemanticity/) - model provider (2024)
 - [Sparse Autoencoders Find Highly Interpretable Features](https://arxiv.org/abs/2309.08600) - Cunningham et al. (ICLR 2024)
 
 ### Official Documentation

@@ -1,6 +1,6 @@
-import { stripAnsi } from '@hermes/shared/ansi'
-import { compactNumber } from '@hermes/shared/format'
-import type { ToolLabel } from '@hermes/shared/gateway-events'
+import { stripAnsi } from '@lobotomy/shared/ansi'
+import { compactNumber } from '@lobotomy/shared/format'
+import type { ToolLabel } from '@lobotomy/shared/gateway-events'
 
 import {
   LIVE_RENDER_MAX_CHARS,

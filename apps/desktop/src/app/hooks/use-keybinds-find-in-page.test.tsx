@@ -108,16 +108,16 @@ describe('⌘F / Ctrl+F on Settings', () => {
 })
 
 describe('main-process Ctrl+F IPC', () => {
-  const originalDesktop = window.hermesDesktop
+  const originalDesktop = window.lobotomyDesktop
 
   afterEach(() => {
-    window.hermesDesktop = originalDesktop
+    window.lobotomyDesktop = originalDesktop
   })
 
   function mountWithIpc(route: string) {
     let request: (() => void) | undefined
 
-    window.hermesDesktop = {
+    window.lobotomyDesktop = {
       onOpenFindBarRequested: (callback: () => void) => {
         request = callback
 
@@ -125,7 +125,7 @@ describe('main-process Ctrl+F IPC', () => {
           request = undefined
         }
       }
-    } as unknown as typeof window.hermesDesktop
+    } as unknown as typeof window.lobotomyDesktop
 
     const view = mount(route)
 

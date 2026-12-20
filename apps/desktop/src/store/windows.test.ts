@@ -15,8 +15,8 @@ import {
   secondaryWindowOwnerRoute
 } from './windows'
 
-const desktopWindow = window as unknown as { hermesDesktop?: Window['hermesDesktop'] }
-const initialHermesDesktop = desktopWindow.hermesDesktop
+const desktopWindow = window as unknown as { lobotomyDesktop?: Window['lobotomyDesktop'] }
+const initialLobotomy LabsDesktop = desktopWindow.lobotomyDesktop
 
 const notifyError = vi.fn()
 
@@ -25,15 +25,15 @@ vi.mock('./notifications', () => ({
 }))
 
 function installBridge(
-  openSessionWindow?: Window['hermesDesktop']['openSessionWindow'],
-  openWindow?: Window['hermesDesktop']['openWindow'],
-  openBrowserWindow?: Window['hermesDesktop']['openBrowserWindow']
+  openSessionWindow?: Window['lobotomyDesktop']['openSessionWindow'],
+  openWindow?: Window['lobotomyDesktop']['openWindow'],
+  openBrowserWindow?: Window['lobotomyDesktop']['openBrowserWindow']
 ) {
-  desktopWindow.hermesDesktop = {
+  desktopWindow.lobotomyDesktop = {
     ...(openSessionWindow ? { openSessionWindow } : {}),
     ...(openWindow ? { openWindow } : {}),
     ...(openBrowserWindow ? { openBrowserWindow } : {})
-  } as unknown as Window['hermesDesktop']
+  } as unknown as Window['lobotomyDesktop']
 }
 
 beforeEach(() => {
@@ -41,10 +41,10 @@ beforeEach(() => {
 })
 
 afterEach(() => {
-  if (initialHermesDesktop) {
-    desktopWindow.hermesDesktop = initialHermesDesktop
+  if (initialLobotomy LabsDesktop) {
+    desktopWindow.lobotomyDesktop = initialLobotomy LabsDesktop
   } else {
-    delete desktopWindow.hermesDesktop
+    delete desktopWindow.lobotomyDesktop
   }
 })
 
@@ -78,7 +78,7 @@ describe('openSessionInNewWindow', () => {
   })
 
   it('no-ops gracefully when the bridge is absent (web fallback)', async () => {
-    delete desktopWindow.hermesDesktop
+    delete desktopWindow.lobotomyDesktop
 
     await openSessionInNewWindow('s1')
 
@@ -126,7 +126,7 @@ describe('openSessionInNewWindow', () => {
 
 describe('openNewWindow', () => {
   it('no-ops gracefully when the bridge is absent (web fallback)', async () => {
-    delete desktopWindow.hermesDesktop
+    delete desktopWindow.lobotomyDesktop
 
     await openNewWindow()
 
@@ -153,7 +153,7 @@ describe('openBrowserInNewWindow', () => {
   })
 
   it('returns false when the bridge is absent', async () => {
-    delete desktopWindow.hermesDesktop
+    delete desktopWindow.lobotomyDesktop
 
     expect(canOpenBrowserWindow()).toBe(false)
     expect(await openBrowserInNewWindow('tab-1')).toBe(false)
@@ -188,7 +188,7 @@ describe('openBrowserInNewWindow', () => {
 describe('openSessionInTerminal', () => {
   it('hands a session to the bridge, and is a no-op without one or without a session id', async () => {
     const open = vi.fn().mockResolvedValue({ ok: true })
-    desktopWindow.hermesDesktop = { openSessionInTerminal: open } as unknown as Window['hermesDesktop']
+    desktopWindow.lobotomyDesktop = { openSessionInTerminal: open } as unknown as Window['lobotomyDesktop']
 
     expect(canOpenSessionInTerminal()).toBe(true)
     await openSessionInTerminal('', { cwd: '/work' })
@@ -196,7 +196,7 @@ describe('openSessionInTerminal', () => {
     await openSessionInTerminal('s1', { cwd: '/work', profile: 'work' })
     expect(open).toHaveBeenCalledWith('s1', { cwd: '/work', profile: 'work' })
 
-    delete desktopWindow.hermesDesktop
+    delete desktopWindow.lobotomyDesktop
 
     expect(canOpenSessionInTerminal()).toBe(false)
     await openSessionInTerminal('s1')
@@ -228,7 +228,7 @@ describe('secondaryWindowOwnerRoute', () => {
 
     try {
       // Native Electron keeps the prior connectionId: null argument when no owner resolved.
-      delete document.documentElement.dataset.hermesDesktopHost
+      delete document.documentElement.dataset.lobotomyDesktopHost
       await openSessionInNewWindow('orphan-mini-child', { watch: true })
       expect(open).toHaveBeenLastCalledWith('orphan-mini-child', {
         connectionId: null,
@@ -237,7 +237,7 @@ describe('secondaryWindowOwnerRoute', () => {
       })
 
       // Browser Webapp falls back to the non-local ambient connectionId so relayed watch pop-outs keep their gateway.
-      document.documentElement.dataset.hermesDesktopHost = 'browser'
+      document.documentElement.dataset.lobotomyDesktopHost = 'browser'
       await openSessionInNewWindow('orphan-mini-child', { watch: true })
       expect(open).toHaveBeenLastCalledWith('orphan-mini-child', {
         connectionId: 'mini',
@@ -245,7 +245,7 @@ describe('secondaryWindowOwnerRoute', () => {
         watch: true
       })
     } finally {
-      delete document.documentElement.dataset.hermesDesktopHost
+      delete document.documentElement.dataset.lobotomyDesktopHost
       $connection.set(null)
     }
   })

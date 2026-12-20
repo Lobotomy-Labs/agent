@@ -10,7 +10,7 @@ A multi-section flowchart showing Karpathy's autoresearch framework: human-agent
 - **Loop-back arrow**: Dashed path with rounded corners on the right side of the container showing infinite repetition
 - **Semantic color for outcomes**: Green = improvement (keep), Red = no improvement (discard) — not arbitrary decoration
 - **Highlighted key step**: "Run training" uses `c-coral` to visually distinguish the most important step from other `c-teal` actions
-- **Horizontal pipeline flow**: Training details section uses left-to-right arrow-connected nodes (GPT → MuonAdamW → Evaluation)
+- **Horizontal pipeline flow**: Training details section uses left-to-right arrow-connected nodes (model → MuonAdamW → Evaluation)
 - **Footer metadata**: Fixed constraints shown as subtle centered text below the pipeline nodes
 - **Legend row**: Color key at the bottom explaining what each color means
 
@@ -56,7 +56,7 @@ A multi-section flowchart showing Karpathy's autoresearch framework: human-agent
   <g class="node c-purple">
     <rect x="470" y="42" width="160" height="56" rx="8" stroke-width="0.5"/>
     <text class="th" x="550" y="62" text-anchor="middle" dominant-baseline="central">AI agent</text>
-    <text class="ts" x="550" y="82" text-anchor="middle" dominant-baseline="central">Claude / Codex</text>
+    <text class="ts" x="550" y="82" text-anchor="middle" dominant-baseline="central">model / Codex</text>
   </g>
 
   <!-- Arrow: Setup row → Loop (from program.md center down) -->
@@ -162,14 +162,14 @@ A multi-section flowchart showing Karpathy's autoresearch framework: human-agent
     <text class="ts" x="66" y="756">Runs during each training step — single GPU, single file</text>
   </g>
 
-  <!-- GPT model -->
+  <!-- model model -->
   <g class="node c-coral">
     <rect x="70" y="774" width="155" height="56" rx="8" stroke-width="0.5"/>
-    <text class="th" x="147" y="794" text-anchor="middle" dominant-baseline="central">GPT model</text>
+    <text class="th" x="147" y="794" text-anchor="middle" dominant-baseline="central">model model</text>
     <text class="ts" x="147" y="814" text-anchor="middle" dominant-baseline="central">RoPE, FlashAttn3</text>
   </g>
 
-  <!-- Arrow: GPT → MuonAdamW -->
+  <!-- Arrow: model → MuonAdamW -->
   <line x1="225" y1="802" x2="260" y2="802" class="arr" marker-end="url(#arrow)"/>
 
   <!-- MuonAdamW optimizer -->
@@ -235,6 +235,6 @@ A multi-section flowchart showing Karpathy's autoresearch framework: human-agent
 - **Decision pattern**: Single question node ("val_bpb improved?") with diagonal arrows to Keep/Discard, then convergent diagonal arrows back to "Log to results.tsv"
 - **Decision labels**: "yes"/"no" labels placed along the diagonal arrows with `opacity=".6"` to stay subtle
 - **Key step highlight**: "Run training" uses `c-coral` while surrounding steps use `c-teal`, drawing the eye to the most important step
-- **Horizontal sub-flow**: Training pipeline uses left-to-right arrow-connected nodes (GPT model → MuonAdamW → Evaluation)
+- **Horizontal sub-flow**: Training pipeline uses left-to-right arrow-connected nodes (model model → MuonAdamW → Evaluation)
 - **Footer metadata**: Fixed constraints (data, vocab, budget, context) shown as a single centered `ts` text line with `opacity=".5"`
 - **Legend**: Four color swatches at the bottom explaining the semantic meaning of each color used

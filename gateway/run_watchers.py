@@ -104,7 +104,7 @@ class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
         await self._warn_expiring_nous_grants()
 
     async def _warn_expiring_nous_grants(self) -> None:
-        """Hourly: warn home channels before a served profile's Nous Portal sign-in expires (#135518)."""
+        """Hourly: warn home channels before a served profile's Lobotomy Portal sign-in expires (#135518)."""
         from gateway.nous_grant_notice import CHECK_INTERVAL_S, send_nous_grant_notices
         if time.time() - getattr(self, "_last_nous_grant_check_ts", 0.0) < CHECK_INTERVAL_S:
             return
@@ -320,7 +320,7 @@ class GatewaySessionWatchersMixin(GatewayAutoResumeMixin):
     def _session_stall_timeout_seconds(self) -> float:
         """Return configured stall timeout (seconds); 0 disables the watchdog."""
         from gateway.run import _float_env
-        return _float_env("HERMES_SESSION_STALL_TIMEOUT", 300)
+        return _float_env("LOBOTOMY_SESSION_STALL_TIMEOUT", 300)
 
     def _session_activity_for_stall(self, session_key: str) -> Optional[dict]:
         """Stall-progress snapshot from ``AIAgent.get_activity_summary()`` only; no other clocks.

@@ -2,7 +2,7 @@
   "extends": "./tsconfig.json",
   "compilerOptions": {
     "paths": {
-      "@hermes/ink": ["src/types/hermes-ink.d.ts"]
+      "@lobotomy/ink": ["src/types/lobotomy-ink.d.ts"]
     }
   }
 }

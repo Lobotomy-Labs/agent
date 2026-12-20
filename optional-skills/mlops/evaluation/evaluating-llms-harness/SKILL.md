@@ -7,7 +7,7 @@ license: MIT
 dependencies: [lm-eval, transformers, vllm]
 platforms: [linux, macos]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Evaluation, LM Evaluation Harness, Benchmarking, MMLU, HumanEval, GSM8K, EleutherAI, Model Quality, Academic Benchmarks, Industry Standard]
 
 ---
@@ -471,7 +471,7 @@ code execution.
 
 **Custom tasks**: See [references/custom-tasks.md](references/custom-tasks.md) for creating domain-specific evaluation tasks.
 
-**API evaluation**: See [references/api-evaluation.md](references/api-evaluation.md) for evaluating OpenAI, Anthropic, and other API models.
+**API evaluation**: See [references/api-evaluation.md](references/api-evaluation.md) for evaluating model provider, model provider, and other API models.
 
 **Multi-GPU strategies**: See [references/distributed-eval.md](references/distributed-eval.md) for data parallel and tensor parallel evaluation.
 

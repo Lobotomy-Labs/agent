@@ -2,21 +2,21 @@
 name: antigravity-cli
 description: "Operate the Antigravity CLI (agy): plugins, auth, sandbox."
 version: 0.2.0
-author: Tony Simons (asimons81), Hermes Agent
+author: Tony Simons (asimons81), Lobotomy Labs Agent
 license: MIT
 platforms: [linux, macos, windows]
 metadata:
-  hermes:
+  lobotomy:
     tags: [Coding-Agent, Antigravity, CLI, Auth, Plugins, Sandbox]
-    related_skills: [grok, codex, claude-code, hermes-agent]
+    related_skills: [grok, codex, claude-code, lobotomy-agent]
 ---
 
 # Antigravity CLI (`agy`)
 
 Operator guide for the Antigravity CLI, invoked as `agy`. Run all `agy`
-commands through the Hermes `terminal` tool; inspect its config and logs with
+commands through the Lobotomy Labs `terminal` tool; inspect its config and logs with
 `read_file`. This skill is reference + procedure — it does not wrap a network
-API, so there is nothing to authenticate from Hermes itself.
+API, so there is nothing to authenticate from Lobotomy Labs itself.
 
 ## When to Use
 
@@ -77,7 +77,7 @@ terminal(command="agy -p 'Review this diff for bugs and security issues' --model
 
 `-p` is non-interactive: it runs the prompt and exits. Pick the engine with
 `--model` (run `agy models` for the exact display strings, e.g.
-`'Gemini 3.1 Pro (High)'`, `'Claude Opus 4.6 (Thinking)'`). Add extra context
+`'Gemini 3.1 Pro (High)'`, `'model Opus 4.6 (Thinking)'`). Add extra context
 roots with repeatable `--add-dir`.
 
 ### Long / bounded runs (tests, builds, multi-file changes)
@@ -103,7 +103,7 @@ Create one git worktree per task and launch an independent `agy -p` in each
 uses for batch issue fixing. Bound concurrency to what the machine and your
 review capacity can absorb.
 
-### Output + bounding caveat (differs from Claude Code)
+### Output + bounding caveat (differs from coding-agent CLI)
 
 - `agy -p` returns **plain text** — there is **no `--output-format json`** and
   no result envelope with `session_id` / cost / turn count. Parse stdout

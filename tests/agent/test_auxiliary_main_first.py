@@ -1,6 +1,6 @@
 """Regression tests for the ``auto`` → main-model-first policy.
 
-Prior to this change, aggregator users (OpenRouter / Nous Portal) had aux
+Prior to this change, aggregator users (OpenRouter / Lobotomy Portal) had aux
 tasks routed through a cheap provider-side default (Gemini Flash) while
 non-aggregator users got their main model.  This made behavior inconsistent
 and surprising — users picked Claude but got Gemini Flash summaries.
@@ -90,9 +90,9 @@ class TestResolveAutoMainFirst:
         acting model). The virtual moa://local base_url + placeholder key must
         be dropped so the aggregator resolves via its own provider credentials.
         """
-        import hermes_yaml as yaml
+        import lobotomy_yaml as yaml
 
-        home = tmp_path / ".hermes"
+        home = tmp_path / ".lobotomy"
         home.mkdir()
         (home / "config.yaml").write_text(
             yaml.safe_dump(
@@ -110,7 +110,7 @@ class TestResolveAutoMainFirst:
                 }
             )
         )
-        monkeypatch.setenv("HERMES_HOME", str(home))
+        monkeypatch.setenv("LOBOTOMY_HOME", str(home))
 
         with patch(
             "agent.auxiliary_client.resolve_provider_client"
@@ -274,7 +274,7 @@ class TestResolveVisionMainFirst:
         """
         nous_client = MagicMock()
         nous_client.api_key = "jwt-test"
-        nous_client.base_url = "https://inference-api.nousresearch.com/v1"
+        nous_client.base_url = "https://inference-api.github.com/Lobotomy-Labs/v1"
 
         def fake_try_nous(vision=False):
             seen["vision"] = vision
