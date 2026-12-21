@@ -4,7 +4,7 @@ Lobotomy Labs Agent is maintained by [Lobotomy Labs](https://github.com/Lobotomy
 
 This project builds on the work of others. With thanks:
 
-- **Nous Research** — for Hermes Agent, the upstream project this repository is derived from, and for the Nous Portal service.
+- **Nous Research** — for Lobotomy Labs Agent, the upstream project this repository is derived from, and for the Nous Portal service.
   - https://github.com/NousResearch/hermes-agent
   - https://nousresearch.com
 - **Anthropic** — for Claude, Claude Code and the Anthropic API, which this agent integrates with as a model provider and coding-agent CLI.
